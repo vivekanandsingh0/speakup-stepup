@@ -1,4 +1,5 @@
 import './styles.css';
+import { submitDemoSignup, trackGuideDownload } from './api';
 import { LANDING_LEVELS, LANDING_SITUATIONS } from './data';
 
 function escapeHtml(value: string): string {
@@ -70,5 +71,58 @@ function initNavbar(): void {
   });
 }
 
+function initSignupForm(): void {
+  const form = document.getElementById('signup') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('signup-submit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('signup-status') as HTMLParagraphElement | null;
+  if (!form || !submitBtn || !statusEl) return;
+
+  const showStatus = (message: string, ok: boolean): void => {
+    statusEl.hidden = false;
+    statusEl.textContent = message;
+    statusEl.style.color = ok ? '#1F7A3E' : '#B42318';
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const prevLabel = submitBtn.textContent || 'Sign up';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.7';
+    submitBtn.textContent = 'Submitting…';
+    statusEl.hidden = true;
+
+    const result = await submitDemoSignup({
+      name: String(data.get('name') ?? ''),
+      schoolOrInstitute: String(data.get('school') ?? ''),
+      city: String(data.get('city') ?? ''),
+      phone: String(data.get('phone') ?? ''),
+      source: 'homepage'
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = '1';
+    submitBtn.textContent = prevLabel;
+
+    if (result.ok) {
+      form.reset();
+      showStatus('Thank you! Your demo request has been saved. We will contact you shortly.', true);
+    } else {
+      showStatus(result.error || 'Could not submit right now. Please try again.', false);
+    }
+  });
+}
+
+function initGuideTracking(): void {
+  document.querySelectorAll<HTMLAnchorElement>('a[download]').forEach(link => {
+    link.addEventListener('click', () => {
+      const asset = link.getAttribute('download') || link.getAttribute('href') || 'user-guide.pdf';
+      void trackGuideDownload(asset, 'homepage');
+    });
+  });
+}
+
 renderLandingLists();
 initNavbar();
+initSignupForm();
+initGuideTracking();
