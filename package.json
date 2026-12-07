@@ -4,20 +4,45 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "dev": "next dev",
+    "dev:game": "vite --config vite.game.config.ts",
+    "build:game": "vite build --config vite.game.config.ts",
+    "build": "npm run build:game && next build",
+    "start": "next start",
+    "preview:game": "vite preview --config vite.game.config.ts",
+    "test": "vitest run --config vite.game.config.ts",
+    "test:watch": "vitest --config vite.game.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "seed": "tsx --env-file=.env src/seed/runSeed.ts",
+    "crm:sync": "tsx --env-file=.env src/lib/enquiries/runWorker.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/plugin-redirects": "3.94.2",
+    "@payloadcms/plugin-seo": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@supabase/supabase-js": "^2.86.2",
+    "graphql": "^16.9.0",
+    "libphonenumber-js": "^1.12.33",
+    "next": "15.4.11",
+    "otpauth": "^9.4.1",
+    "payload": "3.94.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.34.5",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.9",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.4.11",
+    "tsx": "^4.21.0",
     "typescript": "^5.7.2",
     "vite": "^6.0.3",
     "vitest": "^2.1.8"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.120.0"
   }
 }

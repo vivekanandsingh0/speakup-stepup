@@ -1,6 +1,11 @@
 node_modules/
 dist/
+.next/
 .DS_Store
 .env
 .env.local
 .env.*.local
+next-env.d.ts
+public/game.html
+public/game-assets/
+public/cms-media/

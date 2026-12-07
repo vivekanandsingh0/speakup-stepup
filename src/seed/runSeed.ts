@@ -1,0 +1,106 @@
+import '../lib/loadEnv';
+import config from '@payload-config';
+import { getPayload } from 'payload';
+import { SEED_FAQS, SEED_OFFER, SEED_RESOURCES, SEED_SITE_SETTINGS, buildSeedPages } from './seedData';
+
+async function run() {
+  const dbUri = process.env.DATABASE_URI || '';
+  if (!dbUri || dbUri.includes('[YOUR-DATABASE-PASSWORD]')) {
+    throw new Error(
+      'DATABASE_URI in .env still needs your real Supabase database password (replace [YOUR-DATABASE-PASSWORD]).'
+    );
+  }
+
+  const payload = await getPayload({ config });
+
+  // 1. Global site settings
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    overrideAccess: true,
+    data: SEED_SITE_SETTINGS
+  });
+  console.log('[seed] Updated global site-settings.');
+
+  // 2. Active Offer
+  const existingOffers = await payload.find({
+    collection: 'offers',
+    where: { title: { equals: SEED_OFFER.title } },
+    limit: 1,
+    overrideAccess: true
+  });
+  let offerId: string | number;
+  if (existingOffers.docs.length > 0) {
+    offerId = existingOffers.docs[0].id;
+  } else {
+    const createdOffer = await payload.create({
+      collection: 'offers',
+      overrideAccess: true,
+      data: SEED_OFFER
+    });
+    offerId = createdOffer.id;
+    console.log('[seed] Created active offer:', SEED_OFFER.title);
+  }
+
+  // 3. FAQs
+  for (const faq of SEED_FAQS) {
+    const found = await payload.find({
+      collection: 'faqs',
+      where: { question: { equals: faq.question } },
+      limit: 1,
+      overrideAccess: true
+    });
+    if (!found.docs.length) {
+      await payload.create({
+        collection: 'faqs',
+        overrideAccess: true,
+        data: faq
+      });
+    }
+  }
+  console.log('[seed] Verified FAQs.');
+
+  // 4. Resources
+  for (const res of SEED_RESOURCES) {
+    const found = await payload.find({
+      collection: 'resources',
+      where: { title: { equals: res.title } },
+      limit: 1,
+      overrideAccess: true
+    });
+    if (!found.docs.length) {
+      await payload.create({
+        collection: 'resources',
+        overrideAccess: true,
+        data: res
+      });
+    }
+  }
+  console.log('[seed] Verified Resources.');
+
+  // 5. Pages
+  const pages = buildSeedPages(offerId);
+  for (const page of pages) {
+    const found = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: page.slug } },
+      limit: 1,
+      overrideAccess: true
+    });
+    if (!found.docs.length) {
+      await payload.create({
+        collection: 'pages',
+        overrideAccess: true,
+        data: page as never
+      });
+      console.log(`[seed] Created page /${page.slug === 'home' ? '' : page.slug}`);
+    }
+  }
+
+  console.log('[seed] Complete.');
+  process.exit(0);
+}
+
+run().catch(err => {
+  console.error('[seed] Failed:', err);
+  process.exit(1);
+});

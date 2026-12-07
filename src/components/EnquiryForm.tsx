@@ -1,0 +1,456 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import Script from 'next/script';
+import React, { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '@/lib/analytics';
+import {
+  CONTACT_METHODS,
+  DESIGNATIONS,
+  EXPECTED_LEARNERS_OPTIONS,
+  type EnquiryType,
+  INDIAN_STATES_AND_UTS,
+  INSTITUTION_TYPES,
+  TIME_WINDOWS,
+  suggestEmailCorrection
+} from '@/lib/enquiries/validation';
+
+interface EnquiryFormProps {
+  formType: EnquiryType;
+  heading?: string;
+  subheading?: string;
+  submitLabel?: string;
+  consentNoticeVersion?: string;
+  consentNoticeText?: string;
+  initialError?: string;
+  sourcePage?: string;
+}
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
+          callback: (token: string) => void;
+          'expired-callback'?: () => void;
+          'error-callback'?: () => void;
+        }
+      ) => string;
+      reset: (widgetId: string) => void;
+    };
+  }
+}
+
+export function EnquiryForm({
+  formType,
+  heading,
+  subheading,
+  submitLabel,
+  consentNoticeVersion = '2026-12-07',
+  consentNoticeText = 'I agree to be contacted by the Speak Up Step Up team regarding my enquiry and accept the Privacy Policy.',
+  initialError,
+  sourcePage
+}: EnquiryFormProps) {
+  const router = useRouter();
+  const errorSummaryRef = useRef<HTMLDivElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
+  const startedRef = useRef(false);
+
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
+
+  const [idempotencyKey, setIdempotencyKey] = useState('');
+  const [utm, setUtm] = useState<Record<string, string>>({});
+  const [referrer, setReferrer] = useState('direct/unknown');
+  const [currentPath, setCurrentPath] = useState(sourcePage || '/book-a-demo');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReady, setTurnstileReady] = useState(false);
+
+  const [emailInput, setEmailInput] = useState('');
+  const [emailSuggestion, setEmailSuggestion] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string>(initialError || '');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [inlineSuccessRef, setInlineSuccessRef] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIdempotencyKey(crypto.randomUUID());
+    const params = new URLSearchParams(window.location.search);
+    setUtm({
+      utmSource: params.get('utm_source') || '',
+      utmMedium: params.get('utm_medium') || '',
+      utmCampaign: params.get('utm_campaign') || '',
+      utmTerm: params.get('utm_term') || '',
+      utmContent: params.get('utm_content') || ''
+    });
+    setReferrer(document.referrer || 'direct/unknown');
+    setCurrentPath(sourcePage || window.location.pathname);
+
+    if (formType === 'demo') {
+      trackEvent('demo_form_view', { page: sourcePage || window.location.pathname });
+    }
+  }, [formType, sourcePage]);
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileReady || !turnstileRef.current || !window.turnstile) return;
+    if (turnstileWidgetId.current) return;
+    turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+      sitekey: turnstileSiteKey,
+      theme: 'light',
+      callback: token => setTurnstileToken(token),
+      'expired-callback': () => setTurnstileToken(''),
+      'error-callback': () => setTurnstileToken('')
+    });
+  }, [turnstileReady, turnstileSiteKey]);
+
+  const markStarted = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    if (formType === 'demo') {
+      trackEvent('demo_form_start', { page: currentPath });
+    }
+  };
+
+  const focusFirstError = (errors: Record<string, string>) => {
+    const firstField = Object.keys(errors)[0];
+    if (firstField && formRef.current) {
+      const target = formRef.current.querySelector<HTMLElement>(`[name="${firstField}"]`);
+      if (target) {
+        target.focus();
+        return;
+      }
+    }
+    errorSummaryRef.current?.focus();
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setFormError('');
+    setFieldErrors({});
+
+    const fd = new FormData(e.currentTarget);
+    const payload: Record<string, unknown> = {};
+    fd.forEach((v, k) => {
+      payload[k] = typeof v === 'string' ? v : '';
+    });
+    payload.consent = fd.get('consent') === 'on';
+    if (turnstileToken) {
+      payload.turnstileToken = turnstileToken;
+    }
+
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = (await res.json()) as {
+        ok: boolean;
+        reference?: string;
+        error?: string;
+        fieldErrors?: Record<string, string>;
+      };
+
+      if (!res.ok || !json.ok) {
+        const errs = json.fieldErrors || {};
+        setFieldErrors(errs);
+        const errMsg = json.error || 'Please review your entries and try again.';
+        setFormError(errMsg);
+        trackEvent('demo_form_error', { type: formType, reason: Object.keys(errs)[0] || 'server' });
+        if (turnstileWidgetId.current && window.turnstile) {
+          window.turnstile.reset(turnstileWidgetId.current);
+          setTurnstileToken('');
+        }
+        setSubmitting(false);
+        requestAnimationFrame(() => focusFirstError(errs));
+        return;
+      }
+
+      trackEvent('demo_form_submit_success', { type: formType });
+
+      if (formType === 'demo') {
+        const refParam = json.reference ? `?ref=${encodeURIComponent(json.reference)}` : '';
+        router.push(`/book-a-demo/thank-you${refParam}`);
+      } else {
+        setInlineSuccessRef(json.reference || 'Received');
+        formRef.current?.reset();
+        setEmailInput('');
+        setEmailSuggestion(null);
+        setIdempotencyKey(crypto.randomUUID());
+        setSubmitting(false);
+      }
+    } catch {
+      trackEvent('demo_form_error', { type: formType, reason: 'network' });
+      setFormError('Network error while submitting. Please try again or reach us via WhatsApp.');
+      setSubmitting(false);
+    }
+  };
+
+  if (inlineSuccessRef) {
+    return (
+      <div className="enquiry-card" role="status" aria-live="polite">
+        <h3>Thank you — enquiry received</h3>
+        <p>
+          Reference: <strong>{inlineSuccessRef}</strong>
+        </p>
+        <p>Our team will reach out to you within one business day via phone or WhatsApp.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      ref={formRef}
+      method="POST"
+      action="/api/enquiries"
+      onSubmit={handleSubmit}
+      onFocus={markStarted}
+      className="enquiry-card"
+      noValidate
+    >
+      {turnstileSiteKey ? (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onLoad={() => setTurnstileReady(true)}
+        />
+      ) : null}
+
+      {heading ? <h3 className="enquiry-heading">{heading}</h3> : null}
+      {subheading ? <p className="enquiry-sub">{subheading}</p> : null}
+
+      {formError ? (
+        <div ref={errorSummaryRef} tabIndex={-1} role="alert" className="form-alert-error">
+          <strong>Please fix the following:</strong> {formError}
+        </div>
+      ) : null}
+
+      <input type="hidden" name="enquiryType" value={formType} />
+      <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
+      <input type="hidden" name="consentNoticeVersion" value={consentNoticeVersion} />
+      <input type="hidden" name="sourcePage" value={currentPath} />
+      <input type="hidden" name="referrer" value={referrer} />
+      <input type="hidden" name="turnstileToken" value={turnstileToken} />
+      <input type="hidden" name="utmSource" value={utm.utmSource || ''} />
+      <input type="hidden" name="utmMedium" value={utm.utmMedium || ''} />
+      <input type="hidden" name="utmCampaign" value={utm.utmCampaign || ''} />
+      <input type="hidden" name="utmTerm" value={utm.utmTerm || ''} />
+      <input type="hidden" name="utmContent" value={utm.utmContent || ''} />
+
+      {/* Honeypot field for bot filtering (§8.4) */}
+      <div style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
+        <label>
+          Website
+          <input type="text" name="website_url" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      <div className="form-grid">
+        <label className="form-field">
+          <span>Contact name *</span>
+          <input
+            type="text"
+            name="contactName"
+            required
+            minLength={2}
+            maxLength={80}
+            autoComplete="name"
+            aria-invalid={Boolean(fieldErrors.contactName)}
+          />
+          {fieldErrors.contactName ? <span className="field-err">{fieldErrors.contactName}</span> : null}
+        </label>
+
+        <label className="form-field">
+          <span>Phone / WhatsApp {formType === 'demo' ? '*' : ''}</span>
+          <input
+            type="tel"
+            name="phone"
+            required={formType === 'demo'}
+            maxLength={40}
+            autoComplete="tel"
+            placeholder="e.g. 98765 43210 or +91 98765 43210"
+            aria-invalid={Boolean(fieldErrors.phone)}
+          />
+          {fieldErrors.phone ? <span className="field-err">{fieldErrors.phone}</span> : null}
+        </label>
+
+        <label className="form-field">
+          <span>Email {formType === 'demo' ? '(optional)' : ''}</span>
+          <input
+            type="email"
+            name="email"
+            maxLength={160}
+            autoComplete="email"
+            value={emailInput}
+            onChange={e => {
+              const val = e.target.value;
+              setEmailInput(val);
+              setEmailSuggestion(suggestEmailCorrection(val));
+            }}
+            aria-invalid={Boolean(fieldErrors.email)}
+          />
+          {emailSuggestion ? (
+            <button
+              type="button"
+              className="email-typo-hint"
+              onClick={() => {
+                setEmailInput(emailSuggestion);
+                setEmailSuggestion(null);
+              }}
+            >
+              Did you mean {emailSuggestion}? Click to fix
+            </button>
+          ) : null}
+          {fieldErrors.email ? <span className="field-err">{fieldErrors.email}</span> : null}
+        </label>
+
+        {formType === 'demo' ? (
+          <>
+            <label className="form-field">
+              <span>Institution name *</span>
+              <input
+                type="text"
+                name="institutionName"
+                required
+                minLength={2}
+                maxLength={120}
+                autoComplete="organization"
+                aria-invalid={Boolean(fieldErrors.institutionName)}
+              />
+              {fieldErrors.institutionName ? <span className="field-err">{fieldErrors.institutionName}</span> : null}
+            </label>
+
+            <label className="form-field">
+              <span>Institution type *</span>
+              <select name="institutionType" required defaultValue="" aria-invalid={Boolean(fieldErrors.institutionType)}>
+                <option value="" disabled>
+                  Select institution type
+                </option>
+                {INSTITUTION_TYPES.map(opt => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.institutionType ? <span className="field-err">{fieldErrors.institutionType}</span> : null}
+            </label>
+
+            <label className="form-field">
+              <span>Designation *</span>
+              <select name="designation" required defaultValue="" aria-invalid={Boolean(fieldErrors.designation)}>
+                <option value="" disabled>
+                  Select designation
+                </option>
+                {DESIGNATIONS.map(opt => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.designation ? <span className="field-err">{fieldErrors.designation}</span> : null}
+            </label>
+
+            <label className="form-field">
+              <span>City *</span>
+              <input type="text" name="city" required minLength={2} maxLength={120} aria-invalid={Boolean(fieldErrors.city)} />
+              {fieldErrors.city ? <span className="field-err">{fieldErrors.city}</span> : null}
+            </label>
+
+            <label className="form-field">
+              <span>State / Region *</span>
+              <select name="state" required defaultValue="" aria-invalid={Boolean(fieldErrors.state)}>
+                <option value="" disabled>
+                  Select state or Outside India
+                </option>
+                {INDIAN_STATES_AND_UTS.map(st => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.state ? <span className="field-err">{fieldErrors.state}</span> : null}
+            </label>
+
+            <label className="form-field">
+              <span>Expected number of learners (optional)</span>
+              <select name="expectedLearners" defaultValue="">
+                <option value="">Not sure</option>
+                {EXPECTED_LEARNERS_OPTIONS.filter(x => x !== 'Not sure').map(opt => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="form-field">
+              <span>Preferred contact method (optional)</span>
+              <select name="preferredMethod" defaultValue="whatsapp">
+                {CONTACT_METHODS.map(opt => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="form-field">
+              <span>Preferred time (optional)</span>
+              <select name="preferredTime" defaultValue="">
+                <option value="">Any time</option>
+                {TIME_WINDOWS.map(opt => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="form-field">
+              <span>Preferred demo date range (optional)</span>
+              <input type="text" name="preferredDates" maxLength={120} placeholder="e.g. Next Tuesday–Thursday" />
+            </label>
+          </>
+        ) : null}
+      </div>
+
+      {formType !== 'game_waitlist' ? (
+        <label className="form-field">
+          <span>Message {formType === 'general' ? '*' : '(optional)'}</span>
+          <textarea
+            name="message"
+            rows={3}
+            required={formType === 'general'}
+            maxLength={1000}
+            aria-invalid={Boolean(fieldErrors.message)}
+          />
+          {fieldErrors.message ? <span className="field-err">{fieldErrors.message}</span> : null}
+        </label>
+      ) : null}
+
+      <label className="consent-check">
+        <input type="checkbox" name="consent" required aria-invalid={Boolean(fieldErrors.consent)} />
+        <span>
+          {consentNoticeText}{' '}
+          <Link href="/privacy-policy" target="_blank">
+            Privacy Policy
+          </Link>
+        </span>
+      </label>
+      {fieldErrors.consent ? <span className="field-err">{fieldErrors.consent}</span> : null}
+
+      {turnstileSiteKey ? <div ref={turnstileRef} /> : null}
+
+      <button type="submit" disabled={submitting} className="btn-submit">
+        {submitting ? 'Submitting…' : submitLabel || (formType === 'demo' ? 'Book a free demo' : 'Send enquiry')}
+      </button>
+    </form>
+  );
+}

@@ -1,0 +1,76 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { postgresAdapter } from '@payloadcms/db-postgres';
+import { redirectsPlugin } from '@payloadcms/plugin-redirects';
+import { seoPlugin } from '@payloadcms/plugin-seo';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { buildConfig } from 'payload';
+import sharp from 'sharp';
+import { isAdmin, isPublisherOrAdmin } from './cms/access';
+import { AuditLogs } from './cms/collections/AuditLogs';
+import { Enquiries } from './cms/collections/Enquiries';
+import { Faqs } from './cms/collections/Faqs';
+import { Media } from './cms/collections/Media';
+import { Offers } from './cms/collections/Offers';
+import { Pages } from './cms/collections/Pages';
+import { Resources } from './cms/collections/Resources';
+import { Testimonials } from './cms/collections/Testimonials';
+import { Users } from './cms/collections/Users';
+import { SiteSettings } from './cms/globals/SiteSettings';
+
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
+const dbUri = process.env.DATABASE_URI || '';
+const isSupabaseDb = /supabase\.(co|com)/i.test(dbUri);
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname)
+    },
+    meta: {
+      titleSuffix: ' — Speak Up Step Up CMS'
+    }
+  },
+  collections: [Users, Pages, Media, Faqs, Testimonials, Offers, Resources, Enquiries, AuditLogs],
+  globals: [SiteSettings],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || 'dev-only-secret-change-in-production',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts')
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString: dbUri,
+      max: 10,
+      ssl: isSupabaseDb ? { rejectUnauthorized: false } : undefined
+    }
+  }),
+  sharp,
+  plugins: [
+    seoPlugin({
+      collections: ['pages'],
+      uploadsCollection: 'media',
+      generateTitle: ({ doc }) => `${doc?.title || 'Speak Up Step Up'} | Speak Up Step Up`,
+      generateDescription: ({ doc }) =>
+        (doc?.meta as { description?: string } | undefined)?.description ||
+        'Classroom spoken English game for schools, colleges, and coaching institutes: seven tenses on one time line.'
+    }),
+    redirectsPlugin({
+      collections: ['pages'],
+      redirectTypes: ['301', '302'],
+      overrides: {
+        access: {
+          read: () => true,
+          create: isPublisherOrAdmin,
+          update: isPublisherOrAdmin,
+          delete: isAdmin
+        },
+        admin: {
+          group: 'Content'
+        }
+      }
+    })
+  ]
+});
