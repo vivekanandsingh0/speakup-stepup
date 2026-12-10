@@ -26,10 +26,9 @@ export function buildPageMetadata(
     settings?.defaultSeoDescription ||
     'Classroom English speaking and tense game for schools, colleges, and coaching institutes.';
 
+  const metaImageObj = typeof page?.meta?.image === 'object' ? page.meta.image : null;
   const metaImage =
-    typeof page?.meta?.image === 'object' && page.meta.image?.url
-      ? page.meta.image.url
-      : settings?.defaultOgImageUrl || '/assets/og-speakup-stepup.png';
+    metaImageObj?.supabaseUrl || metaImageObj?.url || settings?.defaultOgImageUrl || '/assets/og-speakup-stepup.png';
 
   const absoluteOgImage = metaImage.startsWith('http') ? metaImage : `${baseUrl}${metaImage}`;
   const isStaging = process.env.IS_STAGING === 'true';

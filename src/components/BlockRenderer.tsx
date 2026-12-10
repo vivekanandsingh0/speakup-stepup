@@ -31,7 +31,7 @@ interface ResourceItem {
   resourceType: string;
   version?: string;
   publishedDate?: string;
-  file?: { url?: string; filename?: string } | null;
+  file?: { url?: string; supabaseUrl?: string; filename?: string } | null;
   fallbackUrl?: string;
   downloadFilename?: string;
   fileSizeLabel?: string;
@@ -767,7 +767,7 @@ export function BlockRenderer({
                   </div>
                   <div className="cards-grid">
                     {resources.map(res => {
-                      const fileHref = res.file?.url || res.fallbackUrl || '#';
+                      const fileHref = res.file?.supabaseUrl || res.file?.url || res.fallbackUrl || '#';
                       const dlName = res.downloadFilename || res.file?.filename || 'resource.pdf';
                       return (
                         <div key={res.id} className="card-box">

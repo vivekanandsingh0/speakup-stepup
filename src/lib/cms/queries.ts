@@ -16,7 +16,7 @@ export interface CmsPageDoc {
   meta?: {
     title?: string | null;
     description?: string | null;
-    image?: { url?: string | null; alt?: string | null } | number | string | null;
+    image?: { url?: string | null; supabaseUrl?: string | null; alt?: string | null } | number | string | null;
   } | null;
   blocks?: Array<Record<string, unknown>> | null;
 }
@@ -231,7 +231,7 @@ interface TestimonialDoc {
   name: string;
   role: string;
   institution: string;
-  photo?: { url?: string; alt?: string } | null;
+  photo?: { url?: string; supabaseUrl?: string; alt?: string } | null;
 }
 
 const fetchTestimonialsCached = unstable_cache(
@@ -268,7 +268,7 @@ interface ResourceDoc {
   resourceType: string;
   version?: string;
   publishedDate?: string;
-  file?: { url?: string; filename?: string } | null;
+  file?: { url?: string; supabaseUrl?: string; filename?: string } | null;
   fallbackUrl?: string;
   downloadFilename?: string;
   fileSizeLabel?: string;

@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: speakup-stepup-web
+    runtime: node
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: CRM_PROVIDER
+        value: hubspot
+      - key: HUBSPOT_CREATE_DEAL
+        value: "true"
+      - key: HUBSPOT_DEAL_PIPELINE
+        value: default
+      - key: HUBSPOT_DEAL_STAGE
+        value: appointmentscheduled
+      - key: CRM_TIMEOUT_MS
+        value: "8000"
+      - key: SUPABASE_MEDIA_BUCKET
+        value: cms-media
+      - key: NEXT_PUBLIC_PLAUSIBLE_DOMAIN
+        value: speakupstepup.com
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: DATABASE_URI
+        sync: false
+      - key: PAYLOAD_SECRET
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: HUBSPOT_PRIVATE_APP_TOKEN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ALERT_EMAIL_TO
+        sync: false
+      - key: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: CRON_SECRET
+        sync: false
