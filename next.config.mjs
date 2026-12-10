@@ -64,7 +64,10 @@ const nextConfig = {
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
-      { key: 'X-Frame-Options', value: 'SAMEORIGIN' }
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
+      { key: 'X-DNS-Prefetch-Control', value: 'off' },
+      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }
     ];
 
     if (isProd) {
@@ -78,6 +81,19 @@ const nextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders
+      },
+      {
+        source: '/admin/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
+        ]
+      },
+      {
+        source: '/api/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' }
+        ]
       },
       {
         source: '/game.html',

@@ -22,6 +22,13 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 const dbUri = process.env.DATABASE_URI || '';
 const isSupabaseDb = /supabase\.(co|com)/i.test(dbUri);
+const isProductionRuntime =
+  process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build';
+const payloadSecret = process.env.PAYLOAD_SECRET?.trim() || '';
+
+if (isProductionRuntime && (!payloadSecret || payloadSecret.length < 32 || payloadSecret.includes('dev-only'))) {
+  throw new Error('PAYLOAD_SECRET must be set to a strong >= 32 character random secret in production.');
+}
 
 export default buildConfig({
   admin: {
@@ -36,7 +43,7 @@ export default buildConfig({
   collections: [Users, Pages, Media, Faqs, Testimonials, Offers, Resources, Enquiries, AuditLogs],
   globals: [SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || 'dev-only-secret-change-in-production',
+  secret: payloadSecret || 'dev-only-secret-change-in-production',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts')
   },

@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload';
+import type { CollectionConfig, Where } from 'payload';
 import { canEditContent, isPublisherOrAdmin } from '../access';
 import { recordAuditLog, revalidateCmsCache } from '../audit';
 
@@ -10,7 +10,17 @@ export const Offers: CollectionConfig = {
     group: 'Content'
   },
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => {
+      if (user) return true;
+      const nowIso = new Date().toISOString();
+      const where: Where = {
+        and: [
+          { startsAtIst: { less_than_equal: nowIso } },
+          { endsAtIst: { greater_than_equal: nowIso } }
+        ]
+      };
+      return where;
+    },
     create: canEditContent,
     update: canEditContent,
     delete: isPublisherOrAdmin

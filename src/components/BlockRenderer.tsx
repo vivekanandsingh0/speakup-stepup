@@ -2,6 +2,7 @@ import Link from 'next/link';
 import React from 'react';
 import { formatIstDate, isOfferActive, type OfferRecord, toEmbedVideoInfo } from '@/lib/cms/offers';
 import type { CmsSiteSettings } from '@/lib/cms/queries';
+import { sanitizeHref } from '@/lib/security/sanitize';
 import { EnquiryForm } from './EnquiryForm';
 import { ObfuscatedEmail } from './ObfuscatedEmail';
 import { ResourceDownloadLink } from './ResourceDownloadLink';
@@ -96,7 +97,7 @@ export function BlockRenderer({
           case 'hero': {
             const pImg = mediaMeta(block.primaryImage, block.primaryImageFallbackUrl);
             const sImg = mediaMeta(block.secondaryImage, block.secondaryImageFallbackUrl);
-            const secondaryHref = String(block.secondaryCtaHref || '');
+            const secondaryHref = sanitizeHref(String(block.secondaryCtaHref || ''), '');
             const secondaryDownload = String(block.secondaryDownloadName || '');
             return (
               <section key={key} className="section hero-section">
@@ -106,7 +107,7 @@ export function BlockRenderer({
                     <h1 className="hero-h1">{String(block.heading || '')}</h1>
                     <p className="lead">{String(block.subheading || '')}</p>
                     <div className="cta-row">
-                      <Link href={String(block.primaryCtaHref || '/book-a-demo')} className="btn-primary">
+                      <Link href={sanitizeHref(String(block.primaryCtaHref || '/book-a-demo'), '/book-a-demo')} className="btn-primary">
                         {String(block.primaryCtaLabel || 'Book a free demo')}
                       </Link>
                       {block.secondaryCtaLabel && secondaryHref ? (
@@ -225,7 +226,7 @@ export function BlockRenderer({
                     ) : null}
                     {block.ctaLabel && block.ctaHref ? (
                       <div>
-                        <Link href={String(block.ctaHref)} className="btn-primary">
+                        <Link href={sanitizeHref(String(block.ctaHref), '/book-a-demo')} className="btn-primary">
                           {String(block.ctaLabel)}
                         </Link>
                       </div>
@@ -577,7 +578,7 @@ export function BlockRenderer({
                       {block.ctaCardBody ? <p style={{ color: '#E8E3DA', margin: 0 }}>{String(block.ctaCardBody)}</p> : null}
                       {block.ctaCardButtonLabel && block.ctaCardButtonHref ? (
                         <div>
-                          <Link href={String(block.ctaCardButtonHref)} className="btn-primary">
+                          <Link href={sanitizeHref(String(block.ctaCardButtonHref), '/book-a-demo')} className="btn-primary">
                             {String(block.ctaCardButtonLabel)}
                           </Link>
                         </div>
@@ -605,7 +606,7 @@ export function BlockRenderer({
                       </p>
                       {offer.linkUrl ? (
                         <div>
-                          <Link href={offer.linkUrl} className="btn-primary">
+                          <Link href={sanitizeHref(offer.linkUrl, '/book-a-demo')} className="btn-primary">
                             {offer.linkLabel || 'Book a free demo'}
                           </Link>
                         </div>
@@ -678,7 +679,7 @@ export function BlockRenderer({
 
           case 'ctaBanner': {
             const variant = String(block.variant || 'gold');
-            const href = String(block.buttonHref || '/book-a-demo');
+            const href = sanitizeHref(String(block.buttonHref || '/book-a-demo'), '/book-a-demo');
             const dl = String(block.downloadName || '');
             return (
               <section key={key} className="section" style={{ paddingTop: 24 }}>
@@ -767,7 +768,8 @@ export function BlockRenderer({
                   </div>
                   <div className="cards-grid">
                     {resources.map(res => {
-                      const fileHref = res.file?.supabaseUrl || res.file?.url || res.fallbackUrl || '#';
+                      const fileHref = sanitizeHref(res.file?.supabaseUrl || res.file?.url || res.fallbackUrl, '#');
+                      const videoHref = sanitizeHref(res.videoUrl, '#');
                       const dlName = res.downloadFilename || res.file?.filename || 'resource.pdf';
                       return (
                         <div key={res.id} className="card-box">
@@ -778,7 +780,7 @@ export function BlockRenderer({
                             {[res.version, res.publishedDate, res.fileSizeLabel].filter(Boolean).join(' · ')}
                           </p>
                           {res.resourceType === 'video' && res.videoUrl ? (
-                            <Link href={res.videoUrl} className="btn-outline" target="_blank" rel="noopener noreferrer">
+                            <Link href={videoHref} className="btn-outline" target="_blank" rel="noopener noreferrer">
                               Watch video
                             </Link>
                           ) : (
@@ -846,7 +848,7 @@ export function BlockRenderer({
                     {settings?.linkedinUrl ? (
                       <span>
                         LinkedIn:{' '}
-                        <a href={settings.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                        <a href={sanitizeHref(settings.linkedinUrl, 'https://linkedin.com')} target="_blank" rel="noopener noreferrer">
                           speakupstepup
                         </a>
                       </span>

@@ -2,29 +2,47 @@ const WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const MAX_REQUESTS_PER_WINDOW = 5;
 
 const ipBuckets = new Map<string, number[]>();
+const authBuckets = new Map<string, number[]>();
 
-export function checkRateLimit(ip: string): { allowed: boolean; remaining: number } {
-  const key = ip || 'unknown';
+function consumeRateLimitBucket(
+  buckets: Map<string, number[]>,
+  key: string,
+  maxRequests: number,
+  windowMs: number
+): { allowed: boolean; remaining: number } {
+  const safeKey = key || 'unknown';
   const now = Date.now();
-  const cutoff = now - WINDOW_MS;
-  const timestamps = (ipBuckets.get(key) || []).filter(ts => ts > cutoff);
+  const cutoff = now - windowMs;
+  const timestamps = (buckets.get(safeKey) || []).filter(ts => ts > cutoff);
 
-  if (timestamps.length >= MAX_REQUESTS_PER_WINDOW) {
-    ipBuckets.set(key, timestamps);
+  if (timestamps.length >= maxRequests) {
+    buckets.set(safeKey, timestamps);
     return { allowed: false, remaining: 0 };
   }
 
   timestamps.push(now);
-  ipBuckets.set(key, timestamps);
+  buckets.set(safeKey, timestamps);
 
   // Prevent unbounded growth in long-lived processes
-  if (ipBuckets.size > 5000) {
-    for (const [k, list] of ipBuckets.entries()) {
-      if (list.every(ts => ts <= cutoff)) ipBuckets.delete(k);
+  if (buckets.size > 5000) {
+    for (const [k, list] of buckets.entries()) {
+      if (list.every(ts => ts <= cutoff)) buckets.delete(k);
     }
   }
 
-  return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - timestamps.length };
+  return { allowed: true, remaining: maxRequests - timestamps.length };
+}
+
+export function checkRateLimit(ip: string): { allowed: boolean; remaining: number } {
+  return consumeRateLimitBucket(ipBuckets, ip, MAX_REQUESTS_PER_WINDOW, WINDOW_MS);
+}
+
+export function checkAuthRateLimit(
+  key: string,
+  maxAttempts = 5,
+  windowMs = 15 * 60 * 1000
+): { allowed: boolean; remaining: number } {
+  return consumeRateLimitBucket(authBuckets, key, maxAttempts, windowMs);
 }
 
 export async function verifyTurnstileToken(token: string, remoteIp: string): Promise<boolean> {

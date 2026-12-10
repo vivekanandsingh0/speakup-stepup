@@ -58,6 +58,10 @@ export const Users: CollectionConfig = {
       name: 'twoFactorEnabled',
       type: 'checkbox',
       defaultValue: false,
+      access: {
+        create: isAdminField,
+        update: isAdminField
+      },
       admin: {
         description: 'Required for Owner / Admin accounts in production (CMS-2).'
       }
@@ -68,6 +72,7 @@ export const Users: CollectionConfig = {
       hidden: true,
       access: {
         read: () => false,
+        create: () => false,
         update: isAdminField
       }
     }

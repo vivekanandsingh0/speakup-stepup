@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import type { CmsSiteSettings } from '@/lib/cms/queries';
+import { sanitizeHref } from '@/lib/security/sanitize';
 
 export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
   const [open, setOpen] = useState(false);
@@ -54,19 +55,19 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
         <nav className="nav-desktop" aria-label="Primary navigation">
           <div className="nav-links">
             {regularLinks.map(item => (
-              <Link key={item.href} href={item.href} className="nav-link">
+              <Link key={item.href} href={sanitizeHref(item.href, '/')} className="nav-link">
                 {item.label}
               </Link>
             ))}
           </div>
           <div className="nav-actions">
             {gameLink ? (
-              <Link href={gameLink.href} className="nav-play">
+              <Link href={sanitizeHref(gameLink.href, '/free-game')} className="nav-play">
                 {gameLink.label}
               </Link>
             ) : null}
             {ctaLabel && ctaHref ? (
-              <Link href={ctaHref} className="nav-demo">
+              <Link href={sanitizeHref(ctaHref, '/book-a-demo')} className="nav-demo">
                 {ctaLabel}
               </Link>
             ) : null}
@@ -108,7 +109,7 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
       <nav id="nav-drawer" className={`nav-drawer ${open ? 'open' : ''}`} aria-label="Mobile navigation" hidden={!open}>
         <div className="nav-drawer-links">
           {regularLinks.map(item => (
-            <Link key={item.href} href={item.href} className="nav-link" onClick={() => setOpen(false)}>
+            <Link key={item.href} href={sanitizeHref(item.href, '/')} className="nav-link" onClick={() => setOpen(false)}>
               {item.label}
             </Link>
           ))}
@@ -116,12 +117,12 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
         {gameLink || (ctaLabel && ctaHref) ? (
           <div className="nav-drawer-actions">
             {gameLink ? (
-              <Link href={gameLink.href} className="nav-play" onClick={() => setOpen(false)}>
+              <Link href={sanitizeHref(gameLink.href, '/free-game')} className="nav-play" onClick={() => setOpen(false)}>
                 {gameLink.label}
               </Link>
             ) : null}
             {ctaLabel && ctaHref ? (
-              <Link href={ctaHref} className="nav-demo" onClick={() => setOpen(false)}>
+              <Link href={sanitizeHref(ctaHref, '/book-a-demo')} className="nav-demo" onClick={() => setOpen(false)}>
                 {ctaLabel}
               </Link>
             ) : null}

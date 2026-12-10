@@ -58,5 +58,5 @@ export async function POST(req: Request) {
     summary: `Admin triggered manual CRM retry (${retried} records).`
   });
 
-  return NextResponse.json({ ok: true, retried });
+  return NextResponse.json({ ok: true, retried }, { headers: { 'Cache-Control': 'private, no-store, max-age=0' } });
 }

@@ -9,6 +9,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getActiveOffers, getSiteSettings } from '@/lib/cms/queries';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, getBaseUrl } from '@/lib/cms/seo';
+import { safeJsonLd } from '@/lib/security/sanitize';
 
 const inter = localFont({
   src: '../fonts/inter-latin.woff2',
@@ -63,7 +64,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([buildOrganizationJsonLd(settings), buildWebSiteJsonLd(settings)])
+            __html: safeJsonLd([buildOrganizationJsonLd(settings), buildWebSiteJsonLd(settings)])
           }}
         />
 

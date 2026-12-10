@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { createSignedPreviewToken } from '@/lib/cms/previewToken';
 import { canEditContent, canPublishField, getUserRole, isPublisherOrAdmin, publishedOrEditor } from '../access';
 import { recordAuditLog, revalidateCmsCache } from '../audit';
 import { ALL_PAGE_BLOCKS } from '../blocks';
@@ -14,7 +15,8 @@ export const Pages: CollectionConfig = {
         const slug = String(data?.slug || 'home');
         const path = slug === 'home' ? '/' : `/${slug}`;
         const base = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-        return `${base}${path}?preview=1`;
+        const token = createSignedPreviewToken(slug);
+        return `${base}${path}?preview=${encodeURIComponent(token)}`;
       }
     }
   },

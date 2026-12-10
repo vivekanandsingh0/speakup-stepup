@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import React from 'react';
 import type { CmsSiteSettings } from '@/lib/cms/queries';
+import { sanitizeHref } from '@/lib/security/sanitize';
 import { ObfuscatedEmail } from './ObfuscatedEmail';
 
 export function SiteFooter({ settings }: { settings: CmsSiteSettings | null }) {
@@ -53,14 +54,14 @@ export function SiteFooter({ settings }: { settings: CmsSiteSettings | null }) {
           <div className="footer-cols">
             <nav aria-label="Footer navigation" className="footer-nav">
               {footerLinks.map(l => (
-                <Link key={l.href} href={l.href}>
+                <Link key={l.href} href={sanitizeHref(l.href, '/')}>
                   {l.label}
                 </Link>
               ))}
             </nav>
             <div className="footer-legal">
               {legalLinks.map(l => (
-                <Link key={l.href} href={l.href}>
+                <Link key={l.href} href={sanitizeHref(l.href, '/')}>
                   {l.label}
                 </Link>
               ))}

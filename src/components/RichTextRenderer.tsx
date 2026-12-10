@@ -1,4 +1,5 @@
 import React from 'react';
+import { sanitizeHref } from '@/lib/security/sanitize';
 
 interface LexicalNode {
   type?: string;
@@ -26,7 +27,7 @@ function renderInline(node: LexicalNode, key: number): React.ReactNode {
   }
   if (node.type === 'link') {
     const href = node.fields?.url || node.url || '#';
-    const safeHref = /^(https?:|mailto:|tel:|\/)/.test(href) ? href : '#';
+    const safeHref = sanitizeHref(href, '#');
     return (
       <a
         key={key}

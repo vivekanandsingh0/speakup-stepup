@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import React from 'react';
 import { BlockRenderer } from '@/components/BlockRenderer';
+import { isAuthorizedPreview } from '@/lib/cms/preview';
 import {
   getFaqs,
   getPageBySlug,
@@ -12,6 +14,7 @@ import {
   getTestimonials
 } from '@/lib/cms/queries';
 import { buildBreadcrumbJsonLd, buildPageMetadata, buildVideoObjectJsonLd } from '@/lib/cms/seo';
+import { safeJsonLd, sanitizeHref } from '@/lib/security/sanitize';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,19 +24,18 @@ type PageProps = {
 };
 
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
-  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const [{ slug }, sp, reqHeaders] = await Promise.all([params, searchParams, headers()]);
   const pathSlug = slug.join('/');
-  const isPreview = sp?.preview === '1';
+  const isPreview = await isAuthorizedPreview(sp?.preview, pathSlug, reqHeaders);
   const [page, settings] = await Promise.all([getPageBySlug(pathSlug, isPreview), getSiteSettings()]);
   return buildPageMetadata(page, settings, pathSlug, isPreview);
 }
 
 export default async function CmsPage({ params, searchParams }: PageProps) {
-  const { slug } = await params;
-  const sp = await searchParams;
+  const [{ slug }, sp, reqHeaders] = await Promise.all([params, searchParams, headers()]);
   const pathSlug = slug.join('/');
   const pathname = `/${pathSlug}`;
-  const isPreview = sp?.preview === '1';
+  const isPreview = await isAuthorizedPreview(sp?.preview, pathSlug, reqHeaders);
 
   const [page, settings, faqs, testimonials, resources] = await Promise.all([
     getPageBySlug(pathSlug, isPreview),
@@ -46,8 +48,9 @@ export default async function CmsPage({ params, searchParams }: PageProps) {
   if (!page) {
     const redir = await getRedirectForPath(pathname);
     if (redir) {
-      if (redir.status === 301) permanentRedirect(redir.to);
-      else redirect(redir.to);
+      const safeTarget = sanitizeHref(redir.to, '/');
+      if (redir.status === 301) permanentRedirect(safeTarget);
+      else redirect(safeTarget);
     }
     notFound();
   }
@@ -111,7 +114,7 @@ export default async function CmsPage({ params, searchParams }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)
+          __html: safeJsonLd(schemas.length === 1 ? schemas[0] : schemas)
         }}
       />
     </>

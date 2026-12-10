@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import React from 'react';
 import { BlockRenderer } from '@/components/BlockRenderer';
+import { isAuthorizedPreview } from '@/lib/cms/preview';
 import { getFaqs, getPageBySlug, getResources, getSiteSettings, getTestimonials } from '@/lib/cms/queries';
 import { buildPageMetadata, buildVideoObjectJsonLd } from '@/lib/cms/seo';
+import { safeJsonLd } from '@/lib/security/sanitize';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,8 +15,8 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ preview?: string }>;
 }): Promise<Metadata> {
-  const sp = await searchParams;
-  const isPreview = sp?.preview === '1';
+  const [sp, reqHeaders] = await Promise.all([searchParams, headers()]);
+  const isPreview = await isAuthorizedPreview(sp?.preview, 'home', reqHeaders);
   const [page, settings] = await Promise.all([getPageBySlug('home', isPreview), getSiteSettings()]);
   return buildPageMetadata(page, settings, '/', isPreview);
 }
@@ -23,8 +26,8 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ preview?: string }>;
 }) {
-  const sp = await searchParams;
-  const isPreview = sp?.preview === '1';
+  const [sp, reqHeaders] = await Promise.all([searchParams, headers()]);
+  const isPreview = await isAuthorizedPreview(sp?.preview, 'home', reqHeaders);
 
   const [page, settings, faqs, testimonials, resources] = await Promise.all([
     getPageBySlug('home', isPreview),
@@ -78,7 +81,7 @@ export default async function HomePage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(videoSchemas.length === 1 ? videoSchemas[0] : videoSchemas)
+            __html: safeJsonLd(videoSchemas.length === 1 ? videoSchemas[0] : videoSchemas)
           }}
         />
       )}

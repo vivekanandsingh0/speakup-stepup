@@ -16,7 +16,8 @@
     "lint": "eslint src tests",
     "seed": "tsx --env-file=.env src/seed/runSeed.ts",
     "crm:hubspot:setup": "tsx --env-file=.env src/lib/enquiries/setupHubspot.ts",
-    "crm:sync": "tsx --env-file=.env src/lib/enquiries/runWorker.ts"
+    "crm:sync": "tsx --env-file=.env src/lib/enquiries/runWorker.ts",
+    "security:lockdown-rls": "tsx --env-file=.env src/lib/security/lockdownRls.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

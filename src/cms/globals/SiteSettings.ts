@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload';
-import { isAdmin } from '../access';
+import { isAdmin, isAdminField } from '../access';
 import { recordAuditLog, revalidateCmsCache } from '../audit';
 
 export const SiteSettings: GlobalConfig = {
@@ -67,7 +67,14 @@ export const SiteSettings: GlobalConfig = {
     },
     { name: 'defaultOgImageUrl', type: 'text', defaultValue: '/assets/og-speakup-stepup.png' },
     { name: 'plausibleDomain', type: 'text', defaultValue: 'speakupstepup.com' },
-    { name: 'notificationEmails', type: 'text', defaultValue: 'hello@speakupstepup.com' },
+    {
+      name: 'notificationEmails',
+      type: 'text',
+      defaultValue: 'hello@speakupstepup.com',
+      access: {
+        read: isAdminField
+      }
+    },
     {
       name: 'enquirySuccessSla',
       type: 'text',
