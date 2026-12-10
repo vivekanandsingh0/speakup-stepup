@@ -11,8 +11,8 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
   const logoUrl = settings?.logoUrl || '/assets/89f478709397fde851da0dedbd5e4d3b.png';
   const partnerLogoUrl = settings?.partnerLogoUrl || '/assets/4b3301ff3fc577b5c966e9ecee22b291.png';
   const partnerLogoAlt = settings?.partnerLogoAlt || 'Tricks – Let’s Connect the Dots';
-  const ctaLabel = settings?.headerCtaLabel || 'Book a free demo';
-  const ctaHref = settings?.headerCtaHref || '/book-a-demo';
+  const ctaLabel = settings?.headerCtaLabel?.trim() || '';
+  const ctaHref = settings?.headerCtaHref?.trim() || '';
 
   const navLinks = settings?.headerLinks?.length
     ? settings.headerLinks
@@ -22,8 +22,7 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
         { label: 'For schools', href: '/for-schools-and-colleges', isGameLink: false },
         { label: 'Resources', href: '/resources', isGameLink: false },
         { label: 'About', href: '/about', isGameLink: false },
-        { label: 'Contact', href: '/contact', isGameLink: false },
-        { label: 'Free game', href: '/free-game', isGameLink: true }
+        { label: 'Contact', href: '/contact', isGameLink: false }
       ];
 
   useEffect(() => {
@@ -66,9 +65,11 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
                 {gameLink.label}
               </Link>
             ) : null}
-            <Link href={ctaHref} className="nav-demo">
-              {ctaLabel}
-            </Link>
+            {ctaLabel && ctaHref ? (
+              <Link href={ctaHref} className="nav-demo">
+                {ctaLabel}
+              </Link>
+            ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={partnerLogoUrl} alt={partnerLogoAlt} className="nav-tricks" width={118} height={38} />
           </div>
@@ -112,16 +113,20 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
             </Link>
           ))}
         </div>
-        <div className="nav-drawer-actions">
-          {gameLink ? (
-            <Link href={gameLink.href} className="nav-play" onClick={() => setOpen(false)}>
-              {gameLink.label}
-            </Link>
-          ) : null}
-          <Link href={ctaHref} className="nav-demo" onClick={() => setOpen(false)}>
-            {ctaLabel}
-          </Link>
-        </div>
+        {gameLink || (ctaLabel && ctaHref) ? (
+          <div className="nav-drawer-actions">
+            {gameLink ? (
+              <Link href={gameLink.href} className="nav-play" onClick={() => setOpen(false)}>
+                {gameLink.label}
+              </Link>
+            ) : null}
+            {ctaLabel && ctaHref ? (
+              <Link href={ctaHref} className="nav-demo" onClick={() => setOpen(false)}>
+                {ctaLabel}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
         <div className="nav-drawer-footer">
           <span>{settings?.tagline || 'Learn as you play'}</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}

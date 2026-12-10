@@ -593,34 +593,84 @@ export function BlockRenderer({
             const offer = block.offer as OfferRecord | null;
             if (!offer || typeof offer !== 'object' || !isOfferActive(offer)) return null; // WEB-7 auto-expiry
             const includeForm = Boolean(block.includeInlineSignupForm);
+            if (!includeForm) {
+              return (
+                <section key={key} className="section band-brown">
+                  <div className="container split-grid">
+                    <div className="split-body">
+                      {offer.eyebrow ? <p className="eyebrow-gold">{offer.eyebrow}</p> : null}
+                      <h2 className="h2" style={{ color: '#FFFFFF' }}>{offer.title}</h2>
+                      <p style={{ color: '#F3E9DC', fontSize: 18, lineHeight: 1.6, margin: 0 }}>
+                        {offer.text} (Offer valid until <strong>{formatIstDate(offer.endsAtIst)}</strong>)
+                      </p>
+                      {offer.linkUrl ? (
+                        <div>
+                          <Link href={offer.linkUrl} className="btn-primary">
+                            {offer.linkLabel || 'Book a free demo'}
+                          </Link>
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                </section>
+              );
+            }
+
+            const phone = settings?.contactPhone || '+91 88600 50157';
+            const whatsapp = (settings?.whatsappNumber || '918860050157').replace(/\D/g, '');
+            const prefill = encodeURIComponent(
+              settings?.whatsappPrefill || 'Hi, I’d like to know more about Speak Up Step Up'
+            );
+
             return (
               <section key={key} className="section band-brown">
-                <div className="container split-grid">
-                  <div className="split-body">
-                    {offer.eyebrow ? <p className="eyebrow-gold">{offer.eyebrow}</p> : null}
+                <div className="container offer-demo-grid">
+                  <div className="offer-demo-copy">
+                    {offer.eyebrow ? <span className="offer-badge">{offer.eyebrow}</span> : null}
                     <h2 className="h2" style={{ color: '#FFFFFF' }}>{offer.title}</h2>
-                    <p style={{ color: '#F3E9DC', fontSize: 18, lineHeight: 1.6, margin: 0 }}>
-                      {offer.text} (Offer valid until <strong>{formatIstDate(offer.endsAtIst)}</strong>)
-                    </p>
-                    {!includeForm && offer.linkUrl ? (
-                      <div>
-                        <Link href={offer.linkUrl} className="btn-primary">
-                          {offer.linkLabel || 'Book a free demo'}
-                        </Link>
-                      </div>
-                    ) : null}
-                  </div>
-                  {includeForm ? (
-                    <div className="split-media">
-                      <EnquiryForm
-                        formType="demo"
-                        heading="Book a demo or sign up"
-                        consentNoticeVersion={settings?.consentNoticeVersion || '2026-12-07'}
-                        consentNoticeText={settings?.consentNoticeText || undefined}
-                        sourcePage={sourcePath}
-                      />
+                    <p className="offer-lead">{offer.text}</p>
+
+                    <div className="offer-meta-card">
+                      <p className="offer-meta-row">
+                        <strong>Offer validity:</strong> Until {formatIstDate(offer.endsAtIst)}
+                      </p>
+                      {settings?.enquirySuccessSla ? (
+                        <p className="offer-meta-row">
+                          <strong>Next step:</strong> {settings.enquirySuccessSla}
+                        </p>
+                      ) : null}
+                      {settings?.regionsServed ? (
+                        <p className="offer-meta-row">
+                          <strong>Regions:</strong> {settings.regionsServed}
+                        </p>
+                      ) : null}
                     </div>
-                  ) : null}
+
+                    <div className="offer-direct-actions">
+                      <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="btn-brown-outline">
+                        Call {phone}
+                      </a>
+                      <a
+                        href={`https://wa.me/${whatsapp}?text=${prefill}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-brown-outline"
+                      >
+                        WhatsApp team
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="offer-demo-form-wrap">
+                    <EnquiryForm
+                      formType="demo"
+                      heading="Book a demo or sign up"
+                      subheading="Required fields take under 60 seconds."
+                      consentNoticeVersion={settings?.consentNoticeVersion || '2026-12-07'}
+                      consentNoticeText={settings?.consentNoticeText || undefined}
+                      sourcePage={sourcePath}
+                    />
+                  </div>
                 </div>
               </section>
             );

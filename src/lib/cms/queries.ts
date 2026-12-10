@@ -1,6 +1,7 @@
 import config from '@payload-config';
 import { unstable_cache } from 'next/cache';
 import { getPayload } from 'payload';
+import { cache } from 'react';
 import { isOfferActive, type OfferRecord } from './offers';
 
 export interface CmsPageDoc {
@@ -55,91 +56,130 @@ const hasDatabase = () => {
   return Boolean(uri.length > 0 && !uri.includes('[YOUR-DATABASE-PASSWORD]'));
 };
 
-export const getSiteSettings = unstable_cache(
-  async (): Promise<CmsSiteSettings | null> => {
-    if (!hasDatabase()) return null;
+function formatErr(err: unknown): string {
+  if (err instanceof Error) return err.message || err.name;
+  if (err === null || err === undefined) return 'Transient connection closed';
+  return String(err);
+}
+
+/**
+ * Retries transient Postgres/Supabase idle-socket failures once before propagating.
+ * Intentionally throws on persistent error so `unstable_cache` never caches `null` or `[]`.
+ */
+async function withDbRetry<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (firstErr) {
+    await new Promise(resolve => setTimeout(resolve, 150));
     try {
+      return await fn();
+    } catch {
+      throw firstErr instanceof Error ? firstErr : new Error(formatErr(firstErr));
+    }
+  }
+}
+
+const fetchSiteSettingsCached = unstable_cache(
+  async (): Promise<CmsSiteSettings | null> =>
+    withDbRetry(async () => {
       const payload = await getPayload({ config });
       const settings = await payload.findGlobal({ slug: 'site-settings', overrideAccess: true });
       return settings as unknown as CmsSiteSettings;
-    } catch (err) {
-      console.error('[cms] getSiteSettings failed:', err);
-      return null;
-    }
-  },
+    }),
   ['cms-site-settings'],
   { tags: ['cms'], revalidate: 60 }
 );
 
-export const getPageBySlug = async (slug: string, isPreview = false): Promise<CmsPageDoc | null> => {
+export const getSiteSettings = cache(async (): Promise<CmsSiteSettings | null> => {
   if (!hasDatabase()) return null;
+  try {
+    return await fetchSiteSettingsCached();
+  } catch (err) {
+    console.error('[cms] getSiteSettings failed:', formatErr(err));
+    return null;
+  }
+});
 
-  if (isPreview) {
-    try {
+const fetchPublishedPageCached = unstable_cache(
+  async (slug: string): Promise<CmsPageDoc | null> =>
+    withDbRetry(async () => {
       const payload = await getPayload({ config });
       const res = await payload.find({
         collection: 'pages',
-        draft: true,
+        draft: false,
         limit: 1,
         depth: 2,
+        overrideAccess: true,
         where: {
           and: [
             { slug: { equals: slug } },
+            { _status: { equals: 'published' } },
             { deletedAt: { exists: false } }
           ]
         }
       });
       return (res.docs[0] as unknown as CmsPageDoc) ?? null;
-    } catch (err) {
-      console.error('[cms] getPageBySlug(preview) failed:', err);
-      return null;
-    }
-  }
+    }),
+  ['cms-page-by-slug'],
+  { tags: ['cms'], revalidate: 60 }
+);
 
-  return unstable_cache(
-    async () => {
-      try {
+export const getPageBySlug = cache(async (slug: string, isPreview = false): Promise<CmsPageDoc | null> => {
+  if (!hasDatabase()) return null;
+
+  if (isPreview) {
+    try {
+      return await withDbRetry(async () => {
         const payload = await getPayload({ config });
         const res = await payload.find({
           collection: 'pages',
-          draft: false,
+          draft: true,
           limit: 1,
           depth: 2,
+          overrideAccess: true,
           where: {
             and: [
               { slug: { equals: slug } },
-              { _status: { equals: 'published' } },
               { deletedAt: { exists: false } }
             ]
           }
         });
         return (res.docs[0] as unknown as CmsPageDoc) ?? null;
-      } catch (err) {
-        console.error(`[cms] getPageBySlug(${slug}) failed:`, err);
-        return null;
-      }
-    },
-    [`cms-page-${slug}`],
-    { tags: ['cms'], revalidate: 60 }
-  )();
-};
+      });
+    } catch (err) {
+      console.error('[cms] getPageBySlug(preview) failed:', formatErr(err));
+      return null;
+    }
+  }
 
-export const getActiveOffers = async (placement?: string): Promise<OfferRecord[]> => {
+  try {
+    return await fetchPublishedPageCached(slug);
+  } catch (err) {
+    console.error(`[cms] getPageBySlug(${slug}) failed:`, formatErr(err));
+    return null;
+  }
+});
+
+const fetchOffersCached = unstable_cache(
+  async (): Promise<OfferRecord[]> =>
+    withDbRetry(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({ collection: 'offers', limit: 20, overrideAccess: true });
+      return res.docs as unknown as OfferRecord[];
+    }),
+  ['cms-offers'],
+  { tags: ['cms'], revalidate: 60 }
+);
+
+export const getActiveOffers = cache(async (placement?: string): Promise<OfferRecord[]> => {
   if (!hasDatabase()) return [];
-  const all = await unstable_cache(
-    async () => {
-      try {
-        const payload = await getPayload({ config });
-        const res = await payload.find({ collection: 'offers', limit: 20, overrideAccess: true });
-        return res.docs as unknown as OfferRecord[];
-      } catch (err) {
-        console.error('[cms] getActiveOffers failed:', err);
-        return [];
-      }
-    },
-    ['cms-offers'],
-    { tags: ['cms'], revalidate: 60 }
-  )();
+  let all: OfferRecord[] = [];
+  try {
+    all = await fetchOffersCached();
+  } catch (err) {
+    console.error('[cms] getActiveOffers failed:', formatErr(err));
+    return [];
+  }
 
   const now = new Date();
   return all.filter(o => {
@@ -147,12 +187,19 @@ export const getActiveOffers = async (placement?: string): Promise<OfferRecord[]
     if (placement && Array.isArray(o.placements) && !o.placements.includes(placement)) return false;
     return true;
   });
-};
+});
 
-export const getFaqs = unstable_cache(
-  async (pageSlug?: string) => {
-    if (!hasDatabase()) return [];
-    try {
+interface FaqDoc {
+  id: string;
+  question: string;
+  answer: unknown;
+  category?: string;
+  showOnPages?: string[];
+}
+
+const fetchFaqsCached = unstable_cache(
+  async (): Promise<FaqDoc[]> =>
+    withDbRetry(async () => {
       const payload = await getPayload({ config });
       const res = await payload.find({
         collection: 'faqs',
@@ -160,28 +207,36 @@ export const getFaqs = unstable_cache(
         limit: 100,
         overrideAccess: true
       });
-      const docs = res.docs as unknown as Array<{
-        id: string;
-        question: string;
-        answer: unknown;
-        category?: string;
-        showOnPages?: string[];
-      }>;
-      if (!pageSlug) return docs;
-      return docs.filter(d => !d.showOnPages?.length || d.showOnPages.includes(pageSlug));
-    } catch (err) {
-      console.error('[cms] getFaqs failed:', err);
-      return [];
-    }
-  },
+      return res.docs as unknown as FaqDoc[];
+    }),
   ['cms-faqs'],
   { tags: ['cms'], revalidate: 60 }
 );
 
-export const getTestimonials = unstable_cache(
-  async () => {
-    if (!hasDatabase()) return [];
-    try {
+export const getFaqs = cache(async (pageSlug?: string): Promise<FaqDoc[]> => {
+  if (!hasDatabase()) return [];
+  try {
+    const docs = await fetchFaqsCached();
+    if (!pageSlug) return docs;
+    return docs.filter(d => !d.showOnPages?.length || d.showOnPages.includes(pageSlug));
+  } catch (err) {
+    console.error('[cms] getFaqs failed:', formatErr(err));
+    return [];
+  }
+});
+
+interface TestimonialDoc {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+  institution: string;
+  photo?: { url?: string; alt?: string } | null;
+}
+
+const fetchTestimonialsCached = unstable_cache(
+  async (): Promise<TestimonialDoc[]> =>
+    withDbRetry(async () => {
       const payload = await getPayload({ config });
       const res = await payload.find({
         collection: 'testimonials',
@@ -190,27 +245,40 @@ export const getTestimonials = unstable_cache(
         where: { consentToPublish: { equals: true } },
         overrideAccess: true
       });
-      return res.docs as unknown as Array<{
-        id: string;
-        quote: string;
-        name: string;
-        role: string;
-        institution: string;
-        photo?: { url?: string; alt?: string } | null;
-      }>;
-    } catch (err) {
-      console.error('[cms] getTestimonials failed:', err);
-      return [];
-    }
-  },
+      return res.docs as unknown as TestimonialDoc[];
+    }),
   ['cms-testimonials'],
   { tags: ['cms'], revalidate: 60 }
 );
 
-export const getResources = unstable_cache(
-  async () => {
-    if (!hasDatabase()) return [];
-    try {
+export const getTestimonials = cache(async (): Promise<TestimonialDoc[]> => {
+  if (!hasDatabase()) return [];
+  try {
+    return await fetchTestimonialsCached();
+  } catch (err) {
+    console.error('[cms] getTestimonials failed:', formatErr(err));
+    return [];
+  }
+});
+
+interface ResourceDoc {
+  id: string;
+  title: string;
+  description: string;
+  resourceType: string;
+  version?: string;
+  publishedDate?: string;
+  file?: { url?: string; filename?: string } | null;
+  fallbackUrl?: string;
+  downloadFilename?: string;
+  fileSizeLabel?: string;
+  videoUrl?: string;
+  category?: string;
+}
+
+const fetchResourcesCached = unstable_cache(
+  async (): Promise<ResourceDoc[]> =>
+    withDbRetry(async () => {
       const payload = await getPayload({ config });
       const res = await payload.find({
         collection: 'resources',
@@ -220,43 +288,38 @@ export const getResources = unstable_cache(
         },
         overrideAccess: true
       });
-      return res.docs as unknown as Array<{
-        id: string;
-        title: string;
-        description: string;
-        resourceType: string;
-        version?: string;
-        publishedDate?: string;
-        file?: { url?: string; filename?: string } | null;
-        fallbackUrl?: string;
-        downloadFilename?: string;
-        fileSizeLabel?: string;
-        videoUrl?: string;
-        category?: string;
-      }>;
-    } catch (err) {
-      console.error('[cms] getResources failed:', err);
-      return [];
-    }
-  },
+      return res.docs as unknown as ResourceDoc[];
+    }),
   ['cms-resources'],
   { tags: ['cms'], revalidate: 60 }
 );
 
+export const getResources = cache(async (): Promise<ResourceDoc[]> => {
+  if (!hasDatabase()) return [];
+  try {
+    return await fetchResourcesCached();
+  } catch (err) {
+    console.error('[cms] getResources failed:', formatErr(err));
+    return [];
+  }
+});
+
 export const getAllPublishedPages = async (): Promise<CmsPageDoc[]> => {
   if (!hasDatabase()) return [];
   try {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: 'pages',
-      draft: false,
-      limit: 200,
-      where: {
-        and: [{ _status: { equals: 'published' } }, { deletedAt: { exists: false } }]
-      },
-      overrideAccess: true
+    return await withDbRetry(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: 'pages',
+        draft: false,
+        limit: 200,
+        overrideAccess: true,
+        where: {
+          and: [{ _status: { equals: 'published' } }, { deletedAt: { exists: false } }]
+        }
+      });
+      return res.docs as unknown as CmsPageDoc[];
     });
-    return res.docs as unknown as CmsPageDoc[];
   } catch {
     return [];
   }
@@ -265,27 +328,29 @@ export const getAllPublishedPages = async (): Promise<CmsPageDoc[]> => {
 export const getRedirectForPath = async (pathname: string): Promise<{ to: string; status: 301 | 302 } | null> => {
   if (!hasDatabase()) return null;
   try {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: 'redirects',
-      limit: 1,
-      where: { from: { equals: pathname } },
-      overrideAccess: true
+    return await withDbRetry(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: 'redirects',
+        limit: 1,
+        where: { from: { equals: pathname } },
+        overrideAccess: true
+      });
+      const r = res.docs[0] as unknown as {
+        type?: string;
+        to?: { type?: string; url?: string; reference?: { value?: { slug?: string } | string } };
+      } | undefined;
+      if (!r || !r.to) return null;
+      const status = r.type === '302' ? 302 : 301;
+      if (r.to.type === 'custom' && r.to.url) {
+        return { to: r.to.url, status };
+      }
+      const refVal = r.to.reference?.value;
+      if (typeof refVal === 'object' && refVal?.slug) {
+        return { to: refVal.slug === 'home' ? '/' : `/${refVal.slug}`, status };
+      }
+      return null;
     });
-    const r = res.docs[0] as unknown as {
-      type?: string;
-      to?: { type?: string; url?: string; reference?: { value?: { slug?: string } | string } };
-    } | undefined;
-    if (!r || !r.to) return null;
-    const status = r.type === '302' ? 302 : 301;
-    if (r.to.type === 'custom' && r.to.url) {
-      return { to: r.to.url, status };
-    }
-    const refVal = r.to.reference?.value;
-    if (typeof refVal === 'object' && refVal?.slug) {
-      return { to: refVal.slug === 'home' ? '/' : `/${refVal.slug}`, status };
-    }
-    return null;
   } catch {
     return null;
   }

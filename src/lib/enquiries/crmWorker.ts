@@ -1,5 +1,6 @@
 import type { Payload } from 'payload';
 import { CRM_CONFIG, type CrmLeadRecord, buildCrmPayload } from './crmConfig';
+import { HubspotApiError, syncEnquiryToHubspot } from './hubspotClient';
 
 export interface StoredEnquiryDoc extends CrmLeadRecord {
   id: string | number;
@@ -16,16 +17,109 @@ export interface CrmDispatchOutcome {
   crmRecordId?: string;
   error?: string;
   nextAttemptAt?: string | null;
+  authAlertRequired?: boolean;
 }
 
-export function computeNextAttemptIso(attemptsAfterFailure: number): string | null {
+export function computeNextAttemptIso(attemptsAfterFailure: number, minDelayMs = 0): string | null {
   const idx = attemptsAfterFailure - 1;
   if (idx >= CRM_CONFIG.retryScheduleMinutes.length) return null;
-  const delayMs = CRM_CONFIG.retryScheduleMinutes[idx] * 60 * 1000;
+  const delayMs = Math.max(CRM_CONFIG.retryScheduleMinutes[idx] * 60 * 1000, minDelayMs);
   return new Date(Date.now() + delayMs).toISOString();
 }
 
+export function resolveCrmProvider(): 'hubspot' | 'webhook' {
+  const explicit = process.env.CRM_PROVIDER?.trim().toLowerCase();
+  if (explicit === 'hubspot' || explicit === 'webhook') return explicit;
+  if (process.env.HUBSPOT_PRIVATE_APP_TOKEN?.trim()) return 'hubspot';
+  return 'webhook';
+}
+
+function classifyHttpFailure(
+  statusCode: number,
+  detail: string,
+  nextAttempts: number,
+  retryAfterMs = 0
+): CrmDispatchOutcome {
+  // 401/403 token expiry or missing scopes (§8.4, CRM-6): hold queue as pending and alert immediately
+  if (statusCode === 401 || statusCode === 403) {
+    return {
+      status: 'pending',
+      httpStatus: statusCode,
+      error: `CRM authentication failed (${statusCode}): ${detail}`,
+      nextAttemptAt: computeNextAttemptIso(Math.min(nextAttempts, 4)) ?? new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+      authAlertRequired: true
+    };
+  }
+
+  // Other 4xx payload/schema rejections are not retried blindly (§8.4)
+  if (statusCode >= 400 && statusCode < 500 && statusCode !== 429) {
+    return {
+      status: 'needs_attention',
+      httpStatus: statusCode,
+      error: `CRM rejected payload (${statusCode}): ${detail}`,
+      nextAttemptAt: null
+    };
+  }
+
+  // 429 or 5xx: retry with exponential backoff
+  const nextAttemptAt = computeNextAttemptIso(nextAttempts, retryAfterMs);
+  return {
+    status: nextAttemptAt ? 'pending' : 'needs_attention',
+    httpStatus: statusCode,
+    error: `CRM transient error (${statusCode}): ${detail}`,
+    nextAttemptAt
+  };
+}
+
+export async function dispatchToHubspot(
+  doc: StoredEnquiryDoc,
+  fetchImpl?: typeof fetch
+): Promise<CrmDispatchOutcome> {
+  const token = process.env.HUBSPOT_PRIVATE_APP_TOKEN?.trim();
+  const nextAttempts = (doc.crmAttempts || 0) + 1;
+
+  if (!token || token.startsWith('pat-replace-')) {
+    const nextAttemptAt = computeNextAttemptIso(nextAttempts);
+    return {
+      status: nextAttemptAt ? 'pending' : 'needs_attention',
+      error: 'HUBSPOT_PRIVATE_APP_TOKEN is not configured. Waiting for HubSpot Private App token.',
+      nextAttemptAt
+    };
+  }
+
+  try {
+    const result = await syncEnquiryToHubspot(doc, {
+      token,
+      createDealForDemo: process.env.HUBSPOT_CREATE_DEAL !== 'false',
+      dealPipeline: process.env.HUBSPOT_DEAL_PIPELINE || 'default',
+      dealStage: process.env.HUBSPOT_DEAL_STAGE || 'appointmentscheduled',
+      fetchImpl
+    });
+    return {
+      status: 'synced',
+      httpStatus: 200,
+      crmRecordId: result.contactId,
+      nextAttemptAt: null
+    };
+  } catch (err) {
+    if (err instanceof HubspotApiError) {
+      return classifyHttpFailure(err.status, err.body, nextAttempts, err.retryAfterMs);
+    }
+    const nextAttemptAt = computeNextAttemptIso(nextAttempts);
+    const msg = err instanceof Error ? err.message : 'Network error';
+    return {
+      status: nextAttemptAt ? 'pending' : 'needs_attention',
+      error: `HubSpot request failed: ${msg}`,
+      nextAttemptAt
+    };
+  }
+}
+
 export async function dispatchToCrm(doc: StoredEnquiryDoc): Promise<CrmDispatchOutcome> {
+  if (resolveCrmProvider() === 'hubspot') {
+    return dispatchToHubspot(doc);
+  }
+
   const url = process.env.CRM_WEBHOOK_URL;
   const apiKey = process.env.CRM_API_KEY;
   const authHeader = process.env.CRM_AUTH_HEADER || 'Authorization';
@@ -80,25 +174,7 @@ export async function dispatchToCrm(doc: StoredEnquiryDoc): Promise<CrmDispatchO
     }
 
     const errText = (await res.text().catch(() => '')).slice(0, 500);
-
-    // 4xx payload/auth errors are not retried blindly (§8.4); mark needs_attention immediately
-    if (res.status >= 400 && res.status < 500 && res.status !== 429) {
-      return {
-        status: 'needs_attention',
-        httpStatus: res.status,
-        error: `CRM rejected payload (${res.status}): ${errText || res.statusText}`,
-        nextAttemptAt: null
-      };
-    }
-
-    // 429 or 5xx: retry with exponential backoff
-    const nextAttemptAt = computeNextAttemptIso(nextAttempts);
-    return {
-      status: nextAttemptAt ? 'pending' : 'needs_attention',
-      httpStatus: res.status,
-      error: `CRM transient error (${res.status}): ${errText || res.statusText}`,
-      nextAttemptAt
-    };
+    return classifyHttpFailure(res.status, errText || res.statusText, nextAttempts);
   } catch (err) {
     const nextAttemptAt = computeNextAttemptIso(nextAttempts);
     const msg = err instanceof Error ? err.message : 'Network error';
@@ -165,13 +241,16 @@ export async function processSingleEnquiry(payload: Payload, doc: StoredEnquiryD
     }
   });
 
-  // Alert admin if terminal failure
-  if (outcome.status === 'needs_attention') {
+  // Alert admin if terminal failure or CRM auth expiry/revocation (§8.3 CRM-6, §8.4)
+  if (outcome.status === 'needs_attention' || outcome.authAlertRequired) {
     const alertEmail = process.env.ALERT_EMAIL_TO;
     if (alertEmail) {
+      const subject = outcome.authAlertRequired
+        ? `[Urgent] CRM Authentication Failed (${outcome.httpStatus}): Queue Held`
+        : `[Action Required] CRM Sync Failed: ${doc.externalReference}`;
       await sendTransactionalEmail({
         to: alertEmail.split(',').map(s => s.trim()).filter(Boolean),
-        subject: `[Action Required] CRM Sync Failed: ${doc.externalReference}`,
+        subject,
         text: `Enquiry ${doc.externalReference} (${doc.enquiryType}) could not sync to CRM.\n\nName: ${doc.contactName}\nInstitution: ${doc.institutionName || '-'}\nPhone: ${doc.phoneE164 || '-'}\nError: ${outcome.error || 'Unknown'}\n\nLog in to /admin to inspect or retry.`
       });
     }

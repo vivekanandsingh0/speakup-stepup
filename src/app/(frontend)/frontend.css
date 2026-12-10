@@ -811,6 +811,93 @@ button {
   line-height: 1.6;
 }
 
+/* ---------- Offer + Inline Demo Section ---------- */
+.offer-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.25fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.offer-demo-copy {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.offer-badge {
+  align-self: flex-start;
+  background: rgba(247, 202, 35, 0.14);
+  color: var(--gold);
+  border: 1px solid rgba(247, 202, 35, 0.35);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.offer-lead {
+  margin: 0;
+  color: #F3E9DC;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.offer-meta-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.offer-meta-row {
+  margin: 0;
+  color: #EAE0D2;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.offer-meta-row strong {
+  color: var(--gold);
+}
+
+.offer-direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.btn-brown-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-brown-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.offer-demo-form-wrap {
+  min-width: 0;
+}
+
 /* ---------- Enquiry Form ---------- */
 .enquiry-card {
   background: #FFFFFF;
@@ -821,6 +908,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  box-shadow: 0 18px 42px rgba(24, 15, 7, 0.14);
 }
 
 .enquiry-heading {
@@ -829,6 +917,7 @@ button {
 
 .enquiry-sub {
   margin: 0;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -836,6 +925,7 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  align-items: start;
 }
 
 .form-field {
@@ -844,18 +934,43 @@ button {
   gap: 6px;
   font-size: 14px;
   font-weight: 600;
+  min-width: 0;
 }
 
 .form-field input,
 .form-field select,
 .form-field textarea {
-  min-height: 46px;
-  padding: 10px 14px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
   border: 1.5px solid #A39B91;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 15px;
   background: #FFFFFF;
   color: var(--ink);
+}
+
+.form-optional-box {
+  background: var(--stone);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.form-optional-summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--amber);
+  list-style-position: inside;
+}
+
+.form-optional-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
 }
 
 .form-field textarea {
@@ -1022,9 +1137,24 @@ button {
   }
 }
 
+@media (max-width: 920px) {
+  .offer-demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .offer-demo-copy {
+    position: static;
+  }
+}
+
 @media (max-width: 720px) {
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enquiry-card {
+    padding: 20px;
   }
 }
 

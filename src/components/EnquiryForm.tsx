@@ -275,7 +275,7 @@ export function EnquiryForm({
             required={formType === 'demo'}
             maxLength={40}
             autoComplete="tel"
-            placeholder="e.g. 98765 43210 or +91 98765 43210"
+            placeholder="e.g. +91 98765 43210"
             aria-invalid={Boolean(fieldErrors.phone)}
           />
           {fieldErrors.phone ? <span className="field-err">{fieldErrors.phone}</span> : null}
@@ -288,6 +288,7 @@ export function EnquiryForm({
             name="email"
             maxLength={160}
             autoComplete="email"
+            placeholder="name@institution.edu"
             value={emailInput}
             onChange={e => {
               const val = e.target.value;
@@ -367,7 +368,7 @@ export function EnquiryForm({
               <span>State / Region *</span>
               <select name="state" required defaultValue="" aria-invalid={Boolean(fieldErrors.state)}>
                 <option value="" disabled>
-                  Select state or Outside India
+                  Select state / region
                 </option>
                 {INDIAN_STATES_AND_UTS.map(st => (
                   <option key={st} value={st}>
@@ -377,57 +378,78 @@ export function EnquiryForm({
               </select>
               {fieldErrors.state ? <span className="field-err">{fieldErrors.state}</span> : null}
             </label>
-
-            <label className="form-field">
-              <span>Expected number of learners (optional)</span>
-              <select name="expectedLearners" defaultValue="">
-                <option value="">Not sure</option>
-                {EXPECTED_LEARNERS_OPTIONS.filter(x => x !== 'Not sure').map(opt => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="form-field">
-              <span>Preferred contact method (optional)</span>
-              <select name="preferredMethod" defaultValue="whatsapp">
-                {CONTACT_METHODS.map(opt => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="form-field">
-              <span>Preferred time (optional)</span>
-              <select name="preferredTime" defaultValue="">
-                <option value="">Any time</option>
-                {TIME_WINDOWS.map(opt => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="form-field">
-              <span>Preferred demo date range (optional)</span>
-              <input type="text" name="preferredDates" maxLength={120} placeholder="e.g. Next Tuesday–Thursday" />
-            </label>
           </>
         ) : null}
       </div>
 
-      {formType !== 'game_waitlist' ? (
+      {formType === 'demo' ? (
+        <details className="form-optional-box" open={Boolean(fieldErrors.message)}>
+          <summary className="form-optional-summary">
+            Optional: learner count, demo timing &amp; notes
+          </summary>
+          <div className="form-optional-body">
+            <div className="form-grid">
+              <label className="form-field">
+                <span>Expected learners</span>
+                <select name="expectedLearners" defaultValue="">
+                  <option value="">Not sure</option>
+                  {EXPECTED_LEARNERS_OPTIONS.filter(x => x !== 'Not sure').map(opt => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="form-field">
+                <span>Contact method</span>
+                <select name="preferredMethod" defaultValue="whatsapp">
+                  {CONTACT_METHODS.map(opt => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="form-field">
+                <span>Preferred time</span>
+                <select name="preferredTime" defaultValue="">
+                  <option value="">Any time</option>
+                  {TIME_WINDOWS.map(opt => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="form-field">
+                <span>Preferred dates</span>
+                <input type="text" name="preferredDates" maxLength={120} placeholder="e.g. Next Tue–Thu" />
+              </label>
+            </div>
+
+            <label className="form-field">
+              <span>Message</span>
+              <textarea
+                name="message"
+                rows={2}
+                maxLength={1000}
+                placeholder="Any specific classes, grades, or questions?"
+                aria-invalid={Boolean(fieldErrors.message)}
+              />
+              {fieldErrors.message ? <span className="field-err">{fieldErrors.message}</span> : null}
+            </label>
+          </div>
+        </details>
+      ) : formType === 'general' ? (
         <label className="form-field">
-          <span>Message {formType === 'general' ? '*' : '(optional)'}</span>
+          <span>Message *</span>
           <textarea
             name="message"
             rows={3}
-            required={formType === 'general'}
+            required
             maxLength={1000}
             aria-invalid={Boolean(fieldErrors.message)}
           />

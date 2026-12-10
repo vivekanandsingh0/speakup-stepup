@@ -30,11 +30,10 @@ export const SEED_SITE_SETTINGS = {
     { label: 'For schools', href: '/for-schools-and-colleges', isGameLink: false },
     { label: 'Resources', href: '/resources', isGameLink: false },
     { label: 'About', href: '/about', isGameLink: false },
-    { label: 'Contact', href: '/contact', isGameLink: false },
-    { label: 'Play game', href: '/free-game', isGameLink: true }
+    { label: 'Contact', href: '/contact', isGameLink: false }
   ],
-  headerCtaLabel: 'Book a free demo',
-  headerCtaHref: '/book-a-demo',
+  headerCtaLabel: '',
+  headerCtaHref: '',
   footerLinks: [
     { label: 'How to play', href: '/how-to-play' },
     { label: 'Steps', href: '/steps' },

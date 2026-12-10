@@ -6,6 +6,8 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Isolate dev server artifacts from `next build` so production verification never corrupts `next dev`.
+  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   outputFileTracingRoot: path.resolve(dirname),
   poweredByHeader: false,
   trailingSlash: false,

@@ -43,7 +43,11 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: dbUri,
-      max: 10,
+      max: 5,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 15_000,
+      keepAlive: true,
+      keepAliveInitialDelayMillis: 10_000,
       ssl: isSupabaseDb ? { rejectUnauthorized: false } : undefined
     }
   }),

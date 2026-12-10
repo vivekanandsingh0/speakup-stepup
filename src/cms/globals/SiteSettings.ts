@@ -26,8 +26,8 @@ export const SiteSettings: GlobalConfig = {
         { name: 'isGameLink', type: 'checkbox', defaultValue: false }
       ]
     },
-    { name: 'headerCtaLabel', type: 'text', defaultValue: 'Book a free demo' },
-    { name: 'headerCtaHref', type: 'text', defaultValue: '/book-a-demo' },
+    { name: 'headerCtaLabel', type: 'text' },
+    { name: 'headerCtaHref', type: 'text' },
     {
       name: 'footerLinks',
       type: 'array',
