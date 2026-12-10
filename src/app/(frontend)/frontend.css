@@ -28,7 +28,7 @@ body {
   margin: 0;
   background: #FFFFFF;
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter, system-ui), system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   overflow-x: clip;
 }
@@ -37,7 +37,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-poppins, system-ui), system-ui, sans-serif;
   margin: 0;
 }
 
@@ -514,7 +514,7 @@ button {
 }
 
 .stat-num {
-  font-family: var(--font-poppins), sans-serif;
+  font-family: var(--font-poppins, system-ui), sans-serif;
   font-size: 40px;
   font-weight: 800;
   color: var(--gold);
@@ -712,7 +712,7 @@ button {
 }
 
 .step-name {
-  font-family: var(--font-poppins), sans-serif;
+  font-family: var(--font-poppins, system-ui), sans-serif;
   font-size: 22px;
   font-weight: 700;
 }
