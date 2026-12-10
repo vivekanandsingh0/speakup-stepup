@@ -1,0 +1,41 @@
+name: CRM Outbox Retry Sync
+
+on:
+  schedule:
+    # Runs every 10 minutes (minimum reliable GitHub Actions interval)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: crm-outbox-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Dispatch pending CRM retries
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger /api/cron/crm-sync
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://speakup-stepup-web.onrender.com' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Error: CRON_SECRET repository secret is not set in GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          BASE_URL="${SITE_URL%/}"
+          echo "Calling ${BASE_URL}/api/cron/crm-sync ..."
+          curl -sS --fail-with-body \
+            --max-time 60 \
+            --retry 2 \
+            --retry-delay 15 \
+            --retry-all-errors \
+            -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            "${BASE_URL}/api/cron/crm-sync"
