@@ -78,6 +78,7 @@ async function run() {
   console.log('[seed] Verified Resources.');
 
   // 5. Pages
+  const refreshHomeHero = process.argv.includes('--refresh-home');
   const pages = buildSeedPages(offerId);
   for (const page of pages) {
     const found = await payload.find({
@@ -93,6 +94,28 @@ async function run() {
         data: page as never
       });
       console.log(`[seed] Created page /${page.slug === 'home' ? '' : page.slug}`);
+    } else if (refreshHomeHero && page.slug === 'home') {
+      const existingDoc = found.docs[0] as { id: string | number; blocks?: Array<Record<string, unknown>> };
+      const existingBlocks = Array.isArray(existingDoc.blocks) ? [...existingDoc.blocks] : [];
+      const newHero = (page.blocks as Array<Record<string, unknown>>).find(b => b.blockType === 'hero');
+      if (newHero) {
+        const heroIdx = existingBlocks.findIndex(b => b.blockType === 'hero');
+        if (heroIdx >= 0) {
+          existingBlocks[heroIdx] = newHero;
+        } else {
+          existingBlocks.unshift(newHero);
+        }
+        await payload.update({
+          collection: 'pages',
+          id: existingDoc.id,
+          overrideAccess: true,
+          data: {
+            _status: 'published',
+            blocks: existingBlocks
+          } as never
+        });
+        console.log('[seed] Refreshed home hero block.');
+      }
     }
   }
 

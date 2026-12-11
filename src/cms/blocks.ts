@@ -11,10 +11,35 @@ export const HeroBlock: Block = {
   fields: [
     { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text', required: true },
+    {
+      name: 'headingHighlight',
+      type: 'text',
+      admin: { description: 'Exact phrase inside Heading to underline with the gold brush stroke.' }
+    },
     { name: 'subheading', type: 'textarea', required: true },
+    {
+      name: 'highlights',
+      type: 'array',
+      maxRows: 5,
+      fields: [
+        {
+          name: 'icon',
+          type: 'select',
+          defaultValue: 'target',
+          options: [
+            { label: 'Target / Practice', value: 'target' },
+            { label: 'Layers / Journey', value: 'layers' },
+            { label: 'Classroom / Group', value: 'classroom' }
+          ]
+        },
+        { name: 'text', type: 'text', required: true }
+      ]
+    },
     { name: 'primaryCtaLabel', type: 'text', required: true },
+    { name: 'primaryCtaSublabel', type: 'text' },
     { name: 'primaryCtaHref', type: 'text', required: true },
     { name: 'secondaryCtaLabel', type: 'text' },
+    { name: 'secondaryCtaSublabel', type: 'text' },
     { name: 'secondaryCtaHref', type: 'text' },
     { name: 'secondaryDownloadName', type: 'text' },
     { name: 'primaryImage', type: 'upload', relationTo: 'media' },
@@ -22,7 +47,80 @@ export const HeroBlock: Block = {
     { name: 'primaryImageAlt', type: 'text' },
     { name: 'secondaryImage', type: 'upload', relationTo: 'media' },
     { name: 'secondaryImageFallbackUrl', type: 'text' },
-    { name: 'secondaryImageAlt', type: 'text' }
+    { name: 'secondaryImageAlt', type: 'text' },
+    {
+      name: 'showShowcase',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'Render the floating card-equation, spoken sentence pill, and 5-step pathway over the hero visual.' }
+    },
+    { name: 'showcaseCardsImage', type: 'upload', relationTo: 'media' },
+    { name: 'showcaseCardsImageFallbackUrl', type: 'text' },
+    { name: 'showcaseCardsImageAlt', type: 'text' },
+    { name: 'showcaseSituationTag', type: 'text' },
+    { name: 'showcaseSituationText', type: 'text' },
+    { name: 'showcaseVerbTag', type: 'text' },
+    { name: 'showcaseVerbWord', type: 'text' },
+    { name: 'showcaseSentenceBefore', type: 'text' },
+    { name: 'showcaseSentenceHighlight', type: 'text' },
+    { name: 'showcaseSentenceAfter', type: 'text' },
+    {
+      name: 'showcaseSteps',
+      type: 'array',
+      maxRows: 6,
+      fields: [
+        { name: 'number', type: 'text', required: true },
+        { name: 'label', type: 'text', required: true },
+        {
+          name: 'tone',
+          type: 'select',
+          defaultValue: 'teal',
+          options: [
+            { label: 'Teal (Step 1)', value: 'teal' },
+            { label: 'Green (Step 2)', value: 'green' },
+            { label: 'Gold (Step 3)', value: 'gold' },
+            { label: 'Orange (Step 4)', value: 'orange' },
+            { label: 'Purple (Step 5)', value: 'purple' }
+          ]
+        }
+      ]
+    },
+    {
+      name: 'showcaseRounds',
+      type: 'array',
+      maxRows: 8,
+      admin: { description: 'Interactive sample card rounds shown in the Hero playable loop.' },
+      fields: [
+        { name: 'tenseLabel', type: 'text', required: true },
+        { name: 'situationTag', type: 'text', defaultValue: 'SITUATION' },
+        { name: 'situationBadge', type: 'text', defaultValue: '12' },
+        { name: 'situationText', type: 'text', required: true },
+        {
+          name: 'scene',
+          type: 'select',
+          defaultValue: 'library',
+          options: [
+            { label: 'Library', value: 'library' },
+            { label: 'Morning / Desk', value: 'morning' },
+            { label: 'School Stage', value: 'school' },
+            { label: 'Classroom Group', value: 'classroom' }
+          ]
+        },
+        { name: 'verbTag', type: 'text', defaultValue: 'VERB' },
+        { name: 'verbWord', type: 'text', required: true },
+        { name: 'sentenceBefore', type: 'text', required: true },
+        { name: 'correctVerb', type: 'text', required: true },
+        {
+          name: 'verbOptions',
+          type: 'text',
+          required: true,
+          admin: { description: 'Comma-separated tense options (e.g. "read, reads, will read").' }
+        },
+        { name: 'sentenceAfter', type: 'text', required: true },
+        { name: 'hint', type: 'text' },
+        { name: 'stepNumber', type: 'number', min: 1, max: 5, defaultValue: 1 }
+      ]
+    }
   ]
 };
 

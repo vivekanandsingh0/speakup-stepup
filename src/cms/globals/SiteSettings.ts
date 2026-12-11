@@ -13,7 +13,7 @@ export const SiteSettings: GlobalConfig = {
   },
   fields: [
     { name: 'siteName', type: 'text', required: true, defaultValue: 'Speak Up Step Up' },
-    { name: 'tagline', type: 'text', defaultValue: 'Learn as you play' },
+    { name: 'tagline', type: 'text', defaultValue: 'The English Speaking Game for Classrooms' },
     { name: 'logoUrl', type: 'text', defaultValue: '/assets/89f478709397fde851da0dedbd5e4d3b.png' },
     { name: 'partnerLogoUrl', type: 'text', defaultValue: '/assets/4b3301ff3fc577b5c966e9ecee22b291.png' },
     { name: 'partnerLogoAlt', type: 'text', defaultValue: 'Tricks – Let’s Connect the Dots' },

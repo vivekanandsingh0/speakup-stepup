@@ -4,6 +4,7 @@ import { formatIstDate, isOfferActive, type OfferRecord, toEmbedVideoInfo } from
 import type { CmsSiteSettings } from '@/lib/cms/queries';
 import { sanitizeHref } from '@/lib/security/sanitize';
 import { EnquiryForm } from './EnquiryForm';
+import { HeroShowcase } from './HeroShowcase';
 import { ObfuscatedEmail } from './ObfuscatedEmail';
 import { ResourceDownloadLink } from './ResourceDownloadLink';
 import { RichTextRenderer } from './RichTextRenderer';
@@ -61,7 +62,19 @@ const KNOWN_DIMENSIONS: Record<string, { width: number; height: number }> = {
   '/assets/b4126e9ccb2dd28c261cfbd2ef47bb68.webp': { width: 1600, height: 707 },
   '/assets/bf587ffae4e77625667522141530ac11.webp': { width: 1600, height: 1076 },
   '/assets/d5e9abd90cb3f32bdfed76cd1e6c589b.webp': { width: 1600, height: 1663 },
-  '/assets/og-speakup-stepup.png': { width: 1200, height: 630 }
+  '/assets/gamebox.png': { width: 1536, height: 1024 },
+  '/assets/gamebox2.png': { width: 1423, height: 1105 },
+  '/assets/maascot.png': { width: 1312, height: 1199 },
+  '/assets/microphone.png': { width: 1312, height: 1199 },
+  '/assets/og-speakup-stepup.png': { width: 1200, height: 630 },
+  '/assets/situationcard.png': { width: 1080, height: 1456 },
+  '/assets/step1.png': { width: 1536, height: 1024 },
+  '/assets/step2.png': { width: 1536, height: 1024 },
+  '/assets/step3.png': { width: 1536, height: 1024 },
+  '/assets/step4.png': { width: 1536, height: 1024 },
+  '/assets/step5.png': { width: 1536, height: 1024 },
+  '/assets/verbcard.png': { width: 1080, height: 1456 },
+  '/assets/waveform.png': { width: 2172, height: 724 }
 };
 
 function mediaMeta(uploadObj: unknown, fallback?: unknown): { src: string; width?: number; height?: number } {
@@ -97,45 +110,8 @@ export function BlockRenderer({
           case 'hero': {
             const pImg = mediaMeta(block.primaryImage, block.primaryImageFallbackUrl);
             const sImg = mediaMeta(block.secondaryImage, block.secondaryImageFallbackUrl);
-            const secondaryHref = sanitizeHref(String(block.secondaryCtaHref || ''), '');
-            const secondaryDownload = String(block.secondaryDownloadName || '');
-            return (
-              <section key={key} className="section hero-section">
-                <div className="container hero-grid">
-                  <div className="hero-copy">
-                    {block.eyebrow ? <p className="eyebrow">{String(block.eyebrow)}</p> : null}
-                    <h1 className="hero-h1">{String(block.heading || '')}</h1>
-                    <p className="lead">{String(block.subheading || '')}</p>
-                    <div className="cta-row">
-                      <Link href={sanitizeHref(String(block.primaryCtaHref || '/book-a-demo'), '/book-a-demo')} className="btn-primary">
-                        {String(block.primaryCtaLabel || 'Book a free demo')}
-                      </Link>
-                      {block.secondaryCtaLabel && secondaryHref ? (
-                        secondaryDownload ? (
-                          <ResourceDownloadLink href={secondaryHref} downloadName={secondaryDownload} className="btn-outline">
-                            {String(block.secondaryCtaLabel)}
-                          </ResourceDownloadLink>
-                        ) : (
-                          <Link href={secondaryHref} className="btn-outline">
-                            {String(block.secondaryCtaLabel)}
-                          </Link>
-                        )
-                      ) : null}
-                    </div>
-                  </div>
-                  <div className="hero-media">
-                    {pImg.src ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={pImg.src} alt={String(block.primaryImageAlt || '')} width={pImg.width} height={pImg.height} fetchPriority="high" />
-                    ) : null}
-                    {sImg.src ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={sImg.src} alt={String(block.secondaryImageAlt || '')} width={sImg.width} height={sImg.height} />
-                    ) : null}
-                  </div>
-                </div>
-              </section>
-            );
+            const cImg = mediaMeta(block.showcaseCardsImage, block.showcaseCardsImageFallbackUrl);
+            return <HeroShowcase key={key} block={block} primaryImage={pImg} secondaryImage={sImg} cardsImage={cImg} />;
           }
 
           case 'statsStrip': {

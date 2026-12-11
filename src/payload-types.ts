@@ -209,10 +209,23 @@ export interface Page {
         | {
             eyebrow?: string | null;
             heading: string;
+            /**
+             * Exact phrase inside Heading to underline with the gold brush stroke.
+             */
+            headingHighlight?: string | null;
             subheading: string;
+            highlights?:
+              | {
+                  icon?: ('target' | 'layers' | 'classroom') | null;
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
             primaryCtaLabel: string;
+            primaryCtaSublabel?: string | null;
             primaryCtaHref: string;
             secondaryCtaLabel?: string | null;
+            secondaryCtaSublabel?: string | null;
             secondaryCtaHref?: string | null;
             secondaryDownloadName?: string | null;
             primaryImage?: (number | null) | Media;
@@ -221,6 +234,52 @@ export interface Page {
             secondaryImage?: (number | null) | Media;
             secondaryImageFallbackUrl?: string | null;
             secondaryImageAlt?: string | null;
+            /**
+             * Render the floating card-equation, spoken sentence pill, and 5-step pathway over the hero visual.
+             */
+            showShowcase?: boolean | null;
+            showcaseCardsImage?: (number | null) | Media;
+            showcaseCardsImageFallbackUrl?: string | null;
+            showcaseCardsImageAlt?: string | null;
+            showcaseSituationTag?: string | null;
+            showcaseSituationText?: string | null;
+            showcaseVerbTag?: string | null;
+            showcaseVerbWord?: string | null;
+            showcaseSentenceBefore?: string | null;
+            showcaseSentenceHighlight?: string | null;
+            showcaseSentenceAfter?: string | null;
+            showcaseSteps?:
+              | {
+                  number: string;
+                  label: string;
+                  tone?: ('teal' | 'green' | 'gold' | 'orange' | 'purple') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Interactive sample card rounds shown in the Hero playable loop.
+             */
+            showcaseRounds?:
+              | {
+                  tenseLabel: string;
+                  situationTag?: string | null;
+                  situationBadge?: string | null;
+                  situationText: string;
+                  scene?: ('library' | 'morning' | 'school' | 'classroom') | null;
+                  verbTag?: string | null;
+                  verbWord: string;
+                  sentenceBefore: string;
+                  correctVerb: string;
+                  /**
+                   * Comma-separated tense options (e.g. "read, reads, will read").
+                   */
+                  verbOptions: string;
+                  sentenceAfter: string;
+                  hint?: string | null;
+                  stepNumber?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'hero';
@@ -1006,10 +1065,20 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               eyebrow?: T;
               heading?: T;
+              headingHighlight?: T;
               subheading?: T;
+              highlights?:
+                | T
+                | {
+                    icon?: T;
+                    text?: T;
+                    id?: T;
+                  };
               primaryCtaLabel?: T;
+              primaryCtaSublabel?: T;
               primaryCtaHref?: T;
               secondaryCtaLabel?: T;
+              secondaryCtaSublabel?: T;
               secondaryCtaHref?: T;
               secondaryDownloadName?: T;
               primaryImage?: T;
@@ -1018,6 +1087,43 @@ export interface PagesSelect<T extends boolean = true> {
               secondaryImage?: T;
               secondaryImageFallbackUrl?: T;
               secondaryImageAlt?: T;
+              showShowcase?: T;
+              showcaseCardsImage?: T;
+              showcaseCardsImageFallbackUrl?: T;
+              showcaseCardsImageAlt?: T;
+              showcaseSituationTag?: T;
+              showcaseSituationText?: T;
+              showcaseVerbTag?: T;
+              showcaseVerbWord?: T;
+              showcaseSentenceBefore?: T;
+              showcaseSentenceHighlight?: T;
+              showcaseSentenceAfter?: T;
+              showcaseSteps?:
+                | T
+                | {
+                    number?: T;
+                    label?: T;
+                    tone?: T;
+                    id?: T;
+                  };
+              showcaseRounds?:
+                | T
+                | {
+                    tenseLabel?: T;
+                    situationTag?: T;
+                    situationBadge?: T;
+                    situationText?: T;
+                    scene?: T;
+                    verbTag?: T;
+                    verbWord?: T;
+                    sentenceBefore?: T;
+                    correctVerb?: T;
+                    verbOptions?: T;
+                    sentenceAfter?: T;
+                    hint?: T;
+                    stepNumber?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
