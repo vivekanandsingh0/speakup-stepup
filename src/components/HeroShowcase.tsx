@@ -27,13 +27,8 @@ export interface HeroShowcaseProps {
   cardsImage?: HeroMediaAsset;
 }
 
-const STEP_PLATFORM_ASSETS = [
-  { src: '/assets/step1.png', width: 1536, height: 1024, defaultLabel: '1. Starter' },
-  { src: '/assets/step2.png', width: 1536, height: 1024, defaultLabel: '2. Talker' },
-  { src: '/assets/step3.png', width: 1536, height: 1024, defaultLabel: '3. Speaker' },
-  { src: '/assets/step4.png', width: 1536, height: 1024, defaultLabel: '4. Presenter' },
-  { src: '/assets/step5.png', width: 1536, height: 1024, defaultLabel: '5. Star Speaker' }
-];
+const DEFAULT_STEPS_ALT =
+  'Five-Step Speaker Journey: 1. Starter, 2. Talker, 3. Speaker, 4. Presenter, 5. Star Speaker';
 
 function renderHeadingWithHighlight(heading: string, highlight: string) {
   const cleanHighlight = highlight.trim();
@@ -198,6 +193,10 @@ export function HeroShowcase({ block, primaryImage, secondaryImage }: HeroShowca
   const cmsSteps = Array.isArray(block.showcaseSteps)
     ? (block.showcaseSteps as HeroStepItem[]).filter(step => step?.label)
     : [];
+  const journeyAlt =
+    cmsSteps.length > 0
+      ? `Five-Step Speaker Journey: ${cmsSteps.map((step, i) => `${step.number || i + 1}. ${step.label}`).join(', ')}`
+      : DEFAULT_STEPS_ALT;
 
   const primaryHref = sanitizeHref(String(block.primaryCtaHref || '/game.html'), '/game.html');
   const primaryLabel = String(block.primaryCtaLabel || 'Play a Game');
@@ -222,19 +221,6 @@ export function HeroShowcase({ block, primaryImage, secondaryImage }: HeroShowca
   return (
     <section className="hero-ref-section">
       <div className="hero-ref-canvas">
-        {/* Right Mascot Visual Anchor */}
-        <div className="hero-ref-mascot-layer" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={mascotSrc}
-            alt={mascotAlt}
-            width={primaryImage.width || 1312}
-            height={primaryImage.height || 1199}
-            fetchPriority="high"
-            className="hero-ref-mascot-img"
-          />
-        </div>
-
         {/* Zone 1: Headline, Copy & Benefit Pills */}
         <div className="hero-ref-copy">
           {block.eyebrow ? <p className="eyebrow">{String(block.eyebrow)}</p> : null}
@@ -255,53 +241,66 @@ export function HeroShowcase({ block, primaryImage, secondaryImage }: HeroShowca
           ) : null}
         </div>
 
-        {/* Zone 2: Situation + Verb Cards & Down Arrow */}
+        {/* Zone 2: Connected Visual Game Story ([Cards] -> [Sentence + Mic] -> [Waveform] -> [Student in Classroom]) */}
         {showShowcase ? (
-          <div className="hero-ref-cards-zone" aria-label="Sample game cards: Situation plus Verb">
-            <div className="hero-ref-cards-row">
+          <div className="hero-ref-story-upper">
+            {/* Soft sunlit Indian classroom depth behind the speaking student */}
+            <div className="hero-ref-classroom-bg" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/situationcard.png"
-                alt="Speak Up Situation card: Yesterday at the library"
-                width={1080}
-                height={1456}
-                className="hero-ref-card hero-ref-card-situation"
-              />
-              <span className="hero-ref-plus" aria-hidden="true">
-                +
-              </span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/verbcard.png"
-                alt="Speak Up Verb card: READ"
-                width={1080}
-                height={1456}
-                className="hero-ref-card hero-ref-card-verb"
+                src="/assets/hero-classroom-backdrop.webp"
+                alt=""
+                width={1152}
+                height={864}
+                className="hero-ref-classroom-img"
               />
             </div>
 
-            <svg className="hero-ref-arrow-down" viewBox="0 0 46 42" fill="none" aria-hidden="true">
+            <div className="hero-ref-cards-cluster" aria-label="Sample game cards: Situation plus Verb">
+              <div className="hero-ref-cards-row">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/situationcard.png"
+                  alt="Speak Up Situation card: Yesterday at the library"
+                  width={1080}
+                  height={1456}
+                  className="hero-ref-card hero-ref-card-situation"
+                />
+                <span className="hero-ref-plus" aria-hidden="true">
+                  +
+                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/verbcard.png"
+                  alt="Speak Up Verb card: READ"
+                  width={1080}
+                  height={1456}
+                  className="hero-ref-card hero-ref-card-verb"
+                />
+              </div>
+            </div>
+
+            {/* Curved golden arrow sweeping up-right from enlarged cards into the spoken sentence */}
+            <svg className="hero-ref-cards-to-sentence-arrow" viewBox="0 0 72 48" fill="none" aria-hidden="true">
               <path
-                d="M23 4C25 13 25 22 23 30"
-                stroke="url(#heroRefArrowDown)"
+                d="M6 36C24 30 38 19 54 14"
+                stroke="url(#heroRefCardsArrow)"
                 strokeWidth="6.5"
                 strokeLinecap="round"
+                className="hero-ref-arrow-stroke"
               />
-              <path d="M11 23l12 15 12-15H11z" fill="url(#heroRefArrowDown)" />
+              <path d="M47 4L67 11L53 27L47 4Z" fill="url(#heroRefCardsArrow)" className="hero-ref-arrow-head" />
               <defs>
-                <linearGradient id="heroRefArrowDown" x1="23" y1="4" x2="23" y2="38" gradientUnits="userSpaceOnUse">
+                <linearGradient id="heroRefCardsArrow" x1="6" y1="36" x2="67" y2="11" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stopColor="#FFE15D" />
-                  <stop offset="100%" stopColor="#F5B51B" />
+                  <stop offset="55%" stopColor="#F7CA23" />
+                  <stop offset="100%" stopColor="#F59E0B" />
                 </linearGradient>
               </defs>
             </svg>
-          </div>
-        ) : null}
 
-        {/* Zone 3: Sentence Bar + Microphone + Waveform */}
-        {showShowcase ? (
-          <div className="hero-ref-sentence-zone">
-            <div className="hero-ref-sentence-wrap">
+            {/* Green sentence pill above + Blue attached Mic & Waveform streaming horizontally to mascot */}
+            <div className="hero-ref-sentence-cluster">
               <div className="hero-ref-sentence-pill">
                 <p className="hero-ref-sentence-text">
                   {sentenceBefore}{' '}
@@ -309,89 +308,75 @@ export function HeroShowcase({ block, primaryImage, secondaryImage }: HeroShowca
                   {sentenceAfter}
                 </p>
               </div>
-              <div className="hero-ref-mic-wrap">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/assets/microphone.png"
-                  alt="Speaking microphone icon"
-                  width={1312}
-                  height={1199}
-                  className="hero-ref-mic-img"
-                />
+
+              <div className="hero-ref-voice-chain">
+                <div className="hero-ref-mic-wrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/microphone.png"
+                    alt="Speaking microphone icon"
+                    width={1312}
+                    height={1199}
+                    className="hero-ref-mic-img"
+                  />
+                </div>
+                <div className="hero-ref-wave-wrap" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/waveform.png"
+                    alt=""
+                    width={2172}
+                    height={724}
+                    className="hero-ref-wave-img"
+                  />
+                </div>
               </div>
             </div>
-            <div className="hero-ref-wave-wrap" aria-hidden="true">
+
+            {/* Prominent Speaking Student integrated into classroom background at right end */}
+            <div className="hero-ref-mascot-layer">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/waveform.png"
-                alt=""
-                width={2172}
-                height={724}
-                className="hero-ref-wave-img"
+                src={mascotSrc}
+                alt={mascotAlt}
+                width={primaryImage.width || 1312}
+                height={primaryImage.height || 1199}
+                fetchPriority="high"
+                className="hero-ref-mascot-img"
               />
             </div>
           </div>
-        ) : null}
+        ) : (
+          <div className="hero-ref-story-upper">
+            <div className="hero-ref-mascot-layer hero-ref-mascot-solo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={mascotSrc}
+                alt={mascotAlt}
+                width={primaryImage.width || 1312}
+                height={primaryImage.height || 1199}
+                fetchPriority="high"
+                className="hero-ref-mascot-img"
+              />
+            </div>
+          </div>
+        )}
 
-        {/* Zone 4: Five-Step Learning Progression */}
+        {/* Zone 3: Five-Step Speaker Journey Staircase */}
         {showShowcase ? (
           <div className="hero-ref-steps-zone" aria-label="Five-step speaker learning journey">
-            <svg
-              className="hero-ref-steps-path"
-              viewBox="0 0 960 115"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M42 86 C200 94, 340 84, 510 74 C685 62, 815 44, 922 18"
-                stroke="url(#heroRefPathGlow)"
-                strokeWidth="16"
-                strokeLinecap="round"
-                strokeOpacity="0.34"
-              />
-              <path
-                d="M42 86 C200 94, 340 84, 510 74 C685 62, 815 44, 922 18"
-                stroke="url(#heroRefPathGold)"
-                strokeWidth="7.5"
-                strokeLinecap="round"
-              />
-              <path d="M906 9 L946 12 L922 40 Z" fill="#F5B51B" />
-              <defs>
-                <linearGradient id="heroRefPathGold" x1="42" y1="86" x2="938" y2="14" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#FFE15D" />
-                  <stop offset="55%" stopColor="#F7CA23" />
-                  <stop offset="100%" stopColor="#F5B51B" />
-                </linearGradient>
-                <linearGradient id="heroRefPathGlow" x1="42" y1="86" x2="938" y2="14" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#FEF08A" />
-                  <stop offset="100%" stopColor="#F59E0B" />
-                </linearGradient>
-              </defs>
-            </svg>
-
-            <ol className="hero-ref-steps-list">
-              {STEP_PLATFORM_ASSETS.map((asset, i) => {
-                const cmsStep = cmsSteps[i];
-                const stepLabel = cmsStep ? `${cmsStep.number || i + 1}. ${cmsStep.label}` : asset.defaultLabel;
-                return (
-                  <li key={asset.src} className={`hero-ref-step-item hero-ref-step-${i + 1}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={asset.src}
-                      alt={stepLabel}
-                      width={asset.width}
-                      height={asset.height}
-                      className="hero-ref-step-img"
-                    />
-                  </li>
-                );
-              })}
-            </ol>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/Five-Step%20Speaker%20Journey.png"
+              alt={journeyAlt}
+              width={2172}
+              height={724}
+              className="hero-ref-journey-img"
+            />
           </div>
         ) : null}
 
-        {/* Zone 5: Physical Game Box + 4 Cards (Bottom-Left) */}
+        {/* Zone 4: Physical Game Box + 4 Cards (Bottom-Left) */}
         <div className="hero-ref-box-zone">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -403,7 +388,7 @@ export function HeroShowcase({ block, primaryImage, secondaryImage }: HeroShowca
           />
         </div>
 
-        {/* Zone 6: Dual Pill CTAs (Bottom Center-Right) */}
+        {/* Zone 5: Dual Pill CTAs (Bottom Center-Right) */}
         <div className="hero-ref-ctas-zone">
           <HeroCtaButton
             href={primaryHref}

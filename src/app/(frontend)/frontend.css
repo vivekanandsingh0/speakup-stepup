@@ -481,11 +481,11 @@ button {
   gap: 24px;
 }
 
-/* ---------- Exact Hero Reference Reconstruction ---------- */
+/* ---------- Connected Hero Visual Storytelling ---------- */
 @keyframes heroCardEnterLeft {
   0% {
     opacity: 0;
-    transform: translateX(-22px) rotate(-8deg);
+    transform: translateX(-24px) rotate(-9deg);
   }
   100% {
     opacity: 1;
@@ -496,15 +496,33 @@ button {
 @keyframes heroCardEnterRight {
   0% {
     opacity: 0;
-    transform: translateX(22px) rotate(8deg);
+    transform: translateX(24px) rotate(9deg);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) rotate(5deg);
+    transform: translateX(0) rotate(5.5deg);
   }
 }
 
-@keyframes heroPopIn {
+@keyframes heroPlusGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+    box-shadow: 0 6px 14px rgba(233, 154, 34, 0.25);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.09);
+    box-shadow: 0 10px 26px rgba(245, 181, 27, 0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 8px 18px rgba(233, 154, 34, 0.44);
+  }
+}
+
+@keyframes heroSparkReveal {
   0% {
     opacity: 0;
     transform: scale(0.75);
@@ -515,10 +533,33 @@ button {
   }
 }
 
+@keyframes heroArrowDraw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 90;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heroArrowHead {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes heroFadeUp {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   100% {
     opacity: 1;
@@ -526,32 +567,54 @@ button {
   }
 }
 
-@keyframes heroMicGlow {
+@keyframes heroWordHighlight {
+  0% {
+    background-color: rgba(245, 181, 27, 0.22);
+    transform: scale(0.96);
+  }
+  100% {
+    background-color: #F5B51B;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroMicPulse {
   0%,
   100% {
     transform: scale(1);
     filter: drop-shadow(0 6px 16px rgba(99, 102, 241, 0.36));
   }
   50% {
-    transform: scale(1.04);
-    filter: drop-shadow(0 8px 24px rgba(56, 189, 248, 0.55));
+    transform: scale(1.045);
+    filter: drop-shadow(0 8px 24px rgba(56, 189, 248, 0.56));
   }
 }
 
-@keyframes heroWaveBreath {
+@keyframes heroWaveMotion {
   0%,
   100% {
-    transform: scaleY(0.92);
+    transform: scaleY(0.9);
   }
   50% {
-    transform: scaleY(1.06);
+    transform: scaleY(1.07);
+  }
+}
+
+@keyframes heroPathGlowPulse {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(245, 181, 27, 0.55));
   }
 }
 
 .hero-ref-section {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 72% 42%, #FFF7DC 0%, #FFFDF7 46%, #FFFFFF 82%);
+  background: radial-gradient(circle at 66% 36%, #FFF8DF 0%, #FFFDF8 45%, #FFFFFF 84%);
   border-bottom: 1px solid #EAECEE;
 }
 
@@ -559,42 +622,24 @@ button {
   position: relative;
   max-width: 1580px;
   margin: 0 auto;
-  padding: 24px 40px 26px;
+  padding: 16px 36px 22px;
   display: grid;
-  grid-template-columns: minmax(0, 625px) minmax(0, 1fr);
-  grid-template-rows: auto auto auto auto;
+  grid-template-columns: minmax(370px, 442px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
   grid-template-areas:
-    'copy cards'
-    'copy sentence'
+    'copy upper'
     'box steps'
     'box ctas';
-  gap: 0 18px;
+  gap: 0 20px;
   align-items: start;
 }
 
-.hero-ref-mascot-layer {
-  position: absolute;
-  right: 12px;
-  top: 6px;
-  width: clamp(325px, 31vw, 520px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.hero-ref-mascot-img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 99%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 99%);
-  filter: drop-shadow(0 18px 34px rgba(20, 40, 75, 0.14));
-}
-
+/* ---------- Left Column: Copy, Pills & Physical Game Box ---------- */
 .hero-ref-copy {
   grid-area: copy;
   position: relative;
-  z-index: 4;
-  padding-top: 16px;
+  z-index: 6;
+  padding-top: 8px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -603,19 +648,19 @@ button {
 .hero-ref-h1 {
   margin: 0;
   font-family: var(--font-poppins, system-ui), system-ui, sans-serif;
-  font-size: clamp(33px, 2.9vw, 48px);
+  font-size: clamp(29px, 2.5vw, 41px);
   line-height: 1.09;
   font-weight: 800;
   font-style: italic;
   letter-spacing: -0.02em;
   color: #14284B;
-  max-width: 635px;
+  max-width: 440px;
 }
 
 .hero-ref-highlight-phrase {
   position: relative;
   display: inline-block;
-  padding-bottom: 6px;
+  padding-bottom: 5px;
 }
 
 .hero-ref-highlight-text {
@@ -629,18 +674,18 @@ button {
   right: -4px;
   bottom: -4px;
   width: calc(100% + 8px);
-  height: 16px;
+  height: 15px;
   z-index: 0;
   pointer-events: none;
 }
 
 .hero-ref-lead {
-  margin: 16px 0 20px;
-  font-size: clamp(16.5px, 1.2vw, 19.5px);
-  line-height: 1.46;
+  margin: 13px 0 17px;
+  font-size: clamp(15.5px, 1.1vw, 18px);
+  line-height: 1.44;
   font-weight: 500;
   color: #1E3254;
-  max-width: 470px;
+  max-width: 420px;
 }
 
 .hero-ref-benefits {
@@ -650,14 +695,14 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 11px;
+  gap: 10px;
 }
 
 .hero-ref-benefit-pill {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 7px 22px 7px 9px;
+  gap: 11px;
+  padding: 6px 20px 6px 8px;
   border-radius: 999px;
   background: linear-gradient(90deg, #FFF7DF 0%, #FFFDF4 100%);
   border: 1px solid #F2D88F;
@@ -665,8 +710,8 @@ button {
 }
 
 .hero-ref-benefit-icon {
-  width: 32px;
-  height: 32px;
+  width: 31px;
+  height: 31px;
   border-radius: 50%;
   background: #FFEFCA;
   border: 1px solid #F5CF76;
@@ -677,26 +722,76 @@ button {
 }
 
 .hero-ref-benefit-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .hero-ref-benefit-text {
-  font-size: clamp(14.5px, 1vw, 16px);
+  font-size: clamp(14px, 0.98vw, 15.5px);
   font-weight: 600;
   color: #14284B;
 }
 
-.hero-ref-cards-zone {
-  grid-area: cards;
+.hero-ref-box-zone {
+  grid-area: box;
   position: relative;
-  z-index: 5;
+  z-index: 6;
+  align-self: end;
+  margin-top: 4px;
+  margin-bottom: -14px;
+}
+
+.hero-ref-box-img {
+  width: clamp(325px, 26.5vw, 435px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgba(20, 40, 75, 0.22));
+}
+
+/* ---------- Right Stage Upper Story: Bigger Lower Cards -> Up-Right Arrow -> Sentence + Mic/Wave -> Classroom Mascot ---------- */
+.hero-ref-story-upper {
+  grid-area: upper;
+  position: relative;
+  z-index: 7;
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: 4px;
+  min-width: 0;
+  min-height: clamp(325px, 24.5vw, 392px);
+}
+
+.hero-ref-classroom-bg {
+  position: absolute;
+  right: -32px;
+  top: -10px;
+  width: clamp(420px, 34vw, 540px);
+  height: clamp(320px, 25vw, 405px);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-ref-classroom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.62;
+  filter: blur(1.2px) saturate(0.94);
+  -webkit-mask-image: radial-gradient(ellipse 56% 52% at 58% 48%, #000 12%, rgba(0, 0, 0, 0.45) 44%, transparent 78%);
+  mask-image: radial-gradient(ellipse 56% 52% at 58% 48%, #000 12%, rgba(0, 0, 0, 0.45) 44%, transparent 78%);
+}
+
+.hero-ref-cards-cluster {
+  position: relative;
+  z-index: 6;
+  display: flex;
   align-items: center;
-  justify-self: start;
-  margin-left: clamp(8px, 2vw, 48px);
-  padding-top: 2px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: clamp(64px, 5vw, 90px);
 }
 
 .hero-ref-cards-row {
@@ -709,20 +804,20 @@ button {
 .hero-ref-card {
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 18px 30px rgba(20, 40, 75, 0.18));
+  filter: drop-shadow(0 18px 28px rgba(20, 40, 75, 0.18));
 }
 
 .hero-ref-card-situation {
-  width: clamp(146px, 13.4vw, 224px);
+  width: clamp(154px, 12.8vw, 198px);
   transform: rotate(-6deg);
   transform-origin: center center;
   animation: heroCardEnterLeft 0.55s ease-out both;
 }
 
 .hero-ref-card-verb {
-  width: clamp(140px, 12.8vw, 214px);
+  width: clamp(148px, 12.2vw, 190px);
   margin-left: -10px;
-  transform: rotate(5deg);
+  transform: rotate(5.5deg);
   transform-origin: center center;
   animation: heroCardEnterRight 0.55s ease-out both;
 }
@@ -730,204 +825,197 @@ button {
 .hero-ref-plus {
   position: relative;
   z-index: 4;
-  width: clamp(42px, 3.2vw, 52px);
-  height: clamp(42px, 3.2vw, 52px);
-  margin: 0 -20px;
+  width: clamp(40px, 3vw, 50px);
+  height: clamp(40px, 3vw, 50px);
+  margin: 0 -18px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #FFE66D 0%, #F5B51B 75%, #E99A22 100%);
   border: 2.5px solid #FFFFFF;
   color: #FFFFFF;
-  font-size: clamp(24px, 2vw, 32px);
+  font-size: clamp(22px, 1.75vw, 29px);
   font-weight: 800;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 18px rgba(233, 154, 34, 0.42);
   flex-shrink: 0;
-  animation: heroPopIn 0.35s 0.25s ease-out both;
+  animation: heroPlusGlow 0.55s 0.24s ease-out both;
 }
 
-.hero-ref-arrow-down {
-  width: 36px;
-  height: 32px;
-  margin-top: -10px;
-  position: relative;
-  z-index: 4;
-  filter: drop-shadow(0 4px 8px rgba(233, 154, 34, 0.36));
-  animation: heroFadeUp 0.35s 0.32s ease-out both;
-}
-
-.hero-ref-sentence-zone {
-  grid-area: sentence;
+.hero-ref-cards-to-sentence-arrow {
   position: relative;
   z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-self: start;
-  margin-left: clamp(-38px, -1.5vw, -12px);
-  margin-top: -2px;
-  animation: heroFadeUp 0.45s 0.28s ease-out both;
+  width: clamp(44px, 3.6vw, 56px);
+  height: auto;
+  flex-shrink: 0;
+  margin-top: clamp(72px, 5.4vw, 96px);
+  margin-left: -6px;
+  margin-right: -4px;
+  filter: drop-shadow(0 5px 10px rgba(233, 154, 34, 0.36));
 }
 
-.hero-ref-sentence-wrap {
+.hero-ref-arrow-stroke {
+  stroke-dasharray: 90;
+  animation: heroArrowDraw 0.5s 0.45s ease-out both;
+}
+
+.hero-ref-arrow-head {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroArrowHead 0.55s 0.45s ease-out both;
+}
+
+.hero-ref-sentence-cluster {
   position: relative;
+  z-index: 7;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  margin-top: clamp(28px, 2.2vw, 44px);
+  margin-right: clamp(-14px, -0.8vw, -4px);
+  animation: heroFadeUp 0.48s 0.52s ease-out both;
 }
 
 .hero-ref-sentence-pill {
-  background: rgba(255, 255, 255, 0.97);
-  border: 1.5px solid #E5E9F2;
-  border-radius: 999px;
-  padding: 13px 64px 13px 30px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
+  border: 2px solid #C9D9F8;
+  border-radius: 26px;
+  padding: clamp(11px, 0.9vw, 15px) clamp(18px, 1.45vw, 24px);
   box-shadow:
-    0 14px 32px rgba(20, 40, 75, 0.14),
-    0 2px 6px rgba(99, 102, 241, 0.08);
-  max-width: clamp(340px, 28.5vw, 475px);
+    0 16px 34px rgba(20, 40, 75, 0.14),
+    0 3px 10px rgba(99, 102, 241, 0.16);
+  width: clamp(238px, 19.2vw, 296px);
 }
 
 .hero-ref-sentence-text {
   margin: 0;
   font-family: var(--font-poppins, system-ui), sans-serif;
-  font-size: clamp(16.5px, 1.32vw, 22px);
-  line-height: 1.28;
+  font-size: clamp(14.5px, 1.12vw, 17.5px);
+  line-height: 1.32;
   font-weight: 700;
   color: #14284B;
-  text-align: center;
+  text-align: left;
 }
 
 .hero-ref-spoken-word {
+  display: inline-block;
   background: #F5B51B;
   color: #14284B;
-  padding: 1px 10px;
-  border-radius: 8px;
+  padding: 1px 9px;
+  border-radius: 7px;
   font-weight: 800;
+  animation: heroWordHighlight 0.45s 0.72s ease-out both;
+}
+
+.hero-ref-voice-chain {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  margin-top: -6px;
+  margin-left: clamp(82px, 6.4vw, 114px);
 }
 
 .hero-ref-mic-wrap {
   position: relative;
-  z-index: 3;
-  margin-left: -48px;
+  z-index: 2;
   flex-shrink: 0;
+  width: clamp(50px, 3.9vw, 62px);
+  height: clamp(50px, 3.9vw, 62px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #818CF8 0%, #6366F1 58%, #4338CA 100%);
+  padding: 3px;
+  box-shadow:
+    0 6px 18px rgba(99, 102, 241, 0.44),
+    0 0 0 3px rgba(199, 210, 254, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-ref-mic-img {
-  width: clamp(74px, 5.8vw, 96px);
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  animation: heroMicGlow 3s ease-in-out infinite;
+  border-radius: 50%;
+  animation: heroMicPulse 3s ease-in-out infinite;
 }
 
 .hero-ref-wave-wrap {
-  margin-left: 2px;
+  position: relative;
+  z-index: 2;
+  margin-left: clamp(6px, 0.55vw, 10px);
   flex-shrink: 0;
 }
 
 .hero-ref-wave-img {
-  width: clamp(108px, 9.2vw, 156px);
+  width: clamp(104px, 8.6vw, 138px);
   height: auto;
   object-fit: contain;
-  animation: heroWaveBreath 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.36));
+  animation: heroWaveMotion 2.6s ease-in-out infinite;
 }
 
+.hero-ref-mascot-layer {
+  position: relative;
+  z-index: 4;
+  width: clamp(232px, 18.8vw, 288px);
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-left: clamp(-24px, -1.4vw, -10px);
+  margin-bottom: clamp(10px, 1.1vw, 20px);
+  margin-right: -8px;
+  pointer-events: none;
+}
+
+.hero-ref-mascot-solo {
+  margin-bottom: -16px;
+}
+
+.hero-ref-mascot-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: scaleX(-1);
+  transform-origin: center center;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, rgba(0, 0, 0, 0.42) 89%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, rgba(0, 0, 0, 0.42) 89%, transparent 100%);
+  filter: drop-shadow(0 14px 28px rgba(20, 40, 75, 0.18));
+}
+
+/* ---------- Right Stage Lower Band: Five-Step Speaker Journey Staircase ---------- */
 .hero-ref-steps-zone {
   grid-area: steps;
   position: relative;
-  z-index: 5;
-  margin-top: 8px;
-  padding-right: 18px;
-  max-width: 960px;
+  z-index: 6;
+  margin-top: clamp(-74px, -4.6vw, -42px);
+  padding: 0 6px 4px 0;
+  max-width: 875px;
   width: 100%;
+  justify-self: end;
 }
 
-.hero-ref-steps-path {
-  position: absolute;
-  left: 2%;
-  right: 0;
-  top: 26%;
-  width: 99%;
-  height: 68%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero-ref-steps-list {
-  position: relative;
-  z-index: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-}
-
-.hero-ref-step-item {
-  width: 22.8%;
-  margin: 0 -2%;
-  flex-shrink: 0;
-}
-
-.hero-ref-step-img {
+.hero-ref-journey-img {
+  display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 12px 20px rgba(20, 40, 75, 0.16));
+  filter: drop-shadow(0 16px 28px rgba(20, 40, 75, 0.16));
+  animation: heroFadeUp 0.48s 0.24s ease-out both;
 }
 
-.hero-ref-step-1 {
-  transform: translateY(20px);
-  animation: heroFadeUp 0.4s 0.08s ease-out both;
-}
-
-.hero-ref-step-2 {
-  transform: translateY(12px);
-  animation: heroFadeUp 0.4s 0.16s ease-out both;
-}
-
-.hero-ref-step-3 {
-  transform: translateY(4px);
-  animation: heroFadeUp 0.4s 0.24s ease-out both;
-}
-
-.hero-ref-step-4 {
-  transform: translateY(-5px);
-  animation: heroFadeUp 0.4s 0.32s ease-out both;
-}
-
-.hero-ref-step-5 {
-  transform: translateY(-15px);
-  animation: heroFadeUp 0.4s 0.4s ease-out both;
-}
-
-.hero-ref-box-zone {
-  grid-area: box;
-  position: relative;
-  z-index: 4;
-  align-self: end;
-  margin-top: 8px;
-  margin-bottom: -14px;
-}
-
-.hero-ref-box-img {
-  width: clamp(300px, 26vw, 435px);
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 30px rgba(20, 40, 75, 0.22));
-}
-
+/* ---------- Bottom Center-Right Dual Pill CTAs ---------- */
 .hero-ref-ctas-zone {
   grid-area: ctas;
   position: relative;
-  z-index: 6;
+  z-index: 7;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-top: 20px;
+  margin-top: 6px;
 }
 
 .hero-ref-cta {
@@ -935,8 +1023,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 64px;
-  padding: 10px 30px;
+  min-height: 62px;
+  padding: 9px 28px;
   border-radius: 999px;
   text-decoration: none;
   transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
@@ -986,12 +1074,12 @@ button {
 
 .hero-ref-cta-main {
   font-family: var(--font-poppins, system-ui), sans-serif;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
 }
 
 .hero-ref-cta-sub {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   opacity: 0.9;
 }
@@ -1008,6 +1096,40 @@ button {
   display: block;
 }
 
+/* ---------- Tighter Desktop Tuning (~1360px–1440px) ---------- */
+@media (max-width: 1460px) {
+  .hero-ref-canvas {
+    padding: 16px 28px 22px;
+    grid-template-columns: minmax(350px, 400px) minmax(0, 1fr);
+  }
+
+  .hero-ref-classroom-bg {
+    width: clamp(410px, 35vw, 490px);
+    height: clamp(295px, 24vw, 360px);
+  }
+
+  .hero-ref-card-situation {
+    width: clamp(142px, 11.4vw, 170px);
+  }
+
+  .hero-ref-card-verb {
+    width: clamp(136px, 10.9vw, 162px);
+  }
+
+  .hero-ref-sentence-pill {
+    width: clamp(218px, 18vw, 260px);
+    padding: 10px 14px;
+  }
+
+  .hero-ref-sentence-text {
+    font-size: clamp(13.5px, 1.05vw, 16px);
+  }
+
+  .hero-ref-mascot-layer {
+    width: clamp(220px, 18.2vw, 262px);
+  }
+}
+
 @media (max-width: 1360px) {
   .nav-tagline {
     max-width: 138px;
@@ -1019,47 +1141,21 @@ button {
     padding: 9px 15px;
     font-size: 13.5px;
   }
-
-  .hero-ref-canvas {
-    padding: 22px 28px 24px;
-    grid-template-columns: minmax(0, 465px) minmax(0, 1fr);
-  }
-
-  .hero-ref-cards-zone {
-    margin-left: 12px;
-  }
-
-  .hero-ref-sentence-zone {
-    margin-left: -18px;
-  }
-
-  .hero-ref-mascot-layer {
-    width: clamp(290px, 28vw, 410px);
-  }
 }
 
+/* ---------- Tablet Layout (<= 1080px): Preserves Visual Flow Vertically ---------- */
 @media (max-width: 1080px) {
   .hero-ref-canvas {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'copy'
-      'cards'
-      'sentence'
+      'upper'
       'steps'
       'box'
       'ctas';
-    gap: 20px;
+    gap: 18px;
     justify-items: center;
     padding: 24px 24px 32px;
-  }
-
-  .hero-ref-mascot-layer {
-    position: relative;
-    right: auto;
-    top: auto;
-    width: min(320px, 78%);
-    margin: -10px auto -36px;
-    order: 0;
   }
 
   .hero-ref-copy {
@@ -1072,10 +1168,55 @@ button {
     align-items: center;
   }
 
-  .hero-ref-cards-zone,
-  .hero-ref-sentence-zone {
-    justify-self: center;
+  .hero-ref-story-upper {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .hero-ref-classroom-bg {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(500px, 100%);
+    height: 310px;
+  }
+
+  .hero-ref-cards-cluster {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .hero-ref-cards-to-sentence-arrow {
+    width: 38px;
+    margin: -2px 0;
+    transform: rotate(90deg);
+  }
+
+  .hero-ref-sentence-cluster {
+    align-items: center;
+    margin-top: 2px;
+    margin-right: 0;
+  }
+
+  .hero-ref-voice-chain {
     margin-left: 0;
+  }
+
+  .hero-ref-mascot-layer {
+    width: min(300px, 72%);
+    margin: 4px auto -20px;
+    align-self: center;
+  }
+
+  .hero-ref-steps-zone {
+    margin-top: 0;
+    justify-self: center;
+    padding-right: 0;
   }
 
   .hero-ref-box-zone {
@@ -1083,14 +1224,11 @@ button {
   }
 }
 
+/* ---------- Mobile Layout (<= 640px): Cards -> Sentence -> Speaking Student -> 5 Steps -> Box -> CTAs ---------- */
 @media (max-width: 640px) {
   .hero-ref-canvas {
     padding: 20px 16px 28px;
-    gap: 18px;
-  }
-
-  .hero-ref-mascot-layer {
-    display: none;
+    gap: 16px;
   }
 
   .hero-ref-copy {
@@ -1116,64 +1254,70 @@ button {
     max-width: 100%;
   }
 
+  .hero-ref-story-upper {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
   .hero-ref-card-situation {
-    width: 138px;
+    width: 136px;
   }
 
   .hero-ref-card-verb {
-    width: 132px;
+    width: 130px;
   }
 
-  .hero-ref-sentence-zone {
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
+  .hero-ref-cards-to-sentence-arrow {
+    width: 36px;
+    margin: -4px 0;
+    transform: rotate(90deg);
   }
 
-  .hero-ref-sentence-wrap {
+  .hero-ref-sentence-cluster {
+    align-items: center;
+    margin-right: 0;
     width: 100%;
-    justify-content: center;
   }
 
   .hero-ref-sentence-pill {
-    padding: 12px 54px 12px 18px;
-    max-width: 100%;
+    width: min(330px, 100%);
+    padding: 11px 16px;
+    border-radius: 22px;
   }
 
   .hero-ref-sentence-text {
     font-size: 15px;
+    text-align: center;
+  }
+
+  .hero-ref-voice-chain {
+    margin-top: -8px;
+    margin-left: 0;
+    justify-content: center;
   }
 
   .hero-ref-mic-wrap {
-    margin-left: -38px;
+    width: 48px;
+    height: 48px;
   }
 
-  .hero-ref-mic-img {
-    width: 64px;
+  .hero-ref-wave-wrap {
+    margin-left: 0;
   }
 
   .hero-ref-wave-img {
-    width: 150px;
+    width: 132px;
+  }
+
+  .hero-ref-mascot-layer {
+    width: min(260px, 76vw);
+    margin: 4px auto 4px;
   }
 
   .hero-ref-steps-zone {
-    padding-right: 0;
-  }
-
-  .hero-ref-steps-path {
-    display: none;
-  }
-
-  .hero-ref-steps-list {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 0;
-  }
-
-  .hero-ref-step-item {
-    width: 39%;
-    margin: 0 -4.5%;
-    transform: none !important;
+    margin-top: 0;
+    padding: 4px 0;
   }
 
   .hero-ref-box-img {
@@ -1182,7 +1326,7 @@ button {
 
   .hero-ref-ctas-zone {
     width: 100%;
-    margin-top: 8px;
+    margin-top: 4px;
   }
 
   .hero-ref-cta {
@@ -1195,11 +1339,14 @@ button {
   .hero-ref-card-situation,
   .hero-ref-card-verb,
   .hero-ref-plus,
-  .hero-ref-arrow-down,
-  .hero-ref-sentence-zone,
+  .hero-ref-sparks,
+  .hero-ref-arrow-stroke,
+  .hero-ref-arrow-head,
+  .hero-ref-sentence-cluster,
+  .hero-ref-spoken-word,
   .hero-ref-mic-img,
   .hero-ref-wave-img,
-  .hero-ref-step-item {
+  .hero-ref-journey-img {
     animation: none;
   }
 }
