@@ -215,6 +215,18 @@ export const SEED_RESOURCES = [
     fileSizeLabel: '4.6 MB',
     category: 'guide' as const,
     published: true
+  },
+  {
+    title: 'Whaaat!? User Guide',
+    description: 'Official rules and facilitation guide for playing Whaaat!? in classrooms, groups, and with families.',
+    resourceType: 'pdf' as const,
+    version: '',
+    publishedDate: '',
+    fallbackUrl: 'https://drive.google.com/file/d/1W8Sy7mmJ287fK0Gj-R2RvvaA-6ktWhyi/view?usp=sharing',
+    downloadFilename: 'Whaaat-User-Guide.pdf',
+    fileSizeLabel: '',
+    category: 'guide' as const,
+    published: true
   }
 ];
 

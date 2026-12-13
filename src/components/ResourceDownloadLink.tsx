@@ -11,10 +11,14 @@ interface ResourceDownloadLinkProps {
 }
 
 export function ResourceDownloadLink({ href, downloadName, className, children }: ResourceDownloadLinkProps) {
+  const isExternal = /^https?:\/\//i.test(href);
+
   return (
     <a
       href={href}
-      download={downloadName}
+      download={isExternal ? undefined : downloadName}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
       className={className}
       onClick={() => trackEvent('guide_download', { asset: downloadName })}
     >

@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Compass, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import React from 'react';
@@ -11,8 +11,7 @@ import { sanitizeHref } from '@/lib/security/sanitize';
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function TricksHeroExperience({
-  block,
-  games
+  block
 }: {
   block: Record<string, unknown>;
   games?: CmsGameDoc[];
@@ -27,10 +26,6 @@ export function TricksHeroExperience({
   const primaryHref = sanitizeHref(String(block.primaryCtaHref || '/games'), '/games');
   const secondaryLabel = String(block.secondaryCtaLabel || 'Discover Our Approach');
   const secondaryHref = sanitizeHref(String(block.secondaryCtaHref || '/approach'), '/approach');
-  const liveRoundLabel = String(block.liveRoundLabel || 'Try Sample Round');
-  const liveRoundHref = sanitizeHref(String(block.liveRoundHref || '/game.html'), '/game.html');
-
-  const whaaat = games?.find(g => g.slug === 'whaaat');
 
   return (
     <section className="tricks-hero" aria-labelledby="tricks-hero-heading">
@@ -73,24 +68,6 @@ export function TricksHeroExperience({
             <Link href={secondaryHref} className="tricks-btn tricks-btn-secondary">
               <Compass size={17} strokeWidth={2} aria-hidden="true" />
               <span>{secondaryLabel}</span>
-            </Link>
-
-            <a href={liveRoundHref} className="tricks-btn tricks-btn-ghost">
-              <Play size={15} fill="currentColor" aria-hidden="true" />
-              <span>{liveRoundLabel}</span>
-            </a>
-          </div>
-
-          <div className="tricks-hero-ecosystem-bar" aria-label="TRICKS game portfolio overview">
-            <Link href="/games/speak-up-step-up" className="tricks-mini-chip">
-              <span className="tricks-chip-dot tricks-chip-dot-yellow" aria-hidden="true" />
-              <strong>Speak Up Step Up</strong>
-              <span>Physical · Hybrid &amp; Online soon</span>
-            </Link>
-            <Link href="/games/whaaat" className="tricks-mini-chip">
-              <span className="tricks-chip-dot tricks-chip-dot-orange" aria-hidden="true" />
-              <strong>{whaaat?.title || 'Whaaat!?'}</strong>
-              <span>Online Free · Cards B2B &amp; B2C</span>
             </Link>
           </div>
         </motion.div>
@@ -191,13 +168,6 @@ export function TricksHeroExperience({
               />
             </div>
           </motion.div>
-
-          {/* Whaaat!? Product Callout Anchor inside Ecosystem */}
-          <Link href="/games/whaaat" className="tricks-stage-whaaat-pill">
-            <span className="tricks-whaaat-label">Whaaat!?</span>
-            <span className="tricks-whaaat-meta">Online Free · Physical Cards</span>
-            <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
-          </Link>
         </motion.div>
       </div>
     </section>

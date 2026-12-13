@@ -2710,7 +2710,7 @@ button {
 .tricks-stage-digital-wrap {
   position: absolute;
   right: 28px;
-  bottom: 62px;
+  bottom: 24px;
   z-index: 4;
   width: clamp(148px, 14vw, 184px);
 }
@@ -3643,46 +3643,154 @@ button {
 
   .tricks-hero-stage {
     min-height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 14px 10px;
+    align-items: end;
+    padding: 16px 14px;
+    border-radius: 22px;
   }
 
   .tricks-stage-cards {
     max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tricks-stage-card-pair {
+    gap: 4px;
+  }
+
+  .tricks-stage-card {
+    width: clamp(54px, 16vw, 78px);
+    border-radius: 8px;
+  }
+
+  .tricks-stage-plus {
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+  }
+
+  .tricks-stage-speech-pill {
+    margin-top: 8px;
+    padding: 6px 8px 6px 10px;
+    gap: 6px;
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  .tricks-stage-sentence {
+    font-size: clamp(10.5px, 2.8vw, 12px);
+    line-height: 1.28;
+  }
+
+  .tricks-stage-sentence mark {
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .tricks-stage-mic-badge {
+    width: 24px;
+    height: 24px;
+    padding: 3px;
   }
 
   .tricks-stage-mascot-wrap,
-  .tricks-stage-digital-wrap,
-  .tricks-stage-whaaat-pill {
+  .tricks-stage-digital-wrap {
     position: static;
-    width: auto;
+    width: 100%;
   }
 
   .tricks-stage-mascot-wrap {
-    max-width: 220px;
-    margin: 0 auto;
+    max-width: 152px;
+    justify-self: end;
+    align-self: end;
   }
 
   .tricks-stage-box-wrap {
     margin-top: 0;
-    width: 220px;
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
+    max-width: 176px;
+    justify-self: center;
+    align-self: center;
   }
 
   .tricks-stage-digital-wrap {
-    max-width: 220px;
-    margin: 0 auto;
+    max-width: 142px;
+    justify-self: center;
+    align-self: center;
   }
 
-  .tricks-stage-whaaat-pill {
-    align-self: center;
+  .tricks-stage-digital-frame {
+    border-radius: 12px;
+    padding: 4px;
+  }
+
+  .tricks-transform-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+
+  .tricks-toggle-btn {
+    min-height: 44px;
+    padding: 6px 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .tricks-transform-stage {
     aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+
+  .tricks-transform-caption {
+    padding: 14px 16px;
+    gap: 6px;
+  }
+
+  .tricks-transform-caption p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .tricks-format-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+
+  .tricks-format-tab {
+    min-height: 44px;
+    padding: 6px 6px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tricks-tab-pill-bg {
+    border-radius: 10px;
+  }
+
+  .tricks-tab-label {
+    gap: 5px;
   }
 
   .tricks-conv-panel {

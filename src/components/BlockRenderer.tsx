@@ -762,14 +762,17 @@ export function BlockRenderer({
                       const fileHref = sanitizeHref(res.file?.supabaseUrl || res.file?.url || res.fallbackUrl, '#');
                       const videoHref = sanitizeHref(res.videoUrl, '#');
                       const dlName = res.downloadFilename || res.file?.filename || 'resource.pdf';
+                      const metaParts = [res.version, res.publishedDate, res.fileSizeLabel].filter(Boolean);
                       return (
                         <div key={res.id} className="card-box">
                           <span className="eyebrow">{res.resourceType.toUpperCase()}</span>
                           <h3 className="h4">{res.title}</h3>
                           <p className="muted-p">{res.description}</p>
-                          <p className="muted-p" style={{ fontSize: 13 }}>
-                            {[res.version, res.publishedDate, res.fileSizeLabel].filter(Boolean).join(' · ')}
-                          </p>
+                          {metaParts.length > 0 ? (
+                            <p className="muted-p" style={{ fontSize: 13 }}>
+                              {metaParts.join(' · ')}
+                            </p>
+                          ) : null}
                           {res.resourceType === 'video' && res.videoUrl ? (
                             <Link href={videoHref} className="btn-outline" target="_blank" rel="noopener noreferrer">
                               Watch video

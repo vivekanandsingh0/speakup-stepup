@@ -68,6 +68,7 @@ async function run() {
   console.log('[seed] Verified FAQs.');
 
   // 4. Resources
+  const refreshTricks = process.argv.includes('--refresh-tricks');
   for (const res of SEED_RESOURCES) {
     const found = await payload.find({
       collection: 'resources',
@@ -81,12 +82,20 @@ async function run() {
         overrideAccess: true,
         data: res
       });
+      console.log(`[seed] Created resource: ${res.title}`);
+    } else if (refreshTricks) {
+      await payload.update({
+        collection: 'resources',
+        id: found.docs[0].id,
+        overrideAccess: true,
+        data: res
+      });
+      console.log(`[seed] Refreshed resource: ${res.title}`);
     }
   }
   console.log('[seed] Verified Resources.');
 
   // 4b. Games Portfolio (TRICKS Parent Ecosystem)
-  const refreshTricks = process.argv.includes('--refresh-tricks');
   for (const game of SEED_GAMES) {
     const found = await payload.find({
       collection: 'games',
