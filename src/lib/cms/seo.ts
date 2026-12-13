@@ -19,12 +19,12 @@ export function buildPageMetadata(
 
   const title =
     page?.meta?.title?.trim() ||
-    (page?.title ? `${page.title} | ${settings?.siteName || 'Speak Up Step Up'}` : settings?.defaultSeoTitle || 'Speak Up Step Up');
+    (page?.title ? `${page.title} | ${settings?.siteName || 'TRICKS'}` : settings?.defaultSeoTitle || 'TRICKS | Crafting Confident Communicators.');
 
   const description =
     page?.meta?.description?.trim() ||
     settings?.defaultSeoDescription ||
-    'Classroom English speaking and tense game for schools, colleges, and coaching institutes.';
+    'TRICKS builds game-based learning experiences for schools, colleges, teachers, and families — home of Speak Up Step Up and Whaaat!?.';
 
   const metaImageObj = typeof page?.meta?.image === 'object' ? page.meta.image : null;
   const metaImage =
@@ -48,13 +48,13 @@ export function buildPageMetadata(
       url: canonicalUrl,
       title,
       description,
-      siteName: settings?.siteName || 'Speak Up Step Up',
+      siteName: settings?.siteName || 'TRICKS',
       images: [
         {
           url: absoluteOgImage,
           width: 1200,
           height: 630,
-          alt: settings?.siteName || 'Speak Up Step Up'
+          alt: settings?.siteName || 'TRICKS'
         }
       ]
     },
@@ -74,9 +74,9 @@ export function buildOrganizationJsonLd(settings: CmsSiteSettings | null) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: settings?.siteName || 'Speak Up Step Up',
+    name: settings?.siteName || 'TRICKS',
     url: baseUrl,
-    logo: `${baseUrl}${settings?.logoUrl || '/assets/89f478709397fde851da0dedbd5e4d3b.png'}`,
+    logo: `${baseUrl}${settings?.logoUrl || '/assets/4b3301ff3fc577b5c966e9ecee22b291.png'}`,
     email: settings?.contactEmail || 'hello@speakupstepup.com',
     telephone: settings?.contactPhone || '+91 88600 50157',
     sameAs
@@ -88,7 +88,7 @@ export function buildWebSiteJsonLd(settings: CmsSiteSettings | null) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: settings?.siteName || 'Speak Up Step Up',
+    name: settings?.siteName || 'TRICKS',
     url: baseUrl
   };
 }

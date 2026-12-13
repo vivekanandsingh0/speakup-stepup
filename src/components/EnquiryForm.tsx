@@ -25,6 +25,7 @@ interface EnquiryFormProps {
   consentNoticeText?: string;
   initialError?: string;
   sourcePage?: string;
+  asH1?: boolean;
 }
 
 declare global {
@@ -53,8 +54,10 @@ export function EnquiryForm({
   consentNoticeVersion = '2026-12-07',
   consentNoticeText = 'I agree to be contacted by the Speak Up Step Up team regarding my enquiry and accept the Privacy Policy.',
   initialError,
-  sourcePage
+  sourcePage,
+  asH1 = false
 }: EnquiryFormProps) {
+  const HeadingTag = asH1 ? 'h1' : 'h3';
   const router = useRouter();
   const errorSummaryRef = useRef<HTMLDivElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -223,7 +226,7 @@ export function EnquiryForm({
         />
       ) : null}
 
-      {heading ? <h3 className="enquiry-heading">{heading}</h3> : null}
+      {heading ? <HeadingTag className="enquiry-heading">{heading}</HeadingTag> : null}
       {subheading ? <p className="enquiry-sub">{subheading}</p> : null}
 
       {formError ? (

@@ -325,6 +325,78 @@ export const getAllPublishedPages = async (): Promise<CmsPageDoc[]> => {
   }
 };
 
+export interface CmsGameFormat {
+  formatType: 'physical' | 'hybrid' | 'online';
+  availabilityLabel: string;
+  description: string;
+  actionLabel?: string | null;
+  actionHref?: string | null;
+}
+
+export interface CmsGameDoc {
+  id: string | number;
+  title: string;
+  slug: string;
+  sortOrder: number;
+  published?: boolean | null;
+  status: 'available' | 'partial' | 'coming_soon';
+  tagline: string;
+  shortSummary: string;
+  accentHex?: string | null;
+  productLogo?: { url?: string | null; supabaseUrl?: string | null; alt?: string | null } | null;
+  productLogoFallbackUrl?: string | null;
+  productLogoAlt?: string | null;
+  packagingImage?: { url?: string | null; supabaseUrl?: string | null; alt?: string | null } | null;
+  packagingFallbackUrl?: string | null;
+  packagingAlt?: string | null;
+  showcaseImage?: { url?: string | null; supabaseUrl?: string | null; alt?: string | null } | null;
+  showcaseFallbackUrl?: string | null;
+  showcaseAlt?: string | null;
+  formats?: CmsGameFormat[] | null;
+  highlights?: Array<{ title: string; description: string }> | null;
+  gallery?: Array<{
+    image?: { url?: string | null; supabaseUrl?: string | null; alt?: string | null } | null;
+    fallbackUrl?: string | null;
+    alt: string;
+    caption?: string | null;
+  }> | null;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const fetchGamesCached = unstable_cache(
+  async (): Promise<CmsGameDoc[]> =>
+    withDbRetry(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: 'games',
+        sort: 'sortOrder',
+        limit: 50,
+        depth: 2,
+        where: { published: { equals: true } },
+        overrideAccess: true
+      });
+      return res.docs as unknown as CmsGameDoc[];
+    }),
+  ['cms-games'],
+  { tags: ['cms'], revalidate: 60 }
+);
+
+export const getPublishedGames = cache(async (): Promise<CmsGameDoc[]> => {
+  if (!hasDatabase()) return [];
+  try {
+    return await fetchGamesCached();
+  } catch (err) {
+    console.error('[cms] getPublishedGames failed:', formatErr(err));
+    return [];
+  }
+});
+
+export const getGameBySlug = cache(async (slug: string): Promise<CmsGameDoc | null> => {
+  const games = await getPublishedGames();
+  return games.find(g => g.slug === slug) ?? null;
+});
+
 export const getRedirectForPath = async (pathname: string): Promise<{ to: string; status: 301 | 302 } | null> => {
   if (!hasDatabase()) return null;
   try {

@@ -428,7 +428,187 @@ export const ContactCardBlock: Block = {
   ]
 };
 
+export const TricksHeroBlock: Block = {
+  slug: 'tricksHero',
+  labels: { singular: 'TRICKS Brand Hero', plural: 'TRICKS Brand Heroes' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'TRICKS Learning Games Studio' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'Crafting Confident Communicators.' },
+    {
+      name: 'subheading',
+      type: 'textarea',
+      required: true,
+      defaultValue: 'We bring fun into learning through thoughtfully designed games and engaging experiences.'
+    },
+    { name: 'primaryCtaLabel', type: 'text', required: true, defaultValue: 'Explore Our Games' },
+    { name: 'primaryCtaHref', type: 'text', required: true, defaultValue: '/games' },
+    { name: 'secondaryCtaLabel', type: 'text', required: true, defaultValue: 'Discover Our Approach' },
+    { name: 'secondaryCtaHref', type: 'text', required: true, defaultValue: '/approach' },
+    { name: 'liveRoundLabel', type: 'text', defaultValue: 'Play Free Sample Round' },
+    { name: 'liveRoundHref', type: 'text', defaultValue: '/game.html' }
+  ]
+};
+
+export const PassiveToActiveBlock: Block = {
+  slug: 'passiveToActive',
+  labels: { singular: 'Experience 02: Passive to Active', plural: 'Passive to Active Blocks' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Why Bring Fun Into Learning?' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'From Passive Learning to Active Participation.' },
+    {
+      name: 'subheading',
+      type: 'textarea',
+      required: true,
+      defaultValue: 'Real retention starts when learners stop silently copying notes and begin thinking, deciding, and speaking together.'
+    },
+    { name: 'passiveLabel', type: 'text', defaultValue: 'Passive Classroom' },
+    { name: 'passiveSummary', type: 'text', defaultValue: 'Listeners watch from rows of desks while textbooks stay closed on real communication.' },
+    { name: 'passiveImageUrl', type: 'text', defaultValue: '/assets/generated/classroom-passive.webp' },
+    { name: 'activeLabel', type: 'text', defaultValue: 'Active Participation' },
+    { name: 'activeSummary', type: 'text', defaultValue: 'Cards spark turn-taking, discussion, spoken reasoning, and peer energy across every table.' },
+    { name: 'activeImageUrl', type: 'text', defaultValue: '/assets/generated/classroom-active.webp' }
+  ]
+};
+
+export const LearningFlowBlock: Block = {
+  slug: 'learningFlow',
+  labels: { singular: 'Experience 03: Learning Flow', plural: 'Learning Flow Blocks' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'How TRICKS Makes Learning Happen' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'Challenge. Play. Interaction. Expression. Learning.' },
+    {
+      name: 'subheading',
+      type: 'textarea',
+      defaultValue: 'A continuous classroom loop engineered inside physical and digital gameplay.'
+    },
+    {
+      name: 'stages',
+      type: 'array',
+      minRows: 5,
+      maxRows: 5,
+      fields: [
+        { name: 'stepLabel', type: 'text', required: true },
+        { name: 'caption', type: 'text', required: true },
+        { name: 'visualKey', type: 'select', defaultValue: 'challenge', options: ['challenge', 'play', 'interaction', 'expression', 'learning'] }
+      ]
+    }
+  ]
+};
+
+export const GamesPortfolioBlock: Block = {
+  slug: 'gamesPortfolio',
+  labels: { singular: 'Experience 04: Meet the Games', plural: 'Games Portfolio Blocks' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'The Ecosystem' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'Meet the Games.' },
+    {
+      name: 'subheading',
+      type: 'textarea',
+      defaultValue: 'Purpose-built learning games crafted for real classrooms, families, and lifelong communicators.'
+    }
+  ]
+};
+
+export const FormatEcosystemBlock: Block = {
+  slug: 'formatEcosystem',
+  labels: { singular: 'Experience 05: Ways to Play', plural: 'Ways to Play Blocks' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Different Ways to Play' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'Physical, Hybrid, and Online.' },
+    {
+      name: 'subheading',
+      type: 'textarea',
+      defaultValue: 'Explore how each format fits your classroom routine or individual practice.'
+    }
+  ]
+};
+
+export const NepRelevanceBlock: Block = {
+  slug: 'nepRelevance',
+  labels: { singular: 'Experience 06: NEP 2020 Alignment', plural: 'NEP 2020 Alignment Blocks' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Educational Relevance' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'Rooted in NEP 2020 and Activity-Based Pedagogy.' },
+    {
+      name: 'subheading',
+      type: 'textarea',
+      required: true,
+      defaultValue:
+        'Aligned with the experiential learning principles outlined in India’s National Education Policy (NEP 2020) and NCERT’s Toy-Based Pedagogy Handbook.'
+    },
+    { name: 'imageUrl', type: 'text', defaultValue: '/assets/generated/nep-educators-scene.webp' },
+    { name: 'disclosureNote', type: 'text', defaultValue: 'Alignment note: Pedagogical reference only; TRICKS does not claim government endorsement or certification.' },
+    {
+      name: 'concepts',
+      type: 'array',
+      minRows: 4,
+      maxRows: 4,
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'summary', type: 'text', required: true }
+      ]
+    }
+  ]
+};
+
+export const StakeholdersBlock: Block = {
+  slug: 'stakeholders',
+  labels: { singular: 'Experience 07: Learning Stakeholders', plural: 'Stakeholder Blocks' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Designed for Every Learning Role' },
+    { name: 'heading', type: 'text', required: true, defaultValue: 'Meaningful for Institutions, Academic Leaders, Teachers & Families.' },
+    {
+      name: 'groups',
+      type: 'array',
+      minRows: 3,
+      maxRows: 4,
+      fields: [
+        { name: 'audienceTag', type: 'text', required: true },
+        { name: 'roles', type: 'text', required: true },
+        { name: 'headline', type: 'text', required: true },
+        { name: 'ctaLabel', type: 'text', required: true },
+        { name: 'ctaHref', type: 'text', required: true }
+      ]
+    }
+  ]
+};
+
+export const DualConversionBlock: Block = {
+  slug: 'dualConversion',
+  labels: { singular: 'Experience 08: Dual Conversion', plural: 'Dual Conversion Blocks' },
+  fields: [
+    { name: 'institutionEyebrow', type: 'text', defaultValue: 'For Schools, Colleges & Institutions' },
+    { name: 'institutionHeading', type: 'text', required: true, defaultValue: 'Bring TRICKS Learning Kits to Your Campus.' },
+    {
+      name: 'institutionBody',
+      type: 'textarea',
+      required: true,
+      defaultValue: 'Physical classroom game kits, teacher facilitation guides, and live institutional demonstrations.'
+    },
+    { name: 'institutionCtaLabel', type: 'text', required: true, defaultValue: 'Book an Institutional Demo' },
+    { name: 'institutionCtaHref', type: 'text', required: true, defaultValue: '/book-a-demo' },
+    { name: 'individualEyebrow', type: 'text', defaultValue: 'For Individuals & Families' },
+    { name: 'individualHeading', type: 'text', required: true, defaultValue: 'Play Online or Explore Tabletop Editions.' },
+    {
+      name: 'individualBody',
+      type: 'textarea',
+      required: true,
+      defaultValue: 'Discover Speak Up Step Up and Whaaat!? across free online rounds and home-ready card kits.'
+    },
+    { name: 'individualCtaLabel', type: 'text', required: true, defaultValue: 'Explore Our Games' },
+    { name: 'individualCtaHref', type: 'text', required: true, defaultValue: '/games' }
+  ]
+};
+
 export const ALL_PAGE_BLOCKS: Block[] = [
+  TricksHeroBlock,
+  PassiveToActiveBlock,
+  LearningFlowBlock,
+  GamesPortfolioBlock,
+  FormatEcosystemBlock,
+  NepRelevanceBlock,
+  StakeholdersBlock,
+  DualConversionBlock,
   HeroBlock,
   StatsStripBlock,
   VideoBlock,

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import React from 'react';
 import { BlockRenderer } from '@/components/BlockRenderer';
 import { isAuthorizedPreview } from '@/lib/cms/preview';
-import { getFaqs, getPageBySlug, getResources, getSiteSettings, getTestimonials } from '@/lib/cms/queries';
+import { getFaqs, getPageBySlug, getPublishedGames, getResources, getSiteSettings, getTestimonials } from '@/lib/cms/queries';
 import { buildPageMetadata, buildVideoObjectJsonLd } from '@/lib/cms/seo';
 import { safeJsonLd } from '@/lib/security/sanitize';
 
@@ -29,9 +29,10 @@ export default async function HomePage({
   const [sp, reqHeaders] = await Promise.all([searchParams, headers()]);
   const isPreview = await isAuthorizedPreview(sp?.preview, 'home', reqHeaders);
 
-  const [page, settings, faqs, testimonials, resources] = await Promise.all([
+  const [page, settings, games, faqs, testimonials, resources] = await Promise.all([
     getPageBySlug('home', isPreview),
     getSiteSettings(),
+    getPublishedGames(),
     getFaqs('home'),
     getTestimonials(),
     getResources()
@@ -41,7 +42,7 @@ export default async function HomePage({
     return (
       <section className="section">
         <div className="container" style={{ maxWidth: 760 }}>
-          <h1 className="hero-h1">Speak Up Step Up</h1>
+          <h1 className="hero-h1">TRICKS — Crafting Confident Communicators.</h1>
           <p className="lead" style={{ marginTop: 16 }}>
             The CMS database is not seeded yet. Configure <code>DATABASE_URI</code> and run{' '}
             <code>npm run seed</code>, or sign in at <Link href="/admin">/admin</Link>.
@@ -72,6 +73,7 @@ export default async function HomePage({
       <BlockRenderer
         blocks={page.blocks || []}
         settings={settings}
+        games={games}
         faqs={faqs}
         testimonials={testimonials}
         resources={resources}

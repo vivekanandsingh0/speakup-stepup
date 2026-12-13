@@ -1,8 +1,17 @@
 import Link from 'next/link';
 import React from 'react';
+import { ASSET_DIMENSIONS } from '@/design-system/assetCatalog';
 import { formatIstDate, isOfferActive, type OfferRecord, toEmbedVideoInfo } from '@/lib/cms/offers';
-import type { CmsSiteSettings } from '@/lib/cms/queries';
+import type { CmsGameDoc, CmsSiteSettings } from '@/lib/cms/queries';
 import { sanitizeHref } from '@/lib/security/sanitize';
+import { DualConversionExperience } from './experiences/DualConversionExperience';
+import { FormatEcosystemExperience } from './experiences/FormatEcosystemExperience';
+import { GamesPortfolioExperience } from './experiences/GamesPortfolioExperience';
+import { LearningFlowExperience } from './experiences/LearningFlowExperience';
+import { NepRelevanceExperience } from './experiences/NepRelevanceExperience';
+import { PassiveToActiveExperience } from './experiences/PassiveToActiveExperience';
+import { StakeholdersExperience } from './experiences/StakeholdersExperience';
+import { TricksHeroExperience } from './experiences/TricksHeroExperience';
 import { EnquiryForm } from './EnquiryForm';
 import { HeroShowcase } from './HeroShowcase';
 import { ObfuscatedEmail } from './ObfuscatedEmail';
@@ -43,6 +52,7 @@ interface ResourceItem {
 interface BlockRendererProps {
   blocks: Array<Record<string, unknown>>;
   settings: CmsSiteSettings | null;
+  games?: CmsGameDoc[];
   faqs?: FaqItem[];
   testimonials?: TestimonialItem[];
   resources?: ResourceItem[];
@@ -50,36 +60,7 @@ interface BlockRendererProps {
   initialFormError?: string;
 }
 
-const KNOWN_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  '/assets/2908c792314766074884aa92c4021b0b.webp': { width: 2000, height: 566 },
-  '/assets/2945be5fc0018b815f775570831254e9.webp': { width: 1600, height: 276 },
-  '/assets/318403188c868419cb27a51263522ad8.webp': { width: 1600, height: 673 },
-  '/assets/382a0c0001535017349d4eaa7c6f2f1a.webp': { width: 1135, height: 274 },
-  '/assets/4b3301ff3fc577b5c966e9ecee22b291.png': { width: 1302, height: 349 },
-  '/assets/6b883336139557695499fafbe937cc96.webp': { width: 1600, height: 919 },
-  '/assets/89f478709397fde851da0dedbd5e4d3b.png': { width: 1414, height: 476 },
-  '/assets/99634831a6980f95bc3c8124d9b2b04b.jpg': { width: 1800, height: 848 },
-  '/assets/b4126e9ccb2dd28c261cfbd2ef47bb68.webp': { width: 1600, height: 707 },
-  '/assets/bf587ffae4e77625667522141530ac11.webp': { width: 1600, height: 1076 },
-  '/assets/d5e9abd90cb3f32bdfed76cd1e6c589b.webp': { width: 1600, height: 1663 },
-  '/assets/Five-Step Speaker Journey.png': { width: 2172, height: 724 },
-  '/assets/Five-Step%20Speaker%20Journey.png': { width: 2172, height: 724 },
-  '/assets/fourcardtype.png': { width: 1774, height: 887 },
-  '/assets/gamebox.png': { width: 1536, height: 1024 },
-  '/assets/gamebox2.png': { width: 1423, height: 1105 },
-  '/assets/hero-classroom-backdrop.webp': { width: 1152, height: 864 },
-  '/assets/maascot.png': { width: 1312, height: 1199 },
-  '/assets/microphone.png': { width: 1312, height: 1199 },
-  '/assets/og-speakup-stepup.png': { width: 1200, height: 630 },
-  '/assets/situationcard.png': { width: 1080, height: 1456 },
-  '/assets/step1.png': { width: 1536, height: 1024 },
-  '/assets/step2.png': { width: 1536, height: 1024 },
-  '/assets/step3.png': { width: 1536, height: 1024 },
-  '/assets/step4.png': { width: 1536, height: 1024 },
-  '/assets/step5.png': { width: 1536, height: 1024 },
-  '/assets/verbcard.png': { width: 1080, height: 1456 },
-  '/assets/waveform.png': { width: 2172, height: 724 }
-};
+const KNOWN_DIMENSIONS = ASSET_DIMENSIONS;
 
 function mediaMeta(uploadObj: unknown, fallback?: unknown): { src: string; width?: number; height?: number } {
   if (uploadObj && typeof uploadObj === 'object') {
@@ -98,19 +79,47 @@ function mediaMeta(uploadObj: unknown, fallback?: unknown): { src: string; width
 export function BlockRenderer({
   blocks,
   settings,
+  games = [],
   faqs = [],
   testimonials = [],
   resources = [],
   sourcePath = '/',
   initialFormError
 }: BlockRendererProps) {
+  const hasHero = blocks.some(b => b.blockType === 'hero' || b.blockType === 'tricksHero');
+
   return (
     <>
       {blocks.map((block, index) => {
         const type = String(block.blockType || '');
         const key = `${type}-${String(block.id || index)}`;
+        const useH1 = !hasHero && index === 0;
 
         switch (type) {
+          case 'tricksHero':
+            return <TricksHeroExperience key={key} block={block} games={games} />;
+
+          case 'passiveToActive':
+            return <PassiveToActiveExperience key={key} block={block} asH1={useH1} />;
+
+          case 'learningFlow':
+            return <LearningFlowExperience key={key} block={block} asH1={useH1} />;
+
+          case 'gamesPortfolio':
+            return <GamesPortfolioExperience key={key} block={block} games={games} />;
+
+          case 'formatEcosystem':
+            return <FormatEcosystemExperience key={key} block={block} games={games} />;
+
+          case 'nepRelevance':
+            return <NepRelevanceExperience key={key} block={block} asH1={useH1} />;
+
+          case 'stakeholders':
+            return <StakeholdersExperience key={key} block={block} asH1={useH1} />;
+
+          case 'dualConversion':
+            return <DualConversionExperience key={key} block={block} />;
+
           case 'hero': {
             const pImg = mediaMeta(block.primaryImage, block.primaryImageFallbackUrl);
             const sImg = mediaMeta(block.secondaryImage, block.secondaryImageFallbackUrl);
@@ -163,10 +172,11 @@ export function BlockRenderer({
           case 'richText': {
             const bg = String(block.background || 'white');
             const bgClass = bg === 'cream' ? 'band-cream' : bg === 'stone' ? 'band-stone' : bg === 'dark' ? 'band-dark' : '';
+            const HeadingTag = useH1 ? 'h1' : 'h2';
             return (
               <section key={key} className={`section ${bgClass}`}>
                 <div className="container" style={{ maxWidth: 860 }}>
-                  {block.heading ? <h2 className="h2" style={{ marginBottom: 16 }}>{String(block.heading)}</h2> : null}
+                  {block.heading ? <HeadingTag className="h2" style={{ marginBottom: 16 }}>{String(block.heading)}</HeadingTag> : null}
                   <RichTextRenderer content={block.content} />
                 </div>
               </section>
@@ -739,11 +749,12 @@ export function BlockRenderer({
           }
 
           case 'resourceList': {
+            const HeadingTag = useH1 ? 'h1' : 'h2';
             return (
               <section key={key} className="section">
                 <div className="container stack-lg">
                   <div>
-                    <h2 className="h2">{String(block.heading || 'Resources & User Guide')}</h2>
+                    <HeadingTag className="h2">{String(block.heading || 'Resources & User Guide')}</HeadingTag>
                     {block.subtitle ? <p className="body-p">{String(block.subtitle)}</p> : null}
                   </div>
                   <div className="cards-grid">
@@ -791,6 +802,7 @@ export function BlockRenderer({
                     consentNoticeText={settings?.consentNoticeText || undefined}
                     initialError={initialFormError}
                     sourcePage={sourcePath}
+                    asH1={useH1}
                   />
                 </div>
               </section>
@@ -804,11 +816,12 @@ export function BlockRenderer({
               settings?.whatsappPrefill || 'Hi, I’d like to know more about Speak Up Step Up'
             );
             const email = settings?.contactEmail || 'hello@speakupstepup.com';
+            const HeadingTag = useH1 ? 'h1' : 'h2';
             return (
               <section key={key} className="section">
                 <div className="container split-grid">
                   <div className="split-body">
-                    <h2 className="h2">{String(block.heading || 'Talk to us')}</h2>
+                    <HeadingTag className="h2">{String(block.heading || 'Talk to us')}</HeadingTag>
                     <p className="body-p">{block.body ? String(block.body) : settings?.regionsServed}</p>
                   </div>
                   <div className="split-body contact-details">

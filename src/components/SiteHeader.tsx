@@ -1,64 +1,48 @@
 'use client';
 
+import { Calendar, ChevronDown, Menu, Play, X } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { BRAND_ASSETS } from '@/design-system/assetCatalog';
 import type { CmsSiteSettings } from '@/lib/cms/queries';
 import { sanitizeHref } from '@/lib/security/sanitize';
 
-function PlayIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="M6.2 4.3a1 1 0 011.5-.85l8.8 5.7a1 1 0 010 1.7l-8.8 5.7a1 1 0 01-1.5-.85V4.3z" />
-    </svg>
-  );
-}
+const DEFAULT_TRICKS_NAV = [
+  { label: 'Home', href: '/', isGameLink: false },
+  { label: 'Our Approach', href: '/approach', isGameLink: false },
+  { label: 'Our Games', href: '/games', isGameLink: false },
+  { label: 'For Institutions', href: '/institutions', isGameLink: false },
+  { label: 'Resources', href: '/resources', isGameLink: false },
+  { label: 'About TRICKS', href: '/about', isGameLink: false }
+];
 
-function CalendarIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4" width="18" height="18" rx="3" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-  );
-}
+const GAME_SUBLINKS = [
+  { label: 'Speak Up Step Up', href: '/games/speak-up-step-up', badge: 'Physical · Hybrid & Online soon' },
+  { label: 'Whaaat!?', href: '/games/whaaat', badge: 'Online Free · Cards B2B/B2C' }
+];
 
 export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
   const [open, setOpen] = useState(false);
+  const [gamesOpen, setGamesOpen] = useState(false);
+  const pathname = usePathname() || '/';
 
-  const siteName = settings?.siteName || 'Speak Up Step Up';
-  const tagline = settings?.tagline?.trim() || 'The English Speaking Game for Classrooms';
-  const logoUrl = settings?.logoUrl || '/assets/89f478709397fde851da0dedbd5e4d3b.png';
-  const partnerLogoUrl = settings?.partnerLogoUrl || '/assets/4b3301ff3fc577b5c966e9ecee22b291.png';
-  const partnerLogoAlt = settings?.partnerLogoAlt || 'Tricks – Let’s Connect the Dots';
+  const siteName = settings?.siteName || 'TRICKS';
+  const tagline = settings?.tagline?.trim() || 'Crafting Confident Communicators.';
+  const logoUrl = settings?.logoUrl || BRAND_ASSETS.tricksLogo;
   const ctaLabel = settings?.headerCtaLabel?.trim() || 'Book a Demo';
   const ctaHref = settings?.headerCtaHref?.trim() || '/book-a-demo';
 
-  const navLinks = settings?.headerLinks?.length
-    ? settings.headerLinks
-    : [
-        { label: 'How it Works', href: '/how-to-play', isGameLink: false },
-        { label: 'Learning Journey', href: '/steps', isGameLink: false },
-        { label: 'Classroom', href: '/how-to-play#ways-to-play', isGameLink: false },
-        { label: 'For Institutions', href: '/for-schools-and-colleges', isGameLink: false },
-        { label: 'Resources', href: '/resources', isGameLink: false },
-        { label: 'Play a Game', href: '/game.html', isGameLink: true }
-      ];
+  const navLinks = settings?.headerLinks?.length ? settings.headerLinks : DEFAULT_TRICKS_NAV;
+  const gameLink = navLinks.find(l => l.isGameLink);
+  const regularLinks = navLinks.filter(l => !l.isGameLink);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setGamesOpen(false);
+      }
     };
     const onResize = () => {
       if (window.innerWidth > 1120) setOpen(false);
@@ -71,26 +55,9 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
     };
   }, []);
 
-  const gameLink = navLinks.find(l => l.isGameLink);
-  const regularLinks = navLinks.filter(l => !l.isGameLink);
-
-  const renderGameButton = (hrefRaw: string, label: string, onClick?: () => void) => {
-    const href = sanitizeHref(hrefRaw, '/game.html');
-    const isStatic = href.endsWith('.html');
-    if (isStatic) {
-      return (
-        <a href={href} className="nav-play" onClick={onClick}>
-          <PlayIcon />
-          <span>{label}</span>
-        </a>
-      );
-    }
-    return (
-      <Link href={href} className="nav-play" onClick={onClick}>
-        <PlayIcon />
-        <span>{label}</span>
-      </Link>
-    );
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
@@ -99,7 +66,7 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
         <div className="nav-brand-group">
           <Link href="/" className="nav-brand" aria-label={`${siteName} home`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoUrl} alt={siteName} width={132} height={46} />
+            <img src={logoUrl} alt={`${siteName} – ${tagline}`} width={130} height={35} />
           </Link>
           <span className="nav-divider" aria-hidden="true" />
           <span className="nav-tagline">{tagline}</span>
@@ -107,17 +74,72 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
 
         <nav className="nav-desktop" aria-label="Primary navigation">
           <div className="nav-links">
-            {regularLinks.map((item, idx) => (
-              <Link key={`${item.label}-${idx}`} href={sanitizeHref(item.href, '/')} className="nav-link">
-                {item.label}
-              </Link>
-            ))}
+            {regularLinks.map((item, idx) => {
+              const safeHref = sanitizeHref(item.href, '/');
+              if (safeHref === '/games') {
+                return (
+                  <div
+                    key={`${item.label}-${idx}`}
+                    className="nav-dropdown-wrap"
+                    onMouseEnter={() => setGamesOpen(true)}
+                    onMouseLeave={() => setGamesOpen(false)}
+                  >
+                    <Link
+                      href={safeHref}
+                      className={`nav-link nav-link-has-menu ${isActive(safeHref) ? 'is-active' : ''}`}
+                      aria-expanded={gamesOpen}
+                      onFocus={() => setGamesOpen(true)}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown size={15} strokeWidth={2.2} aria-hidden="true" />
+                    </Link>
+                    <div className={`nav-dropdown ${gamesOpen ? 'is-open' : ''}`} role="menu" aria-label="TRICKS games">
+                      {GAME_SUBLINKS.map(sub => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          role="menuitem"
+                          className="nav-dropdown-item"
+                          onClick={() => setGamesOpen(false)}
+                        >
+                          <span className="nav-dropdown-title">{sub.label}</span>
+                          <span className="nav-dropdown-meta">{sub.badge}</span>
+                        </Link>
+                      ))}
+                      <Link
+                        href="/games"
+                        role="menuitem"
+                        className="nav-dropdown-all"
+                        onClick={() => setGamesOpen(false)}
+                      >
+                        View all TRICKS games →
+                      </Link>
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={`${item.label}-${idx}`}
+                  href={safeHref}
+                  className={`nav-link ${isActive(safeHref) ? 'is-active' : ''}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
+
           <div className="nav-actions">
-            {gameLink ? renderGameButton(gameLink.href, gameLink.label) : null}
+            {gameLink ? (
+              <a href={sanitizeHref(gameLink.href, '/game.html')} className="nav-play">
+                <Play size={14} fill="currentColor" aria-hidden="true" />
+                <span>{gameLink.label}</span>
+              </a>
+            ) : null}
             {ctaLabel && ctaHref ? (
               <Link href={sanitizeHref(ctaHref, '/book-a-demo')} className="nav-demo">
-                <CalendarIcon />
+                <Calendar size={15} strokeWidth={2.1} aria-hidden="true" />
                 <span>{ctaLabel}</span>
               </Link>
             ) : null}
@@ -125,7 +147,12 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
         </nav>
 
         <div className="nav-mobile-controls">
-          {gameLink ? renderGameButton(gameLink.href, gameLink.label) : null}
+          {ctaLabel && ctaHref ? (
+            <Link href={sanitizeHref(ctaHref, '/book-a-demo')} className="nav-demo nav-demo-compact">
+              <Calendar size={14} strokeWidth={2.1} aria-hidden="true" />
+              <span>{ctaLabel}</span>
+            </Link>
+          ) : null}
           <button
             type="button"
             className="nav-toggle"
@@ -134,45 +161,45 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
             aria-label="Toggle navigation menu"
             onClick={() => setOpen(v => !v)}
           >
-            {open ? (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <line x1="6" y1="6" x2="18" y2="18" />
-                <line x1="18" y1="6" x2="6" y2="18" />
-              </svg>
-            ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <line x1="4" y1="6" x2="20" y2="6" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="18" x2="20" y2="18" />
-              </svg>
-            )}
+            {open ? <X size={21} strokeWidth={2.2} aria-hidden="true" /> : <Menu size={21} strokeWidth={2.2} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       <nav id="nav-drawer" className={`nav-drawer ${open ? 'open' : ''}`} aria-label="Mobile navigation" hidden={!open}>
         <div className="nav-drawer-links">
-          {regularLinks.map((item, idx) => (
-            <Link key={`${item.label}-${idx}`} href={sanitizeHref(item.href, '/')} className="nav-link" onClick={() => setOpen(false)}>
-              {item.label}
-            </Link>
-          ))}
+          {regularLinks.map((item, idx) => {
+            const safeHref = sanitizeHref(item.href, '/');
+            return (
+              <React.Fragment key={`${item.label}-${idx}`}>
+                <Link href={safeHref} className="nav-link" onClick={() => setOpen(false)}>
+                  {item.label}
+                </Link>
+                {safeHref === '/games' ? (
+                  <div className="nav-drawer-sublinks">
+                    {GAME_SUBLINKS.map(sub => (
+                      <Link key={sub.href} href={sub.href} className="nav-drawer-sublink" onClick={() => setOpen(false)}>
+                        <span>{sub.label}</span>
+                        <span className="nav-drawer-submeta">{sub.badge}</span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </React.Fragment>
+            );
+          })}
         </div>
-        {gameLink || (ctaLabel && ctaHref) ? (
-          <div className="nav-drawer-actions">
-            {gameLink ? renderGameButton(gameLink.href, gameLink.label, () => setOpen(false)) : null}
-            {ctaLabel && ctaHref ? (
-              <Link href={sanitizeHref(ctaHref, '/book-a-demo')} className="nav-demo" onClick={() => setOpen(false)}>
-                <CalendarIcon />
-                <span>{ctaLabel}</span>
-              </Link>
-            ) : null}
-          </div>
-        ) : null}
-        <div className="nav-drawer-footer">
-          <span>{tagline}</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={partnerLogoUrl} alt={partnerLogoAlt} className="nav-tricks" width={118} height={38} />
+        <div className="nav-drawer-actions">
+          {ctaLabel && ctaHref ? (
+            <Link href={sanitizeHref(ctaHref, '/book-a-demo')} className="nav-demo" onClick={() => setOpen(false)}>
+              <Calendar size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>{ctaLabel}</span>
+            </Link>
+          ) : null}
+          <a href="/game.html" className="nav-play" onClick={() => setOpen(false)}>
+            <Play size={14} fill="currentColor" aria-hidden="true" />
+            <span>Play Sample Round</span>
+          </a>
         </div>
       </nav>
     </header>

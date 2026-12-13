@@ -10,6 +10,7 @@ import { isAdmin, isPublisherOrAdmin } from './cms/access';
 import { AuditLogs } from './cms/collections/AuditLogs';
 import { Enquiries } from './cms/collections/Enquiries';
 import { Faqs } from './cms/collections/Faqs';
+import { Games } from './cms/collections/Games';
 import { Media } from './cms/collections/Media';
 import { Offers } from './cms/collections/Offers';
 import { Pages } from './cms/collections/Pages';
@@ -37,10 +38,10 @@ export default buildConfig({
       baseDir: path.resolve(dirname)
     },
     meta: {
-      titleSuffix: ' — Speak Up Step Up CMS'
+      titleSuffix: ' — TRICKS CMS'
     }
   },
-  collections: [Users, Pages, Media, Faqs, Testimonials, Offers, Resources, Enquiries, AuditLogs],
+  collections: [Users, Pages, Games, Media, Faqs, Testimonials, Offers, Resources, Enquiries, AuditLogs],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: payloadSecret || 'dev-only-secret-change-in-production',

@@ -1,0 +1,70 @@
+/* ============================================================
+ * TRICKS Design System Tokens — Official Visual Identity
+ * Parent Brand: T.r.i.c.k.s™ | Tagline: Crafting Confident Communicators.
+ * ============================================================ */
+:root {
+  /* Core Brand Palette (§4.1 / §4.2) */
+  --brand-navy: #142340;
+  --brand-navy-secondary: #263B5D;
+  --brand-yellow: #F6C84A;
+  --brand-yellow-deep: #D9A21B;
+  --brand-orange: #E98B4A;
+
+  /* Backgrounds & Surfaces (55% Warm Ivory / 20% Pure White) */
+  --background-primary: #F7F5EF;
+  --background-secondary: #FFFFFF;
+  --surface-neutral: #E8E6DF;
+  --surface-warm-tint: #FBF9F3;
+
+  /* Typography Ink & Borders */
+  --text-primary: #142340;
+  --text-secondary: #667085;
+  --text-on-dark: #F7F5EF;
+  --text-on-dark-muted: rgba(247, 245, 239, 0.78);
+  --border-subtle: rgba(20, 35, 64, 0.12);
+  --border-strong: rgba(20, 35, 64, 0.22);
+
+  /* Radii & Elevation */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px rgba(20, 35, 64, 0.06);
+  --shadow-card: 0 16px 40px rgba(20, 35, 64, 0.1);
+  --shadow-elevated: 0 24px 60px rgba(20, 35, 64, 0.14);
+
+  /* 4px Spacing Scale (§5.3) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Editorial Fluid Type Scale (§4.3) */
+  --font-display: var(--font-space-grotesk, var(--font-poppins, system-ui)), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans, var(--font-inter, system-ui)), system-ui, sans-serif;
+
+  --text-hero: clamp(2.375rem, 4.6vw, 4.75rem);
+  --text-section: clamp(1.875rem, 3.2vw, 3.375rem);
+  --text-subsection: clamp(1.375rem, 2vw, 2.125rem);
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);
+  --text-small: 0.9375rem;
+  --text-label: 0.75rem;
+
+  /* Easing & Timing (§7.2) */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-hover: 180ms;
+  --dur-ui: 250ms;
+  --dur-card: 420ms;
+  --dur-reveal: 650ms;
+}

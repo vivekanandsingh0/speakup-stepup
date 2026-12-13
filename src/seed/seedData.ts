@@ -19,55 +19,147 @@ function lexicalParagraphs(texts: string[]) {
 }
 
 export const SEED_SITE_SETTINGS = {
-  siteName: 'Speak Up Step Up',
-  tagline: 'The English Speaking Game for Classrooms',
-  logoUrl: '/assets/89f478709397fde851da0dedbd5e4d3b.png',
+  siteName: 'TRICKS',
+  tagline: 'Crafting Confident Communicators.',
+  logoUrl: '/assets/4b3301ff3fc577b5c966e9ecee22b291.png',
   partnerLogoUrl: '/assets/4b3301ff3fc577b5c966e9ecee22b291.png',
-  partnerLogoAlt: 'Tricks – Let’s Connect the Dots',
+  partnerLogoAlt: 'TRICKS – Crafting Confident Communicators',
   headerLinks: [
-    { label: 'How it Works', href: '/how-to-play', isGameLink: false },
-    { label: 'Learning Journey', href: '/steps', isGameLink: false },
-    { label: 'Classroom', href: '/how-to-play#ways-to-play', isGameLink: false },
-    { label: 'For Institutions', href: '/for-schools-and-colleges', isGameLink: false },
+    { label: 'Home', href: '/', isGameLink: false },
+    { label: 'Our Approach', href: '/approach', isGameLink: false },
+    { label: 'Our Games', href: '/games', isGameLink: false },
+    { label: 'For Institutions', href: '/institutions', isGameLink: false },
     { label: 'Resources', href: '/resources', isGameLink: false },
-    { label: 'Play a Game', href: '/game.html', isGameLink: true }
+    { label: 'About TRICKS', href: '/about', isGameLink: false }
   ],
   headerCtaLabel: 'Book a Demo',
   headerCtaHref: '/book-a-demo',
   footerLinks: [
-    { label: 'How to play', href: '/how-to-play' },
-    { label: 'Steps', href: '/steps' },
-    { label: 'For schools & colleges', href: '/for-schools-and-colleges' },
+    { label: 'Our Approach', href: '/approach' },
+    { label: 'Speak Up Step Up', href: '/games/speak-up-step-up' },
+    { label: 'Whaaat!?', href: '/games/whaaat' },
+    { label: 'NEP 2020 Alignment', href: '/nep-2020' },
+    { label: 'For Institutions', href: '/institutions' },
     { label: 'Resources', href: '/resources' },
-    { label: 'Free game', href: '/free-game' },
-    { label: 'About', href: '/about' },
+    { label: 'About TRICKS', href: '/about' },
     { label: 'Contact', href: '/contact' },
-    { label: 'Book a free demo', href: '/book-a-demo' }
+    { label: 'Book a Demo', href: '/book-a-demo' }
   ],
   legalLinks: [
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms of Use', href: '/terms' }
   ],
-  copyrightText: '© 2026 Speak Up Step Up · speakupstepup.com',
-  contactPersonTitle: 'Speak Up Step Up Team',
+  copyrightText: '© 2026 TRICKS · Crafting Confident Communicators.',
+  contactPersonTitle: 'TRICKS Team',
   contactEmail: 'hello@speakupstepup.com',
   contactPhone: '+91 88600 50157',
   whatsappNumber: '918860050157',
-  whatsappPrefill: 'Hi, I’d like to know more about Speak Up Step Up',
+  whatsappPrefill: 'Hi, I’d like to know more about TRICKS learning games',
   regionsServed: 'Our team works in Mumbai, Nashik, Delhi NCR, Haryana, Kerala and Bihar.',
   locationText: 'Igatpuri, Nashik, Maharashtra',
   linkedinUrl: 'https://linkedin.com/in/ashishkhurana0608',
-  defaultSeoTitle: 'Speak Up Step Up | Classroom English Speaking & Tense Game',
+  defaultSeoTitle: 'TRICKS | Crafting Confident Communicators — Learning Games',
   defaultSeoDescription:
-    'A classroom English speaking game for colleges, coaching institutes, schools, and training teams: seven tenses on one time line, 200 verbs, and no translation.',
+    'TRICKS creates thoughtfully designed classroom and home learning games—including Speak Up Step Up and Whaaat!?—that turn passive learning into confident communication.',
   defaultOgImageUrl: '/assets/og-speakup-stepup.png',
   plausibleDomain: 'speakupstepup.com',
   notificationEmails: 'hello@speakupstepup.com',
   enquirySuccessSla: 'Our team will reach out to you within one business day via phone or WhatsApp.',
   consentNoticeVersion: '2026-12-07',
   consentNoticeText:
-    'I agree to be contacted by the Speak Up Step Up team regarding my enquiry and accept the Privacy Policy.'
+    'I agree to be contacted by the TRICKS team regarding my enquiry and accept the Privacy Policy.'
 };
+
+export const SEED_GAMES = [
+  {
+    title: 'Speak Up Step Up',
+    slug: 'speak-up-step-up',
+    sortOrder: 1,
+    published: true,
+    status: 'available' as const,
+    tagline: 'From English Knowledge to Confident Speaking',
+    shortSummary:
+      'An English-speaking board and card game turning grammar and seven tenses into active spoken turns across classrooms without translation.',
+    accentHex: '#F6C84A',
+    productLogoFallbackUrl: '/assets/89f478709397fde851da0dedbd5e4d3b.png',
+    productLogoAlt: 'Speak Up Step Up official game logo',
+    packagingFallbackUrl: '/assets/gamebox2.png',
+    packagingAlt: 'Speak Up Step Up card game box and category cards',
+    showcaseFallbackUrl: '/assets/Five-Step%20Speaker%20Journey.png',
+    showcaseAlt: 'Five-Step Speaker Journey progression platforms',
+    formats: [
+      {
+        formatType: 'physical' as const,
+        availabilityLabel: 'Physical Card / Board Game',
+        description: 'Complete tabletop classroom kit with 68 situation cards, 200 verb cards, timer, tense poster, and certificates.',
+        actionLabel: 'Book Institutional Demo',
+        actionHref: '/book-a-demo'
+      },
+      {
+        formatType: 'hybrid' as const,
+        availabilityLabel: 'Hybrid — Coming Soon',
+        description: 'Physical classroom decks combined with digital round management and cohort milestone tracking.',
+        actionLabel: 'Request Early Access Info',
+        actionHref: '/book-a-demo'
+      },
+      {
+        formatType: 'online' as const,
+        availabilityLabel: 'Online — Coming Soon',
+        description: 'Full online experience coming soon; interactive sample practice round available today.',
+        actionLabel: 'Try Sample Round',
+        actionHref: '/game.html'
+      }
+    ],
+    highlights: [
+      { title: 'One Time Line, Seven Tenses', description: 'Visual symbols let learners match situations directly without native-language translation.' },
+      { title: 'Five Progressive Steps', description: 'Starter, Talker, Speaker, Presenter, and Star Speaker let mixed-ability groups play together.' },
+      { title: 'Classroom-Ready Kit', description: 'Built for 2–6 players per table or full 20–40 student workshops in 30–45 minute sessions.' }
+    ],
+    ctaLabel: 'Explore Speak Up Step Up',
+    ctaHref: '/games/speak-up-step-up'
+  },
+  {
+    title: 'Whaaat!?',
+    slug: 'whaaat',
+    sortOrder: 2,
+    published: true,
+    status: 'available' as const,
+    tagline: 'Spontaneous Play Built for Fast Expression & Discovery',
+    shortSummary:
+      'A distinct TRICKS learning game crafted for lively thinking, expressive interaction, and effortless play both online (free) and with physical card editions (B2B & B2C).',
+    accentHex: '#E98B4A',
+    formats: [
+      {
+        formatType: 'online' as const,
+        availabilityLabel: 'Online — Free',
+        description: 'Free online format designed for effortless exploration by individual learners and families.',
+        actionLabel: 'Enquire About Online Access',
+        actionHref: '/contact'
+      },
+      {
+        formatType: 'physical' as const,
+        availabilityLabel: 'Physical Cards — B2B & B2C',
+        description: 'Physical card sets tailored for both B2B school/college classrooms and B2C family play.',
+        actionLabel: 'Request B2B / B2C Cards Info',
+        actionHref: '/book-a-demo'
+      }
+    ],
+    highlights: [
+      { title: 'Independent Game Concept', description: 'Distinct visual identity and mechanic designed specifically for spontaneous expression.' },
+      { title: 'Free Online Entry', description: 'Zero-friction browser access alongside optional physical tabletop sets.' },
+      { title: 'Dual B2B & B2C Editions', description: 'Structured for school facilitation as well as informal family play.' }
+    ],
+    ctaLabel: 'Explore Whaaat!?',
+    ctaHref: '/games/whaaat'
+  }
+];
+
+export const SEED_REDIRECTS = [
+  { from: '/how-to-play', to: '/games/speak-up-step-up', type: '301' as const },
+  { from: '/steps', to: '/games/speak-up-step-up', type: '301' as const },
+  { from: '/free-game', to: '/games/speak-up-step-up', type: '301' as const },
+  { from: '/for-schools-and-colleges', to: '/institutions', type: '301' as const }
+];
 
 export const SEED_OFFER = {
   eyebrow: 'BONUS GIFT',
@@ -153,8 +245,137 @@ export function buildSeedPages(offerId: string | number) {
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Speak Up Step Up | Get Every Learner Speaking in the Right Tense',
-        description: 'A classroom English speaking game for colleges, coaching institutes, schools and training teams: seven tenses on one time line, 200 verbs, and no translation.'
+        title: 'TRICKS | Crafting Confident Communicators — Learning Games',
+        description:
+          'We bring fun into learning through thoughtfully designed games and engaging experiences—featuring Speak Up Step Up and Whaaat!?.'
+      },
+      blocks: [
+        {
+          blockType: 'tricksHero',
+          eyebrow: 'TRICKS Learning Games Studio',
+          heading: 'Crafting Confident Communicators.',
+          subheading:
+            'We bring fun into learning through thoughtfully designed games and engaging experiences.',
+          primaryCtaLabel: 'Explore Our Games',
+          primaryCtaHref: '/games',
+          secondaryCtaLabel: 'Discover Our Approach',
+          secondaryCtaHref: '/approach',
+          liveRoundLabel: 'Try Sample Round',
+          liveRoundHref: '/game.html'
+        },
+        {
+          blockType: 'passiveToActive',
+          eyebrow: 'Why Bring Fun Into Learning?',
+          heading: 'From Passive Learning to Active Participation.',
+          subheading:
+            'Real retention starts when learners stop silently copying notes and begin thinking, deciding, and speaking together.',
+          passiveLabel: 'Passive Classroom',
+          passiveSummary:
+            'Learners sit quietly in rows while textbooks stay closed on authentic everyday communication.',
+          passiveImageUrl: '/assets/generated/classroom-passive.webp',
+          activeLabel: 'Active Participation',
+          activeSummary:
+            'Tabletop cards spark turn-taking, discussion, spoken reasoning, and peer energy across every table.',
+          activeImageUrl: '/assets/generated/classroom-active.webp'
+        },
+        {
+          blockType: 'learningFlow',
+          eyebrow: 'How TRICKS Makes Learning Happen',
+          heading: 'Challenge → Play → Interaction → Expression → Learning',
+          subheading:
+            'Every TRICKS game pairs structured challenge with authentic turn-taking so expression feels effortless.',
+          stages: [
+            { stepLabel: 'Challenge', caption: 'A situation and verb prompt lands on the table.', visualKey: 'challenge' },
+            { stepLabel: 'Play', caption: 'Card types turn choices into playful strategy.', visualKey: 'play' },
+            { stepLabel: 'Interaction', caption: 'Small groups listen, prompt, and cheer.', visualKey: 'interaction' },
+            { stepLabel: 'Expression', caption: 'Learners speak complete thoughts aloud.', visualKey: 'expression' },
+            { stepLabel: 'Learning', caption: 'Five clear steps build durable speaking confidence.', visualKey: 'learning' }
+          ]
+        },
+        {
+          blockType: 'gamesPortfolio',
+          eyebrow: 'Meet the Games',
+          heading: 'Distinctive Learning Worlds Under One Roof.',
+          subheading:
+            'Every TRICKS game preserves its own gameplay mechanic and visual personality—united by active participation.'
+        },
+        {
+          blockType: 'formatEcosystem',
+          eyebrow: 'Different Ways to Play',
+          heading: 'Physical, Hybrid, and Online.',
+          subheading:
+            'Explore how tactile classroom packs, connected hybrid rounds, and browser formats work across your timetable.'
+        },
+        {
+          blockType: 'nepRelevance',
+          eyebrow: 'NEP 2020 & Educational Relevance',
+          heading: 'Rooted in NEP 2020 and Activity-Based Pedagogy.',
+          subheading:
+            'Aligned with the experiential philosophy outlined in India’s National Education Policy (NEP 2020) and NCERT’s Toy-Based Pedagogy Handbook.',
+          imageUrl: '/assets/generated/nep-educators-scene.webp',
+          disclosureNote:
+            'Pedagogical alignment reference only; TRICKS does not claim government certification, affiliation, or endorsement.',
+          concepts: [
+            { title: 'Experiential Learning', summary: 'Learners speak and construct meaning by doing, turning abstract rules into real habits.' },
+            { title: 'Joyful Learning', summary: 'Thoughtful challenge and friendly turns remove classroom hesitation and speaking fear.' },
+            { title: 'Collaboration', summary: 'Small-group tables encourage peer prompting, active listening, and shared discovery.' },
+            { title: 'Exploration', summary: 'Open prompt combinations reward curiosity instead of repetitive rote memorization.' }
+          ]
+        },
+        {
+          blockType: 'stakeholders',
+          eyebrow: 'Built for Real Classrooms',
+          heading: 'Contextual Value for Decision Makers, Educators & Families.',
+          groups: [
+            {
+              audienceTag: 'Decision Makers',
+              roles: 'Principals · Directors · University & College Administrations',
+              headline: 'Bring engaging learning experiences to your institution.',
+              ctaLabel: 'For Institutions',
+              ctaHref: '/institutions'
+            },
+            {
+              audienceTag: 'Academic Influencers',
+              roles: 'HODs · Academic Heads · Curriculum Coordinators',
+              headline: 'Connect learning objectives with active experiences.',
+              ctaLabel: 'Our Approach',
+              ctaHref: '/approach'
+            },
+            {
+              audienceTag: 'Implementers',
+              roles: 'Teachers · Trainers · Classroom Facilitators',
+              headline: 'Make classroom activities easier to conduct and more engaging.',
+              ctaLabel: 'Resources & Guides',
+              ctaHref: '/resources'
+            }
+          ]
+        },
+        {
+          blockType: 'dualConversion',
+          institutionEyebrow: 'For Schools, Colleges & Institutions',
+          institutionHeading: 'Bring TRICKS Learning Kits to Your Campus.',
+          institutionBody:
+            'Structured classroom game kits, teacher orientation resources, and tailored live institutional demonstrations.',
+          institutionCtaLabel: 'Book an Institutional Demo',
+          institutionCtaHref: '/book-a-demo',
+          individualEyebrow: 'For Individuals & Families',
+          individualHeading: 'Play Online or Explore Home Editions.',
+          individualBody:
+            'Try free online game experiences and discover physical card editions designed for confident communication.',
+          individualCtaLabel: 'Explore Our Games',
+          individualCtaHref: '/games'
+        }
+      ]
+    },
+    {
+      title: 'Speak Up Step Up',
+      slug: 'games/speak-up-step-up',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Speak Up Step Up | Classroom English Speaking & Tense Game — TRICKS',
+        description:
+          'A classroom English speaking game by TRICKS: seven tenses on one time line, 68 situation cards, 200 verbs, and a 5-step learner journey.'
       },
       blocks: [
         {
@@ -173,7 +394,7 @@ export function buildSeedPages(offerId: string | number) {
           primaryCtaHref: '/game.html',
           secondaryCtaLabel: 'Explore the Card Game',
           secondaryCtaSublabel: '(Kit, Cards & Classroom Use)',
-          secondaryCtaHref: '/for-schools-and-colleges',
+          secondaryCtaHref: '#kit-and-play',
           secondaryDownloadName: '',
           primaryImageFallbackUrl: '/assets/maascot.png',
           primaryImageAlt: 'Speak Up Step Up student mascot speaking aloud confidently',
@@ -276,67 +497,6 @@ export function buildSeedPages(offerId: string | number) {
           caption: 'Sample YouTube embed — update this URL in CMS Admin (/admin) with your classroom demo video.'
         },
         {
-          blockType: 'tenseShowcase',
-          heading: 'The big idea: one time line, seven tenses',
-          introParagraphs: [
-            { text: 'English time runs on one line: past, present and future. Each time has up to three aspects: simple (the plain fact), progressive (in the middle of happening) and perfect (looking back from a point). Seven of these cover most everyday spoken English.' },
-            { text: 'Players never translate. They read the situation on the card, find its place on the time line, and the tense follows.' }
-          ],
-          chartImageUrl: '/assets/6b883336139557695499fafbe937cc96.webp',
-          chartImageAlt: 'Tense chart: seven tenses arranged by past, present and future, and by simple, progressive and perfect aspect',
-          symbolsHeading: 'A symbol for every tense',
-          symbolsBody: 'Each symbol is a short time line with “now” as a dashed line. A dot is one action, three dots a habit, a wave something in progress, and an arc something done up to a point. The same symbol is on the poster, every situation card and the app, so learners match a card to the chart without words.',
-          symbolsImageUrl: '/assets/318403188c868419cb27a51263522ad8.webp',
-          symbolsImageAlt: 'The symbols for the seven tenses and modal verbs',
-          tenses: TENSES_DATA
-        },
-        {
-          blockType: 'stepsProgression',
-          heading: 'Five steps, Starter to Star Speaker',
-          subtitle: 'Every learner plays at one of five steps, so a mixed group can play together, each learner at their own step. The step sets the tenses, sentence types, verb sets and thinking time.',
-          levels: STEPS_LEVELS,
-          certificateHeading: 'A certificate for every step',
-          certificateBody: 'A learner clears a step with an average of 8 or more out of 10 over their last 20 turns at that step, using Help no more than twice. They then move up. Each certificate comes in that step’s colour, with the learner’s title and motto, the date and a certificate number. The trainer and the institution sign it.',
-          certificateImageUrl: '/assets/99634831a6980f95bc3c8124d9b2b04b.jpg',
-          certificateImageAlt: 'Five step certificates: Starter, Talker, Speaker, Presenter and Star Speaker'
-        },
-        {
-          blockType: 'imageText',
-          eyebrow: 'THE SPEAK UP APP',
-          heading: 'The whole game on one phone',
-          theme: 'dark',
-          imagePosition: 'left',
-          imageFallbackUrl: '/assets/d5e9abd90cb3f32bdfed76cd1e6c589b.webp',
-          imageAlt: 'The Speak Up app showing a turn and the leaderboard',
-          bullets: [
-            { text: 'Deals a situation card and a verb, with no repeats until all 40 verbs come up' },
-            { text: 'Starts the thinking timer by itself' },
-            { text: 'Learners speak into the microphone, or type' },
-            { text: 'Instant grammar and tense checking suggests a score and feedback' },
-            { text: 'The leaderboard ranks players by points, accuracy and streaks' },
-            { text: 'Moves learners up the five steps, and prints a certificate when a learner clears a step' }
-          ],
-          ctaLabel: 'Try the free game',
-          ctaHref: '/free-game'
-        },
-        {
-          blockType: 'offerBanner',
-          offer: offerId,
-          includeInlineSignupForm: true
-        }
-      ]
-    },
-    {
-      title: 'How to Play',
-      slug: 'how-to-play',
-      _status: 'published',
-      reviewStatus: 'approved',
-      meta: {
-        title: 'How to Play Speak Up Step Up | 7 Tenses, 68 Situation Cards & Scoring',
-        description: 'Learn how a turn works in under two minutes: draw a situation card, get a verb, think, speak, and score on one time line.'
-      },
-      blocks: [
-        {
           blockType: 'howTurnWorks',
           heading: 'How a turn works',
           subtitle: 'A turn takes under two minutes. Players take turns clockwise.',
@@ -362,6 +522,21 @@ export function buildSeedPages(offerId: string | number) {
           ],
           calloutTitle: 'Help costs 2 points',
           calloutBody: 'The verb forms are never given for free. Recalling them, especially the s/es form, is part of the practice.'
+        },
+        {
+          blockType: 'tenseShowcase',
+          heading: 'The big idea: one time line, seven tenses',
+          introParagraphs: [
+            { text: 'English time runs on one line: past, present and future. Each time has up to three aspects: simple (the plain fact), progressive (in the middle of happening) and perfect (looking back from a point). Seven of these cover most everyday spoken English.' },
+            { text: 'Players never translate. They read the situation on the card, find its place on the time line, and the tense follows.' }
+          ],
+          chartImageUrl: '/assets/6b883336139557695499fafbe937cc96.webp',
+          chartImageAlt: 'Tense chart: seven tenses arranged by past, present and future, and by simple, progressive and perfect aspect',
+          symbolsHeading: 'A symbol for every tense',
+          symbolsBody: 'Each symbol is a short time line with “now” as a dashed line. A dot is one action, three dots a habit, a wave something in progress, and an arc something done up to a point. The same symbol is on the poster, every situation card and the app, so learners match a card to the chart without words.',
+          symbolsImageUrl: '/assets/318403188c868419cb27a51263522ad8.webp',
+          symbolsImageAlt: 'The symbols for the seven tenses and modal verbs',
+          tenses: TENSES_DATA
         },
         {
           blockType: 'cardsShowcase',
@@ -392,152 +567,189 @@ export function buildSeedPages(offerId: string | number) {
           ]
         },
         {
+          blockType: 'stepsProgression',
+          heading: 'Five steps, Starter to Star Speaker',
+          subtitle: 'Every learner plays at one of five steps, so a mixed group can play together, each learner at their own step. The step sets the tenses, sentence types, verb sets and thinking time.',
+          levels: STEPS_LEVELS,
+          certificateHeading: 'A certificate for every step',
+          certificateBody: 'A learner clears a step with an average of 8 or more out of 10 over their last 20 turns at that step, using Help no more than twice. They then move up. Each certificate comes in that step’s colour, with the learner’s title and motto, the date and a certificate number. The trainer and the institution sign it.',
+          certificateImageUrl: '/assets/99634831a6980f95bc3c8124d9b2b04b.jpg',
+          certificateImageAlt: 'Five step certificates: Starter, Talker, Speaker, Presenter and Star Speaker'
+        },
+        {
+          blockType: 'imageText',
+          eyebrow: 'DIGITAL & HYBRID COMPANION',
+          heading: 'The whole game on one phone',
+          theme: 'dark',
+          imagePosition: 'left',
+          imageFallbackUrl: '/assets/d5e9abd90cb3f32bdfed76cd1e6c589b.webp',
+          imageAlt: 'The Speak Up companion round and leaderboard',
+          bullets: [
+            { text: 'Deals a situation card and a verb, with no repeats until all 40 verbs come up' },
+            { text: 'Starts the thinking timer by itself' },
+            { text: 'Learners speak into the microphone, or type' },
+            { text: 'Instant grammar and tense checking suggests a score and feedback' },
+            { text: 'The leaderboard ranks players by points, accuracy and streaks' },
+            { text: 'Moves learners up the five steps, and prints a certificate when a learner clears a step' }
+          ],
+          ctaLabel: 'Try sample round today',
+          ctaHref: '/game.html'
+        },
+        {
           blockType: 'featureGrid',
-          heading: 'Ways to play',
+          heading: 'Classroom formats & what’s in the kit',
           styleVariant: 'bordered',
           items: [
             { title: 'First steps', description: 'New learners: tenses 1 to 3, Statement cards and Set 1.' },
             { title: 'Full game', description: 'Learners who know all 7 tenses: all 68 cards and all four sentence types.' },
             { title: 'Team play', description: 'Classes of 20–40: teams of 4–6, with a new speaker every turn.' },
-            { title: 'Solo practice', description: 'Learners on their own play in the app and track progress week by week.' },
+            { title: '68 situation + 200 verb cards', description: 'Full card decks with 30-second sand timer, score sheets, tense poster, user guide, and carry bag.' },
             { title: 'Speed round', description: 'Confident speakers get 10 seconds to think, and lose a point for going over.' }
           ]
         },
         {
-          blockType: 'ctaBanner',
-          heading: 'See it live with your learners',
-          body: 'Book a 45-minute live demo session for your school, college, or training batch.',
-          buttonLabel: 'Book a free demo',
-          buttonHref: '/book-a-demo',
-          variant: 'gold'
+          blockType: 'offerBanner',
+          offer: offerId,
+          includeInlineSignupForm: true
         }
       ]
     },
     {
-      title: 'Five Steps & Certificates',
-      slug: 'steps',
+      title: 'Our Approach',
+      slug: 'approach',
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Five Steps & Certificates | Starter to Star Speaker',
-        description: 'See how learners climb from Starter to Star Speaker, the clearing rule, and step certificates.'
+        title: 'Our Approach | Play-Based Active Learning — TRICKS',
+        description:
+          'How TRICKS designs play-based learning experiences that turn passive classrooms into active communication workshops.'
       },
       blocks: [
         {
-          blockType: 'stepsProgression',
-          heading: 'Five steps, Starter to Star Speaker',
-          subtitle: 'Every learner plays at one of five steps, so a mixed group can play together, each learner at their own step.',
-          levels: STEPS_LEVELS,
-          certificateHeading: 'A certificate for every step',
-          certificateBody: 'A learner clears a step with an average of 8 or more out of 10 over their last 20 turns at that step, using Help no more than twice. They then move up.',
-          certificateImageUrl: '/assets/99634831a6980f95bc3c8124d9b2b04b.jpg',
-          certificateImageAlt: 'Five step certificates: Starter, Talker, Speaker, Presenter and Star Speaker'
+          blockType: 'passiveToActive',
+          eyebrow: 'Philosophy & Design',
+          heading: 'Why We Bring Play Into Serious Classrooms.',
+          subheading:
+            'Understanding a concept on paper rarely builds fluency in conversation. Play creates a safe, structured loop where every learner tries, speaks, listens, and adjusts.'
         },
         {
-          blockType: 'ctaBanner',
-          heading: 'Ready to run the five steps in your institution?',
-          body: 'Schedule a free 45-minute demo round with your own learners.',
-          buttonLabel: 'Book a free demo',
-          buttonHref: '/book-a-demo',
-          variant: 'dark'
+          blockType: 'learningFlow',
+          eyebrow: 'Core Learning Engine',
+          heading: 'Challenge → Play → Interaction → Expression → Learning'
+        },
+        {
+          blockType: 'richText',
+          heading: 'Designed for Real Classrooms, Not Passive Screens',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'Across schools, colleges, and training programs, learners often memorize definitions yet hesitate to express themselves aloud.',
+            'TRICKS approaches communication through game design: tangible card choices, clear visual constraints, balanced pacing, and social peer encouragement that lower speaking anxiety without losing academic rigor.',
+            'Whether implemented with physical card packs, upcoming hybrid tools, or free digital experiences, every TRICKS game connects learning outcomes directly to human interaction.'
+          ])
+        },
+        {
+          blockType: 'dualConversion'
         }
       ]
     },
     {
-      title: 'For Schools and Colleges',
-      slug: 'for-schools-and-colleges',
+      title: 'Learning Through Games',
+      slug: 'learning-through-games',
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'For Schools, Colleges & Coaching Institutes | Speak Up Step Up',
-        description: 'Physical classroom kits, trainer orientation, self-practice app, batch leaderboards, and student progress reports for institutions.'
+        title: 'Learning Through Games | Experiential Communication — TRICKS',
+        description:
+          'Explore how structured game mechanics activate active participation, collaborative reasoning, and lasting retention.'
       },
       blocks: [
         {
+          blockType: 'learningFlow',
+          eyebrow: 'How Games Change the Room',
+          heading: 'From Hesitant Watching to Confident Participation'
+        },
+        {
+          blockType: 'nepRelevance',
+          eyebrow: 'Pedagogical Foundation',
+          heading: 'Activity-Based Play Grounded in NEP 2020 & NCERT Toy-Based Pedagogy'
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'NEP 2020 Alignment',
+      slug: 'nep-2020',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'NEP 2020 & Toy-Based Pedagogy Alignment | TRICKS',
+        description:
+          'How TRICKS tabletop and digital learning games align with the experiential and joyful pedagogy of NEP 2020 and NCERT’s Toy-Based Pedagogy Handbook.'
+      },
+      blocks: [
+        {
+          blockType: 'nepRelevance',
+          eyebrow: 'Policy & Classroom Practice',
+          heading: 'Bridging NEP 2020 Experiential Pedagogy and Everyday Teaching.'
+        },
+        {
+          blockType: 'richText',
+          heading: 'Our Pedagogical Alignment Framework',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'India’s National Education Policy (NEP 2020) and NCERT’s Toy-Based Pedagogy Handbook highlight experiential, inquiry-driven, joyful, and collaborative learning across foundational, preparatory, middle, and higher levels.',
+            'TRICKS learning games support teachers by putting ready-to-play tactile decks, visual timelines, and structured peer rounds straight onto classroom tables.',
+            'Disclosure: References to NEP 2020 and NCERT frameworks describe pedagogical philosophy alignment only; TRICKS does not claim government endorsement, affiliation, or official certification.'
+          ])
+        },
+        {
+          blockType: 'stakeholders'
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'For Institutions',
+      slug: 'institutions',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'For Schools, Colleges & Universities | TRICKS Institutional Solutions',
+        description:
+          'Classroom card kits, educator orientation, and structured learning games for school principals, HODs, colleges, and training programs.'
+      },
+      blocks: [
+        {
+          blockType: 'stakeholders',
+          eyebrow: 'Institutional Partnerships',
+          heading: 'Built for Decision Makers, Academic Heads & Teaching Teams'
+        },
+        {
           blockType: 'featureGrid',
-          heading: 'What your institution gets',
+          heading: 'What your institution receives with Speak Up Step Up',
           background: 'cream',
           styleVariant: 'institution',
           items: [
-            { title: 'A kit for each batch', description: 'Situation cards, 160 picture verb cards, sand timer, guide and tense poster, in one carry bag' },
-            { title: 'The phone app', description: 'Cards, verbs, prep timer and scoring for trainers' },
-            { title: 'Self-practice', description: 'Learners keep practising on their own phones' },
-            { title: 'Batch leaderboard', description: 'Weekly ranks, accuracy, streaks and tense mastery' },
-            { title: 'Reports', description: 'Score sheets and trainer feedback for each learner' },
-            { title: 'Trainer orientation', description: 'So your own faculty can run every session' }
+            { title: 'A kit for each batch', description: '68 situation cards, 200 verb cards, sand timer, score sheets, user guide, and tense poster in one carry bag' },
+            { title: 'Companion practice workflows', description: 'Offline-capable practice tool alongside physical tabletop classroom kits' },
+            { title: 'Five-step level tracking', description: 'Starter through Star Speaker progression with printable certificates' },
+            { title: 'Trainer & teacher orientation', description: 'Concise facilitation briefing so your own faculty can run energetic sessions' },
+            { title: 'B2B Whaaat!? card sets', description: 'Ask our team about institutional tabletop card editions of Whaaat!?' }
           ],
-          ctaCardEyebrow: 'GET A PLAN FOR YOUR INSTITUTION',
-          ctaCardHeading: 'Tell us what your learners need',
-          ctaCardBody: 'Book a 45-minute demo: a live round with your own learners. We share a plan and price that fit your institution after we understand your needs.',
-          ctaCardButtonLabel: 'Book a demo',
+          ctaCardEyebrow: 'INSTITUTIONAL DEMO SESSION',
+          ctaCardHeading: 'See TRICKS games live with your learners',
+          ctaCardBody: 'Book a 45-minute live demonstration session for your school, college, or institute.',
+          ctaCardButtonLabel: 'Book an Institutional Demo',
           ctaCardButtonHref: '/book-a-demo'
         },
         {
-          blockType: 'featureGrid',
-          heading: 'What’s in the kit',
-          styleVariant: 'accentLeft',
-          items: [
-            { title: '68 situation cards', description: '17 situations, four sentence types each' },
-            { title: '160 picture verb cards', description: 'Four sets of 40 common verbs' },
-            { title: 'Set 5: 40 phrasal verb cards', description: 'Bonus set, such as pick up and look forward to' },
-            { title: 'Tense poster, 12 × 18 in', description: 'The 7 tenses on one time line, with formulas and examples' },
-            { title: '30-second sand timer', description: 'Thinking time before each sentence' },
-            { title: 'Score sheets and certificates', description: 'One sheet per player, 12 turns each' },
-            { title: 'User guide', description: 'Rules, scoring and tips for trainers' },
-            { title: 'The Speak Up app', description: 'Cards, timer, scores, steps and a leaderboard' },
-            { title: 'Zipped carry bag', description: 'Holds the whole kit, with the poster flat in the back pocket' }
-          ]
-        }
-      ]
-    },
-    {
-      title: 'Free Game',
-      slug: 'free-game',
-      _status: 'published',
-      reviewStatus: 'approved',
-      meta: {
-        title: 'Play the Free Speak Up Step Up Game',
-        description: 'Play the offline-ready Speak Up Step Up practice game in your browser or join the updates waitlist.'
-      },
-      blocks: [
-        {
-          blockType: 'imageText',
-          eyebrow: 'FREE PRACTICE GAME',
-          heading: 'Practise all 7 tenses and 200 verbs right in your browser',
-          imagePosition: 'right',
-          imageFallbackUrl: '/assets/d5e9abd90cb3f32bdfed76cd1e6c589b.webp',
-          imageAlt: 'Speak Up Step Up interactive game preview',
-          paragraphs: [
-            { text: 'Our standalone practice game runs completely offline on your phone or laptop with zero paid API keys. Speak into your microphone or type your sentence to get instant tense and verb-form feedback.' }
-          ],
-          ctaLabel: 'Launch standalone game',
-          ctaHref: '/game.html'
-        },
-        {
-          blockType: 'formBlock',
-          formType: 'game_waitlist',
-          heading: 'Get updates when new practice sets launch',
-          subheading: 'Leave your phone or email and we will notify you about new classroom challenges.',
-          submitLabel: 'Notify me'
-        }
-      ]
-    },
-    {
-      title: 'Book a Free Demo',
-      slug: 'book-a-demo',
-      _status: 'published',
-      reviewStatus: 'approved',
-      meta: {
-        title: 'Book a Free 45-Minute Classroom Demo | Speak Up Step Up',
-        description: 'Book a live 45-minute Speak Up Step Up demo round with your learners for your school, college, or institute.'
-      },
-      blocks: [
-        {
-          blockType: 'formBlock',
-          formType: 'demo',
-          heading: 'Book a free demo for your institution',
-          subheading: 'Tell us about your learners. Our team will reach out within one business day to schedule a 45-minute live round.',
-          submitLabel: 'Book a free demo'
+          blockType: 'formatEcosystem',
+          eyebrow: 'Deployment Modes',
+          heading: 'Flexible Formats for Any Timetable'
         },
         {
           blockType: 'offerBanner',
@@ -547,19 +759,70 @@ export function buildSeedPages(offerId: string | number) {
       ]
     },
     {
-      title: 'Resources and Game Guide',
-      slug: 'resources',
+      title: 'Teacher Resources',
+      slug: 'teacher-resources',
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Resources, User Guide PDF & FAQs | Speak Up Step Up',
-        description: 'Download the Speak Up Step Up User Guide v2 PDF and read frequently asked questions for trainers and institutions.'
+        title: 'Teacher & Facilitator Resources | TRICKS',
+        description:
+          'Download facilitator guides, scoring criteria, and classroom turn structures for running TRICKS learning games.'
       },
       blocks: [
         {
           blockType: 'resourceList',
-          heading: 'Resources & User Guide',
-          subtitle: 'Download trainer guides, rules, and printable materials.'
+          heading: 'Facilitator Guides & Downloads',
+          subtitle: 'Printable materials and trainer guides for classrooms.'
+        },
+        {
+          blockType: 'faqList',
+          heading: 'Frequently asked questions'
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'Book a Demo',
+      slug: 'book-a-demo',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Book an Institutional Demo | TRICKS Learning Games',
+        description:
+          'Schedule a live classroom demo session of TRICKS learning games—including Speak Up Step Up and Whaaat!?—with your learners.'
+      },
+      blocks: [
+        {
+          blockType: 'formBlock',
+          formType: 'demo',
+          heading: 'Book a free demo for your institution',
+          subheading: 'Tell us about your learners. Our team will reach out within one business day to schedule a 45-minute live session.',
+          submitLabel: 'Book a demo'
+        },
+        {
+          blockType: 'offerBanner',
+          offer: offerId,
+          includeInlineSignupForm: false
+        }
+      ]
+    },
+    {
+      title: 'Resources & Guides',
+      slug: 'resources',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Resources, Educator Guides & FAQs | TRICKS',
+        description:
+          'Download the Speak Up Step Up User Guide PDF, explore classroom facilitation materials, and review answers for educators.'
+      },
+      blocks: [
+        {
+          blockType: 'resourceList',
+          heading: 'Resources & Educator Guides',
+          subtitle: 'Download trainer guides, classroom rules, and printable materials.'
         },
         {
           blockType: 'faqList',
@@ -568,32 +831,31 @@ export function buildSeedPages(offerId: string | number) {
       ]
     },
     {
-      title: 'About',
+      title: 'About TRICKS',
       slug: 'about',
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'About Speak Up Step Up | One Time Line, No Translation',
-        description: 'Learn how Speak Up Step Up helps Indian learners speak confident English across colleges, schools, and coaching institutes.'
+        title: 'About TRICKS | Crafting Confident Communicators',
+        description:
+          'Meet the gamified learning studio behind Speak Up Step Up and Whaaat!?, founded to bring joyful active participation to learners across India.'
       },
       blocks: [
         {
           blockType: 'richText',
-          heading: 'About Speak Up Step Up',
+          heading: 'About TRICKS — Crafting Confident Communicators.',
           background: 'cream',
           content: lexicalParagraphs([
-            'Speak Up Step Up was created by Ashish Khurana (Tricks – Let’s Connect the Dots) to solve a simple classroom challenge: learners know English words, yet freeze when choosing the right tense while speaking.',
-            'Instead of translation or rote grammar tables, Speak Up Step Up maps all seven everyday tenses onto a single visual time line paired with situation cards, picture verb cards, and structured speaking turns.',
-            'Used with about 700 learners across Mumbai, Nashik, Delhi NCR, Haryana, Kerala, and Bihar, the system combines physical classroom kits with an offline-capable practice app.'
+            'TRICKS is a gamification-based learning company founded by Ashish Khurana (Tricks – Let’s Connect the Dots) to make communication and skill development genuinely active, joyful, and confident.',
+            'Growing out of classroom work with around 700 learners across Mumbai, Nashik, Delhi NCR, Haryana, Kerala, and Bihar, TRICKS builds games where participation replaces hesitation.',
+            'Today, the TRICKS portfolio includes Speak Up Step Up—turning English grammar and seven everyday tenses into natural conversation without translation—and Whaaat!?, available free online alongside physical card packs for classrooms and families.'
           ])
         },
         {
-          blockType: 'ctaBanner',
-          heading: 'Bring Speak Up Step Up to your learners',
-          body: 'Book a 45-minute live demo session with our team.',
-          buttonLabel: 'Book a free demo',
-          buttonHref: '/book-a-demo',
-          variant: 'gold'
+          blockType: 'nepRelevance'
+        },
+        {
+          blockType: 'dualConversion'
         }
       ]
     },
@@ -603,13 +865,14 @@ export function buildSeedPages(offerId: string | number) {
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Contact Us | Speak Up Step Up',
-        description: 'Get in touch with the Speak Up Step Up team by phone, WhatsApp, email, or the online enquiry form.'
+        title: 'Contact Us | TRICKS Learning Games',
+        description:
+          'Connect with the TRICKS team by phone, WhatsApp, email, or online enquiry for institutional kits, B2B/B2C Whaaat!? cards, or demos.'
       },
       blocks: [
         {
           blockType: 'contactCard',
-          heading: 'Talk to us',
+          heading: 'Talk to the TRICKS team',
           body: 'Our team works in Mumbai, Nashik, Delhi NCR, Haryana, Kerala and Bihar.'
         },
         {
@@ -627,8 +890,8 @@ export function buildSeedPages(offerId: string | number) {
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Privacy Policy | Speak Up Step Up',
-        description: 'How Speak Up Step Up collects, uses, and protects enquiry information under India’s Digital Personal Data Protection Act.'
+        title: 'Privacy Policy | TRICKS',
+        description: 'How TRICKS collects, uses, and protects enquiry data under India’s Digital Personal Data Protection Act.'
       },
       blocks: [
         {
@@ -636,8 +899,8 @@ export function buildSeedPages(offerId: string | number) {
           heading: 'Privacy Policy (DPDP Act 2023 Compliant)',
           content: lexicalParagraphs([
             'Effective date: 7 December 2026.',
-            'What we collect: When you submit a demo, contact, or waitlist form on speakupstepup.com, we collect your name, phone/WhatsApp number, optional email address, institution details, city/state, and your consent record.',
-            'Why we collect it: Strictly to respond to your enquiry, schedule classroom demos, and share requested institutional plans via our CRM and team inbox.',
+            'What we collect: When you submit a demo, contact, or waitlist form across TRICKS and Speak Up Step Up properties, we collect your name, phone/WhatsApp number, optional email address, institution details, city/state, and consent record.',
+            'Why we collect it: Strictly to respond to your enquiry, schedule classroom demos, and share institutional plans via our CRM and team inbox.',
             'Children’s privacy: Our public enquiry forms are intended for adult educators, school/college administrators, trainers, and parents — we do not knowingly collect personal data from children on public forms.',
             'Your rights: You may request access, correction, withdrawal of consent, or erasure of your website enquiry data at any time by writing to hello@speakupstepup.com.'
           ])
@@ -650,16 +913,16 @@ export function buildSeedPages(offerId: string | number) {
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Terms of Use | Speak Up Step Up',
-        description: 'Terms of use for the Speak Up Step Up public website and classroom materials.'
+        title: 'Terms of Use | TRICKS',
+        description: 'Terms of use for the TRICKS website, Speak Up Step Up, Whaaat!?, and classroom learning materials.'
       },
       blocks: [
         {
           blockType: 'richText',
           heading: 'Terms of Use',
           content: lexicalParagraphs([
-            'All card designs, tense symbols, user guides, and educational materials on speakupstepup.com are owned by Speak Up Step Up / Tricks – Let’s Connect the Dots.',
-            'Institutional kits and licensing plans are governed by the written agreement shared after your demo session.'
+            'All card designs, tense symbols, user guides, brand marks, and educational materials on this website are owned by TRICKS (Tricks – Let’s Connect the Dots).',
+            'Institutional kits, B2B/B2C editions, and licensing plans are governed by the written agreement shared after your consultation or demo session.'
           ])
         }
       ]

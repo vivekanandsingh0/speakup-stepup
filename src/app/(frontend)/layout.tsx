@@ -1,15 +1,34 @@
+import '../../design-system/tokens.css';
 import './frontend.css';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 import React from 'react';
 import { AnalyticsListeners } from '@/components/AnalyticsListeners';
+import { TricksMotionProvider } from '@/components/motion/TricksMotion';
 import { OfferAnnouncementBar } from '@/components/OfferAnnouncementBar';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getActiveOffers, getSiteSettings } from '@/lib/cms/queries';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, getBaseUrl } from '@/lib/cms/seo';
 import { safeJsonLd } from '@/lib/security/sanitize';
+
+const plusJakartaSans = localFont({
+  src: [
+    { path: '../fonts/plus-jakarta-sans-latin.woff2', weight: '200 800', style: 'normal' },
+    { path: '../fonts/plus-jakarta-sans-latin-italic.woff2', weight: '200 800', style: 'italic' }
+  ],
+  display: 'swap',
+  variable: '--font-plus-jakarta-sans'
+});
+
+const spaceGrotesk = localFont({
+  src: '../fonts/space-grotesk-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-space-grotesk'
+});
 
 const inter = localFont({
   src: '../fonts/inter-latin.woff2',
@@ -32,7 +51,7 @@ const poppins = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: 'Speak Up Step Up | Classroom English Speaking & Tense Game',
+    default: 'TRICKS | Crafting Confident Communicators.',
     template: '%s'
   }
 };
@@ -47,18 +66,23 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   const plausibleDomain = settings?.plausibleDomain || process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${inter.variable} ${poppins.variable}`}
+    >
       <body>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
+        <TricksMotionProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
 
-        <OfferAnnouncementBar offer={activeAnnouncement} />
-        <SiteHeader settings={settings} />
+          <OfferAnnouncementBar offer={activeAnnouncement} />
+          <SiteHeader settings={settings} />
 
-        <main id="main-content">{children}</main>
+          <main id="main-content">{children}</main>
 
-        <SiteFooter settings={settings} />
+          <SiteFooter settings={settings} />
+        </TricksMotionProvider>
         <AnalyticsListeners />
 
         <script

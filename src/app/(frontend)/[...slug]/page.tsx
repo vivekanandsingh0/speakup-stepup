@@ -8,6 +8,7 @@ import { isAuthorizedPreview } from '@/lib/cms/preview';
 import {
   getFaqs,
   getPageBySlug,
+  getPublishedGames,
   getRedirectForPath,
   getResources,
   getSiteSettings,
@@ -37,9 +38,10 @@ export default async function CmsPage({ params, searchParams }: PageProps) {
   const pathname = `/${pathSlug}`;
   const isPreview = await isAuthorizedPreview(sp?.preview, pathSlug, reqHeaders);
 
-  const [page, settings, faqs, testimonials, resources] = await Promise.all([
+  const [page, settings, games, faqs, testimonials, resources] = await Promise.all([
     getPageBySlug(pathSlug, isPreview),
     getSiteSettings(),
+    getPublishedGames(),
     getFaqs(pathSlug),
     getTestimonials(),
     getResources()
@@ -104,6 +106,7 @@ export default async function CmsPage({ params, searchParams }: PageProps) {
       <BlockRenderer
         blocks={page.blocks || []}
         settings={settings}
+        games={games}
         faqs={faqs}
         testimonials={testimonials}
         resources={resources}

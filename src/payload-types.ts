@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     pages: Page;
+    games: Game;
     media: Media;
     faqs: Faq;
     testimonials: Testimonial;
@@ -87,6 +88,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    games: GamesSelect<false> | GamesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -206,6 +208,115 @@ export interface Page {
   deletedAt?: string | null;
   blocks?:
     | (
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            subheading: string;
+            primaryCtaLabel: string;
+            primaryCtaHref: string;
+            secondaryCtaLabel: string;
+            secondaryCtaHref: string;
+            liveRoundLabel?: string | null;
+            liveRoundHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tricksHero';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            subheading: string;
+            passiveLabel?: string | null;
+            passiveSummary?: string | null;
+            passiveImageUrl?: string | null;
+            activeLabel?: string | null;
+            activeSummary?: string | null;
+            activeImageUrl?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'passiveToActive';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            stages?:
+              | {
+                  stepLabel: string;
+                  caption: string;
+                  visualKey?: ('challenge' | 'play' | 'interaction' | 'expression' | 'learning') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'learningFlow';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gamesPortfolio';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formatEcosystem';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            subheading: string;
+            imageUrl?: string | null;
+            disclosureNote?: string | null;
+            concepts?:
+              | {
+                  title: string;
+                  summary: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'nepRelevance';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            groups?:
+              | {
+                  audienceTag: string;
+                  roles: string;
+                  headline: string;
+                  ctaLabel: string;
+                  ctaHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'stakeholders';
+          }
+        | {
+            institutionEyebrow?: string | null;
+            institutionHeading: string;
+            institutionBody: string;
+            institutionCtaLabel: string;
+            institutionCtaHref: string;
+            individualEyebrow?: string | null;
+            individualHeading: string;
+            individualBody: string;
+            individualCtaLabel: string;
+            individualCtaHref: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'dualConversion';
+          }
         | {
             eyebrow?: string | null;
             heading: string;
@@ -656,6 +767,69 @@ export interface Offer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "games".
+ */
+export interface Game {
+  id: number;
+  title: string;
+  /**
+   * URL segment inside /games/[slug], e.g. "speak-up-step-up" or "whaaat".
+   */
+  slug: string;
+  sortOrder: number;
+  published?: boolean | null;
+  status: 'available' | 'partial' | 'coming_soon';
+  tagline: string;
+  shortSummary: string;
+  /**
+   * Product-specific accent color (never recolors the TRICKS parent header).
+   */
+  accentHex?: string | null;
+  productLogo?: (number | null) | Media;
+  productLogoFallbackUrl?: string | null;
+  productLogoAlt?: string | null;
+  packagingImage?: (number | null) | Media;
+  packagingFallbackUrl?: string | null;
+  packagingAlt?: string | null;
+  showcaseImage?: (number | null) | Media;
+  showcaseFallbackUrl?: string | null;
+  showcaseAlt?: string | null;
+  formats?:
+    | {
+        formatType: 'physical' | 'hybrid' | 'online';
+        availabilityLabel: string;
+        description: string;
+        actionLabel?: string | null;
+        actionHref?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  highlights?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Additional real product photos, card spreads, or verified gameplay screenshots.
+   */
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        fallbackUrl?: string | null;
+        alt: string;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  ctaLabel: string;
+  ctaHref: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs".
  */
 export interface Faq {
@@ -944,6 +1118,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'games';
+        value: number | Game;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -1060,6 +1238,123 @@ export interface PagesSelect<T extends boolean = true> {
   blocks?:
     | T
     | {
+        tricksHero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              primaryCtaLabel?: T;
+              primaryCtaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaHref?: T;
+              liveRoundLabel?: T;
+              liveRoundHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        passiveToActive?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              passiveLabel?: T;
+              passiveSummary?: T;
+              passiveImageUrl?: T;
+              activeLabel?: T;
+              activeSummary?: T;
+              activeImageUrl?: T;
+              id?: T;
+              blockName?: T;
+            };
+        learningFlow?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              stages?:
+                | T
+                | {
+                    stepLabel?: T;
+                    caption?: T;
+                    visualKey?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        gamesPortfolio?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        formatEcosystem?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        nepRelevance?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              imageUrl?: T;
+              disclosureNote?: T;
+              concepts?:
+                | T
+                | {
+                    title?: T;
+                    summary?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        stakeholders?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              groups?:
+                | T
+                | {
+                    audienceTag?: T;
+                    roles?: T;
+                    headline?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        dualConversion?:
+          | T
+          | {
+              institutionEyebrow?: T;
+              institutionHeading?: T;
+              institutionBody?: T;
+              institutionCtaLabel?: T;
+              institutionCtaHref?: T;
+              individualEyebrow?: T;
+              individualHeading?: T;
+              individualBody?: T;
+              individualCtaLabel?: T;
+              individualCtaHref?: T;
+              id?: T;
+              blockName?: T;
+            };
         hero?:
           | T
           | {
@@ -1410,6 +1705,59 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "games_select".
+ */
+export interface GamesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  sortOrder?: T;
+  published?: T;
+  status?: T;
+  tagline?: T;
+  shortSummary?: T;
+  accentHex?: T;
+  productLogo?: T;
+  productLogoFallbackUrl?: T;
+  productLogoAlt?: T;
+  packagingImage?: T;
+  packagingFallbackUrl?: T;
+  packagingAlt?: T;
+  showcaseImage?: T;
+  showcaseFallbackUrl?: T;
+  showcaseAlt?: T;
+  formats?:
+    | T
+    | {
+        formatType?: T;
+        availabilityLabel?: T;
+        description?: T;
+        actionLabel?: T;
+        actionHref?: T;
+        id?: T;
+      };
+  highlights?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        fallbackUrl?: T;
+        alt?: T;
+        caption?: T;
+        id?: T;
+      };
+  ctaLabel?: T;
+  ctaHref?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
