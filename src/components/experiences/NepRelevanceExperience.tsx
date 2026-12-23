@@ -1,6 +1,7 @@
 import { Compass, Handshake, Lightbulb, Smile } from 'lucide-react';
 import React from 'react';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
+import { resolveCmsMedia } from '@/lib/cms/mediaUrl';
 import { RevealBlock } from '../motion/TricksMotion';
 
 interface NepConcept {
@@ -54,13 +55,24 @@ export function NepRelevanceExperience({
     block.subheading ||
       'Aligned with the experiential philosophy outlined in India’s National Education Policy (NEP 2020) and NCERT’s Toy-Based Pedagogy Handbook.'
   );
-  const imageUrl = String(block.imageUrl || BRAND_ASSETS.nepEducatorsScene);
+  const featured = resolveCmsMedia(
+    block.featuredImg,
+    block.imageUrl,
+    BRAND_ASSETS.nepEducatorsScene,
+    'Educators and curriculum leads exploring tactile tabletop learning cards together'
+  );
+  const overlay = resolveCmsMedia(
+    block.overlayImg,
+    block.overlayUrl,
+    BRAND_ASSETS.speakUpSituationCard,
+    ''
+  );
   const disclosureNote = String(
     block.disclosureNote ||
       'Pedagogical alignment reference only; TRICKS does not claim government certification, affiliation, or endorsement.'
   );
   const rawConcepts = Array.isArray(block.concepts) ? (block.concepts as NepConcept[]) : [];
-  const concepts = rawConcepts.length === 4 ? rawConcepts : DEFAULT_CONCEPTS;
+  const concepts = rawConcepts.length > 0 ? rawConcepts : DEFAULT_CONCEPTS;
 
   return (
     <section className="tricks-section tricks-nep-section" aria-labelledby="nep-heading">
@@ -69,17 +81,19 @@ export function NepRelevanceExperience({
           <div className="tricks-nep-photo-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={imageUrl}
-              alt="Educators and curriculum leads exploring tactile tabletop learning cards together"
-              width={1344}
-              height={756}
+              src={featured.src}
+              alt={featured.alt || 'Educators exploring tabletop learning cards'}
+              width={featured.width || 1344}
+              height={featured.height || 756}
               loading="lazy"
               className="tricks-nep-photo"
             />
-            <div className="tricks-nep-card-overlay" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={BRAND_ASSETS.speakUpSituationCard} alt="" width={1080} height={1456} loading="lazy" />
-            </div>
+            {overlay.src ? (
+              <div className="tricks-nep-card-overlay" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={overlay.src} alt="" width={overlay.width || 1080} height={overlay.height || 1456} loading="lazy" />
+              </div>
+            ) : null}
           </div>
           <p className="tricks-nep-disclosure">{disclosureNote}</p>
         </RevealBlock>

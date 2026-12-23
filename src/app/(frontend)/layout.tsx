@@ -9,7 +9,7 @@ import { TricksMotionProvider } from '@/components/motion/TricksMotion';
 import { OfferAnnouncementBar } from '@/components/OfferAnnouncementBar';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import { getActiveOffers, getSiteSettings } from '@/lib/cms/queries';
+import { getActiveOffers, getPublishedGames, getSiteSettings } from '@/lib/cms/queries';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, getBaseUrl } from '@/lib/cms/seo';
 import { safeJsonLd } from '@/lib/security/sanitize';
 
@@ -48,6 +48,9 @@ const poppins = localFont({
   variable: '--font-poppins'
 });
 
+const safeHex = (val: string | null | undefined, fallback: string) =>
+  val && /^#[0-9a-fA-F]{6}$/.test(val.trim()) ? val.trim() : fallback;
+
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
@@ -57,17 +60,38 @@ export const metadata: Metadata = {
 };
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const [settings, announcementOffers] = await Promise.all([
+  const [settings, announcementOffers, games] = await Promise.all([
     getSiteSettings(),
-    getActiveOffers('announcement_bar')
+    getActiveOffers('announcement_bar'),
+    getPublishedGames()
   ]);
 
   const activeAnnouncement = announcementOffers[0] ?? null;
   const plausibleDomain = settings?.plausibleDomain || process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  const t = settings?.theme;
+
+  const btnRadiusMap = { pill: '999px', rounded: '14px', soft: '8px' } as const;
+  const padMap = {
+    airy: 'clamp(76px, 8vw, 124px)',
+    balanced: 'clamp(64px, 7vw, 108px)',
+    compact: 'clamp(44px, 5vw, 72px)'
+  } as const;
+
+  const themeStyle = {
+    '--brand-navy': safeHex(t?.brandNavy, '#142340'),
+    '--brand-navy-secondary': safeHex(t?.brandNavySecondary, '#263B5D'),
+    '--brand-yellow': safeHex(t?.brandYellow, '#F6C84A'),
+    '--brand-orange': safeHex(t?.brandOrange, '#E98B4A'),
+    '--background-primary': safeHex(t?.backgroundPrimary, '#F7F5EF'),
+    '--surface-neutral': safeHex(t?.surfaceNeutral, '#E8E6DF'),
+    '--btn-radius': btnRadiusMap[t?.buttonStyle || 'pill'] || '999px',
+    '--section-pad-y': padMap[t?.sectionSpacing || 'balanced'] || 'clamp(64px, 7vw, 108px)'
+  } as React.CSSProperties;
 
   return (
     <html
       lang="en"
+      style={themeStyle}
       className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${inter.variable} ${poppins.variable}`}
     >
       <body>
@@ -76,8 +100,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
             Skip to main content
           </a>
 
-          <OfferAnnouncementBar offer={activeAnnouncement} />
-          <SiteHeader settings={settings} />
+          <OfferAnnouncementBar offer={activeAnnouncement} settings={settings} />
+          <SiteHeader settings={settings} games={games} />
 
           <main id="main-content">{children}</main>
 

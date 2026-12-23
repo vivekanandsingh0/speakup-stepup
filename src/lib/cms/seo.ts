@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { toEmbedVideoInfo } from './offers';
-import type { CmsPageDoc, CmsSiteSettings } from './queries';
+import type { CmsGameDoc, CmsPageDoc, CmsSiteSettings } from './queries';
 
 export function getBaseUrl(): string {
   const url = process.env.NEXT_PUBLIC_SITE_URL || 'https://speakupstepup.com';
@@ -27,8 +27,12 @@ export function buildPageMetadata(
     'TRICKS builds game-based learning experiences for schools, colleges, teachers, and families — home of Speak Up Step Up and Whaaat!?.';
 
   const metaImageObj = typeof page?.meta?.image === 'object' ? page.meta.image : null;
-  const metaImage =
-    metaImageObj?.supabaseUrl || metaImageObj?.url || settings?.defaultOgImageUrl || '/assets/og-speakup-stepup.png';
+  const settingsOg =
+    settings?.defaultOgImageUpload?.supabaseUrl ||
+    settings?.defaultOgImageUpload?.url ||
+    settings?.defaultOgImageUrl ||
+    '/assets/og-speakup-stepup.png';
+  const metaImage = metaImageObj?.supabaseUrl || metaImageObj?.url || settingsOg;
 
   const absoluteOgImage = metaImage.startsWith('http') ? metaImage : `${baseUrl}${metaImage}`;
   const isStaging = process.env.IS_STAGING === 'true';
@@ -67,16 +71,75 @@ export function buildPageMetadata(
   };
 }
 
+export function buildGameMetadata(
+  game: CmsGameDoc | null,
+  settings: CmsSiteSettings | null,
+  isPreview = false
+): Metadata {
+  if (!game) {
+    return { title: `Game Not Found — ${settings?.siteName || 'TRICKS'}`, robots: { index: false, follow: false } };
+  }
+  const baseUrl = getBaseUrl();
+  const canonicalUrl = `${baseUrl}/games/${game.slug}`;
+  const title = game.meta?.title?.trim() || `${game.title} — ${settings?.siteName || 'TRICKS'}`;
+  const description = game.meta?.description?.trim() || game.shortSummary;
+  const metaImageObj = typeof game.meta?.image === 'object' ? game.meta.image : null;
+  const metaImage =
+    metaImageObj?.supabaseUrl ||
+    metaImageObj?.url ||
+    game.packagingImage?.supabaseUrl ||
+    game.packagingImage?.url ||
+    game.packagingFallbackUrl ||
+    settings?.defaultOgImageUpload?.supabaseUrl ||
+    settings?.defaultOgImageUpload?.url ||
+    settings?.defaultOgImageUrl ||
+    '/assets/og-speakup-stepup.png';
+  const absoluteOgImage = metaImage.startsWith('http') ? metaImage : `${baseUrl}${metaImage}`;
+  const isStaging = process.env.IS_STAGING === 'true';
+  const noindex = isStaging || isPreview || game.published === false;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: canonicalUrl },
+    robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
+    openGraph: {
+      type: 'website',
+      url: canonicalUrl,
+      title,
+      description,
+      siteName: settings?.siteName || 'TRICKS',
+      images: [{ url: absoluteOgImage, width: 1200, height: 630, alt: game.title }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [absoluteOgImage]
+    }
+  };
+}
+
 export function buildOrganizationJsonLd(settings: CmsSiteSettings | null) {
   const baseUrl = getBaseUrl();
-  const sameAs = [settings?.linkedinUrl, settings?.youtubeUrl].filter((u): u is string => Boolean(u && u.trim()));
+  const dynamicSocials = (settings?.socialLinks || []).map(s => s.href).filter(Boolean);
+  const sameAs = Array.from(
+    new Set(
+      [settings?.linkedinUrl, settings?.youtubeUrl, ...dynamicSocials].filter((u): u is string => Boolean(u && u.trim()))
+    )
+  );
+  const resolvedLogo =
+    settings?.logoUpload?.supabaseUrl ||
+    settings?.logoUpload?.url ||
+    settings?.logoUrl ||
+    '/assets/4b3301ff3fc577b5c966e9ecee22b291.png';
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: settings?.siteName || 'TRICKS',
     url: baseUrl,
-    logo: `${baseUrl}${settings?.logoUrl || '/assets/4b3301ff3fc577b5c966e9ecee22b291.png'}`,
+    logo: resolvedLogo.startsWith('http') ? resolvedLogo : `${baseUrl}${resolvedLogo}`,
     email: settings?.contactEmail || 'hello@speakupstepup.com',
     telephone: settings?.contactPhone || '+91 88600 50157',
     sameAs

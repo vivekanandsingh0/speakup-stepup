@@ -2,15 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
 import { getSiteSettings } from '@/lib/cms/queries';
-import { sanitizeRefParam } from '@/lib/security/sanitize';
+import { sanitizeHref, sanitizeRefParam } from '@/lib/security/sanitize';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Thank You | Speak Up Step Up',
-  description: 'Your demo enquiry has been received.',
-  robots: { index: false, follow: false }
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return {
+    title: `Thank You | ${settings?.siteName || 'TRICKS'}`,
+    description: 'Your demo enquiry has been received.',
+    robots: { index: false, follow: false }
+  };
+}
 
 export default async function ThankYouPage({
   searchParams
@@ -31,9 +34,9 @@ export default async function ThankYouPage({
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: 740 }}>
-        <p className="eyebrow">DEMO REQUEST RECEIVED</p>
+        <p className="eyebrow">{settings?.thankYouEyebrow || 'DEMO REQUEST RECEIVED'}</p>
         <h1 className="hero-h1" style={{ marginTop: 8 }}>
-          Thank you for booking a demo
+          {settings?.thankYouHeading || 'Thank you for booking a demo'}
         </h1>
         {ref ? (
           <p className="lead" style={{ marginTop: 16 }}>
@@ -45,7 +48,7 @@ export default async function ThankYouPage({
         </p>
 
         <div className="card-box" style={{ marginTop: 28 }}>
-          <h2 className="h4">Need to reach us sooner?</h2>
+          <h2 className="h4">{settings?.thankYouHelpHeading || 'Need to reach us sooner?'}</h2>
           <p className="muted-p">
             Call <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a> or message us directly on{' '}
             <a href={`https://wa.me/${whatsapp}?text=${prefill}`} target="_blank" rel="noopener noreferrer">
@@ -57,11 +60,11 @@ export default async function ThankYouPage({
 
         <div className="cta-row" style={{ marginTop: 28 }}>
           <Link href="/" className="btn-primary">
-            Back to home
+            {settings?.thankYouBackLabel || 'Back to home'}
           </Link>
-          <a href="/game.html" className="btn-outline">
-            Try the free game
-          </a>
+          <Link href={sanitizeHref(settings?.thankYouSecondaryHref, '/games')} className="btn-outline">
+            {settings?.thankYouSecondaryLabel || 'Explore our games'}
+          </Link>
         </div>
       </div>
     </section>

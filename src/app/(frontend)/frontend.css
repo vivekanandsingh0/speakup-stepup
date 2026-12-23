@@ -2286,7 +2286,7 @@ button {
  * ============================================================ */
 
 .tricks-section {
-  padding: clamp(64px, 7vw, 108px) 0;
+  padding: var(--section-pad-y, clamp(64px, 7vw, 108px)) 0;
   position: relative;
 }
 
@@ -2340,7 +2340,7 @@ button {
   gap: 9px;
   min-height: 48px;
   padding: 12px 24px;
-  border-radius: 999px;
+  border-radius: var(--btn-radius, 999px);
   font-family: var(--font-sans, system-ui);
   font-size: 15.5px;
   font-weight: 700;
@@ -3798,6 +3798,190 @@ button {
   }
 
   .nav-drawer-sublinks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- UNIVERSAL CMS PAGE-BUILDER BLOCKS & SECTION OVERRIDES ---------- */
+.cms-bg-ivory > .tricks-section,
+.cms-bg-ivory > .section {
+  background: var(--background-primary, #F7F5EF) !important;
+}
+
+.cms-bg-white > .tricks-section,
+.cms-bg-white > .section {
+  background: #FFFFFF !important;
+}
+
+.cms-bg-cream > .tricks-section,
+.cms-bg-cream > .section {
+  background: var(--surface-warm-tint, #FBF9F3) !important;
+}
+
+.cms-bg-navy > .tricks-section,
+.cms-bg-navy > .section {
+  background: var(--brand-navy, #142340) !important;
+  color: #F7F5EF;
+}
+
+.cms-bg-navy h1,
+.cms-bg-navy h2,
+.cms-bg-navy h3,
+.cms-bg-navy .tricks-h2,
+.cms-bg-navy .h2 {
+  color: #FFFFFF;
+}
+
+.cms-bg-navy .tricks-lead-compact,
+.cms-bg-navy .tricks-u-card-desc,
+.cms-bg-navy .tricks-metric-note {
+  color: rgba(247, 245, 239, 0.8);
+}
+
+.cms-pad-compact > .tricks-section,
+.cms-pad-compact > .section {
+  padding: clamp(32px, 4vw, 52px) 0 !important;
+}
+
+.cms-pad-large > .tricks-section,
+.cms-pad-large > .section {
+  padding: clamp(80px, 9vw, 136px) 0 !important;
+}
+
+.tricks-universal-section {
+  background: #FFFFFF;
+}
+
+.tricks-u-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.tricks-u-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tricks-u-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tricks-u-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tricks-u-card {
+  height: 100%;
+  background: var(--background-primary, #F7F5EF);
+  border: 1px solid var(--border-subtle, rgba(20, 35, 64, 0.1));
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft, 0 8px 24px rgba(20, 35, 64, 0.06));
+}
+
+.tricks-u-card-media {
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(20, 35, 64, 0.08);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.tricks-u-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tricks-u-card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.tricks-u-card-title {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.tricks-u-card-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary, #667085);
+}
+
+.tricks-u-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tricks-u-figure-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, rgba(20, 35, 64, 0.1));
+  background: var(--background-primary, #F7F5EF);
+  aspect-ratio: 16 / 10;
+}
+
+.tricks-u-figure-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tricks-u-caption {
+  font-size: 13.5px;
+  color: var(--text-secondary, #667085);
+}
+
+.tricks-metric-card {
+  background: var(--background-primary, #F7F5EF);
+  border: 1px solid var(--border-subtle, rgba(20, 35, 64, 0.1));
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tricks-metric-value {
+  font-family: var(--font-display, system-ui);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--brand-navy, #142340);
+  line-height: 1.05;
+}
+
+.tricks-metric-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-navy, #142340);
+}
+
+.tricks-metric-note {
+  font-size: 13.5px;
+  color: var(--text-secondary, #667085);
+}
+
+@media (max-width: 1024px) {
+  .tricks-u-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tricks-u-grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .tricks-u-grid.cols-2,
+  .tricks-u-grid.cols-3,
+  .tricks-u-grid.cols-4 {
     grid-template-columns: minmax(0, 1fr);
   }
 }

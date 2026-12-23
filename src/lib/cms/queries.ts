@@ -21,18 +21,100 @@ export interface CmsPageDoc {
   blocks?: Array<Record<string, unknown>> | null;
 }
 
+export interface MediaRef {
+  url?: string | null;
+  supabaseUrl?: string | null;
+  alt?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
+export interface CmsNavSubLink {
+  label: string;
+  href: string;
+  badge?: string | null;
+  openInNewTab?: boolean | null;
+}
+
+export interface CmsNavLink {
+  label: string;
+  href: string;
+  isGameLink?: boolean | null;
+  openInNewTab?: boolean | null;
+  autoPopulateGamesDropdown?: boolean | null;
+  subLinks?: CmsNavSubLink[] | null;
+}
+
+export interface CmsThemeSettings {
+  brandNavy?: string | null;
+  brandNavySecondary?: string | null;
+  brandYellow?: string | null;
+  brandOrange?: string | null;
+  backgroundPrimary?: string | null;
+  surfaceNeutral?: string | null;
+  buttonStyle?: 'pill' | 'rounded' | 'soft' | null;
+  sectionSpacing?: 'airy' | 'balanced' | 'compact' | null;
+}
+
+export interface CmsFormsConfig {
+  contactNameLabel?: string | null;
+  phoneLabel?: string | null;
+  emailLabel?: string | null;
+  institutionNameLabel?: string | null;
+  institutionTypeLabel?: string | null;
+  designationLabel?: string | null;
+  cityLabel?: string | null;
+  stateLabel?: string | null;
+  messageLabel?: string | null;
+  demoOptionalSummary?: string | null;
+  institutionTypeOptions?: Array<{ value: string; label: string }> | null;
+  designationOptions?: Array<{ value: string; label: string }> | null;
+  expectedLearnersOptions?: Array<{ label: string }> | null;
+  preferredMethodOptions?: Array<{ value: string; label: string }> | null;
+  preferredTimeOptions?: Array<{ value: string; label: string }> | null;
+  customStatesCsv?: string | null;
+}
+
 export interface CmsSiteSettings {
   siteName: string;
   tagline?: string | null;
+  logoUpload?: MediaRef | null;
   logoUrl?: string | null;
+  partnerLogoUpload?: MediaRef | null;
   partnerLogoUrl?: string | null;
   partnerLogoAlt?: string | null;
-  headerLinks?: Array<{ label: string; href: string; isGameLink?: boolean | null }> | null;
+  defaultOgImageUpload?: MediaRef | null;
+  defaultOgImageUrl?: string | null;
+  showAnnouncementBar?: boolean | null;
+  announcementFallbackText?: string | null;
+  announcementFallbackLinkLabel?: string | null;
+  announcementFallbackHref?: string | null;
+  headerLinks?: CmsNavLink[] | null;
   headerCtaLabel?: string | null;
   headerCtaHref?: string | null;
-  footerLinks?: Array<{ label: string; href: string }> | null;
+  footerLinks?: Array<{ label: string; href: string; openInNewTab?: boolean | null }> | null;
   legalLinks?: Array<{ label: string; href: string }> | null;
   copyrightText?: string | null;
+  mobileStickyBarEnabled?: boolean | null;
+  mobileCallLabel?: string | null;
+  mobileWhatsappLabel?: string | null;
+  mobilePrimaryCtaLabel?: string | null;
+  mobilePrimaryCtaHref?: string | null;
+  theme?: CmsThemeSettings | null;
+  formsConfig?: CmsFormsConfig | null;
+  thankYouEyebrow?: string | null;
+  thankYouHeading?: string | null;
+  thankYouHelpHeading?: string | null;
+  thankYouBackLabel?: string | null;
+  thankYouSecondaryLabel?: string | null;
+  thankYouSecondaryHref?: string | null;
+  notFoundEyebrow?: string | null;
+  notFoundHeading?: string | null;
+  notFoundBody?: string | null;
+  notFoundPrimaryLabel?: string | null;
+  notFoundPrimaryHref?: string | null;
+  notFoundSecondaryLabel?: string | null;
+  notFoundSecondaryHref?: string | null;
   contactPersonTitle?: string | null;
   contactEmail: string;
   contactPhone: string;
@@ -42,9 +124,9 @@ export interface CmsSiteSettings {
   locationText?: string | null;
   linkedinUrl?: string | null;
   youtubeUrl?: string | null;
+  socialLinks?: Array<{ label: string; href: string }> | null;
   defaultSeoTitle?: string | null;
   defaultSeoDescription?: string | null;
-  defaultOgImageUrl?: string | null;
   plausibleDomain?: string | null;
   enquirySuccessSla: string;
   consentNoticeVersion?: string | null;
@@ -83,7 +165,7 @@ const fetchSiteSettingsCached = unstable_cache(
   async (): Promise<CmsSiteSettings | null> =>
     withDbRetry(async () => {
       const payload = await getPayload({ config });
-      const settings = await payload.findGlobal({ slug: 'site-settings', overrideAccess: true });
+      const settings = await payload.findGlobal({ slug: 'site-settings', depth: 2, overrideAccess: true });
       return settings as unknown as CmsSiteSettings;
     }),
   ['cms-site-settings'],
@@ -360,6 +442,12 @@ export interface CmsGameDoc {
     alt: string;
     caption?: string | null;
   }> | null;
+  sections?: Array<Record<string, unknown>> | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    image?: { url?: string | null; supabaseUrl?: string | null; alt?: string | null } | number | string | null;
+  } | null;
   ctaLabel: string;
   ctaHref: string;
 }
@@ -392,7 +480,24 @@ export const getPublishedGames = cache(async (): Promise<CmsGameDoc[]> => {
   }
 });
 
-export const getGameBySlug = cache(async (slug: string): Promise<CmsGameDoc | null> => {
+export const getGameBySlug = cache(async (slug: string, isPreview = false): Promise<CmsGameDoc | null> => {
+  if (isPreview && hasDatabase()) {
+    try {
+      return await withDbRetry(async () => {
+        const payload = await getPayload({ config });
+        const res = await payload.find({
+          collection: 'games',
+          limit: 1,
+          depth: 2,
+          where: { slug: { equals: slug } },
+          overrideAccess: true
+        });
+        return (res.docs[0] as unknown as CmsGameDoc) ?? null;
+      });
+    } catch {
+      return null;
+    }
+  }
   const games = await getPublishedGames();
   return games.find(g => g.slug === slug) ?? null;
 });

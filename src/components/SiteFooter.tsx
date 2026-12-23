@@ -18,7 +18,14 @@ const DEFAULT_FOOTER_LINKS = [
 ];
 
 export function SiteFooter({ settings }: { settings: CmsSiteSettings | null }) {
-  const logoUrl = settings?.partnerLogoUrl || settings?.logoUrl || BRAND_ASSETS.tricksLogo;
+  const logoUrl =
+    settings?.partnerLogoUpload?.supabaseUrl ||
+    settings?.partnerLogoUpload?.url ||
+    settings?.partnerLogoUrl ||
+    settings?.logoUpload?.supabaseUrl ||
+    settings?.logoUpload?.url ||
+    settings?.logoUrl ||
+    BRAND_ASSETS.tricksLogo;
   const logoAlt = settings?.partnerLogoAlt || 'TRICKS – Crafting Confident Communicators';
   const phone = settings?.contactPhone || '+91 88600 50157';
   const whatsappNumber = (settings?.whatsappNumber || '918860050157').replace(/\D/g, '');
@@ -35,6 +42,18 @@ export function SiteFooter({ settings }: { settings: CmsSiteSettings | null }) {
         { label: 'Terms of Use', href: '/terms' }
       ];
 
+  const socialItems = [
+    ...(settings?.linkedinUrl ? [{ label: 'LinkedIn', href: settings.linkedinUrl }] : []),
+    ...(settings?.youtubeUrl ? [{ label: 'YouTube', href: settings.youtubeUrl }] : []),
+    ...(settings?.socialLinks || [])
+  ];
+
+  const showStickyBar = settings?.mobileStickyBarEnabled !== false;
+  const callLabel = settings?.mobileCallLabel || 'Call';
+  const whatsappLabel = settings?.mobileWhatsappLabel || 'WhatsApp';
+  const mobileCtaLabel = settings?.mobilePrimaryCtaLabel || 'Book a Demo';
+  const mobileCtaHref = sanitizeHref(settings?.mobilePrimaryCtaHref, '/book-a-demo');
+
   return (
     <>
       <footer className="site-footer">
@@ -50,15 +69,36 @@ export function SiteFooter({ settings }: { settings: CmsSiteSettings | null }) {
               </a>{' '}
               · <ObfuscatedEmail email={email} />
             </p>
+            {socialItems.length > 0 ? (
+              <p className="footer-meta">
+                {socialItems.map((s, idx) => (
+                  <React.Fragment key={`${s.label}-${idx}`}>
+                    {idx > 0 ? ' · ' : null}
+                    <a href={sanitizeHref(s.href, '#')} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                    </a>
+                  </React.Fragment>
+                ))}
+              </p>
+            ) : null}
           </div>
 
           <div className="footer-cols">
             <nav aria-label="Footer navigation" className="footer-nav">
-              {footerLinks.map(l => (
-                <Link key={l.href} href={sanitizeHref(l.href, '/')}>
-                  {l.label}
-                </Link>
-              ))}
+              {footerLinks.map((l, idx) => {
+                const href = sanitizeHref(l.href, '/');
+                const ext = ('openInNewTab' in l && Boolean(l.openInNewTab)) || /^https?:\/\//i.test(href);
+                return (
+                  <Link
+                    key={`${l.href}-${idx}`}
+                    href={href}
+                    target={ext ? '_blank' : undefined}
+                    rel={ext ? 'noopener noreferrer' : undefined}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
             </nav>
             <div className="footer-legal">
               {legalLinks.map(l => (
@@ -72,22 +112,24 @@ export function SiteFooter({ settings }: { settings: CmsSiteSettings | null }) {
         </div>
       </footer>
 
-      <div className="mobile-sticky-bar" aria-label="Quick contact actions">
-        <a href={`tel:${phone.replace(/\s+/g, '')}`} className="msb-btn msb-ghost">
-          Call
-        </a>
-        <a
-          href={`https://wa.me/${whatsappNumber}?text=${prefill}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="msb-btn msb-ghost"
-        >
-          WhatsApp
-        </a>
-        <Link href="/book-a-demo" className="msb-btn msb-primary">
-          Book a Demo
-        </Link>
-      </div>
+      {showStickyBar ? (
+        <div className="mobile-sticky-bar" aria-label="Quick contact actions">
+          <a href={`tel:${phone.replace(/\s+/g, '')}`} className="msb-btn msb-ghost">
+            {callLabel}
+          </a>
+          <a
+            href={`https://wa.me/${whatsappNumber}?text=${prefill}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="msb-btn msb-ghost"
+          >
+            {whatsappLabel}
+          </a>
+          <Link href={mobileCtaHref} className="msb-btn msb-primary">
+            {mobileCtaLabel}
+          </Link>
+        </div>
+      ) : null}
     </>
   );
 }

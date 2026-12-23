@@ -5,31 +5,56 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
-import type { CmsSiteSettings } from '@/lib/cms/queries';
+import type { CmsGameDoc, CmsNavLink, CmsNavSubLink, CmsSiteSettings } from '@/lib/cms/queries';
 import { sanitizeHref } from '@/lib/security/sanitize';
 
-const DEFAULT_TRICKS_NAV = [
+const DEFAULT_TRICKS_NAV: CmsNavLink[] = [
   { label: 'Home', href: '/', isGameLink: false },
   { label: 'Our Approach', href: '/approach', isGameLink: false },
-  { label: 'Our Games', href: '/games', isGameLink: false },
+  { label: 'Our Games', href: '/games', isGameLink: false, autoPopulateGamesDropdown: true },
   { label: 'For Institutions', href: '/institutions', isGameLink: false },
   { label: 'Resources', href: '/resources', isGameLink: false },
   { label: 'About TRICKS', href: '/about', isGameLink: false }
 ];
 
-const GAME_SUBLINKS = [
+const FALLBACK_GAME_SUBLINKS: CmsNavSubLink[] = [
   { label: 'Speak Up Step Up', href: '/games/speak-up-step-up', badge: 'Physical · Hybrid & Online soon' },
   { label: 'Whaaat!?', href: '/games/whaaat', badge: 'Online Free · Cards B2B/B2C' }
 ];
 
-export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
+function resolveSubLinks(item: CmsNavLink, games?: CmsGameDoc[]): CmsNavSubLink[] {
+  if (item.subLinks && item.subLinks.length > 0) {
+    return item.subLinks;
+  }
+  const safeHref = sanitizeHref(item.href, '/');
+  if (item.autoPopulateGamesDropdown || safeHref === '/games') {
+    if (games && games.length > 0) {
+      return games.map(g => ({
+        label: g.title,
+        href: `/games/${g.slug}`,
+        badge: g.formats?.map(f => f.availabilityLabel).slice(0, 2).join(' · ') || g.tagline
+      }));
+    }
+    return FALLBACK_GAME_SUBLINKS;
+  }
+  return [];
+}
+
+export function SiteHeader({
+  settings,
+  games = []
+}: {
+  settings: CmsSiteSettings | null;
+  games?: CmsGameDoc[];
+}) {
   const [open, setOpen] = useState(false);
-  const [gamesOpen, setGamesOpen] = useState(false);
+  const [openMenuIdx, setOpenMenuIdx] = useState<number | null>(null);
   const pathname = usePathname() || '/';
 
   const siteName = settings?.siteName || 'TRICKS';
   const tagline = settings?.tagline?.trim() || 'Crafting Confident Communicators.';
-  const logoUrl = settings?.logoUrl || BRAND_ASSETS.tricksLogo;
+  const logoUrl =
+    settings?.logoUpload?.supabaseUrl || settings?.logoUpload?.url || settings?.logoUrl || BRAND_ASSETS.tricksLogo;
   const ctaLabel = settings?.headerCtaLabel?.trim() || 'Book a Demo';
   const ctaHref = settings?.headerCtaHref?.trim() || '/book-a-demo';
 
@@ -41,7 +66,7 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
-        setGamesOpen(false);
+        setOpenMenuIdx(null);
       }
     };
     const onResize = () => {
@@ -76,43 +101,56 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
           <div className="nav-links">
             {regularLinks.map((item, idx) => {
               const safeHref = sanitizeHref(item.href, '/');
-              if (safeHref === '/games') {
+              const subLinks = resolveSubLinks(item, games);
+              const isExternal = Boolean(item.openInNewTab) || /^https?:\/\//i.test(safeHref);
+              if (subLinks.length > 0) {
+                const dropdownOpen = openMenuIdx === idx;
                 return (
                   <div
                     key={`${item.label}-${idx}`}
                     className="nav-dropdown-wrap"
-                    onMouseEnter={() => setGamesOpen(true)}
-                    onMouseLeave={() => setGamesOpen(false)}
+                    onMouseEnter={() => setOpenMenuIdx(idx)}
+                    onMouseLeave={() => setOpenMenuIdx(null)}
                   >
                     <Link
                       href={safeHref}
                       className={`nav-link nav-link-has-menu ${isActive(safeHref) ? 'is-active' : ''}`}
-                      aria-expanded={gamesOpen}
-                      onFocus={() => setGamesOpen(true)}
+                      aria-expanded={dropdownOpen}
+                      onFocus={() => setOpenMenuIdx(idx)}
                     >
                       <span>{item.label}</span>
                       <ChevronDown size={15} strokeWidth={2.2} aria-hidden="true" />
                     </Link>
-                    <div className={`nav-dropdown ${gamesOpen ? 'is-open' : ''}`} role="menu" aria-label="TRICKS games">
-                      {GAME_SUBLINKS.map(sub => (
-                        <Link
-                          key={sub.href}
-                          href={sub.href}
-                          role="menuitem"
-                          className="nav-dropdown-item"
-                          onClick={() => setGamesOpen(false)}
-                        >
-                          <span className="nav-dropdown-title">{sub.label}</span>
-                          <span className="nav-dropdown-meta">{sub.badge}</span>
-                        </Link>
-                      ))}
+                    <div
+                      className={`nav-dropdown ${dropdownOpen ? 'is-open' : ''}`}
+                      role="menu"
+                      aria-label={`${item.label} submenu`}
+                    >
+                      {subLinks.map((sub, sIdx) => {
+                        const subHref = sanitizeHref(sub.href, '/');
+                        const subExternal = Boolean(sub.openInNewTab) || /^https?:\/\//i.test(subHref);
+                        return (
+                          <Link
+                            key={`${sub.label}-${sIdx}`}
+                            href={subHref}
+                            target={subExternal ? '_blank' : undefined}
+                            rel={subExternal ? 'noopener noreferrer' : undefined}
+                            role="menuitem"
+                            className="nav-dropdown-item"
+                            onClick={() => setOpenMenuIdx(null)}
+                          >
+                            <span className="nav-dropdown-title">{sub.label}</span>
+                            {sub.badge ? <span className="nav-dropdown-meta">{sub.badge}</span> : null}
+                          </Link>
+                        );
+                      })}
                       <Link
-                        href="/games"
+                        href={safeHref}
                         role="menuitem"
                         className="nav-dropdown-all"
-                        onClick={() => setGamesOpen(false)}
+                        onClick={() => setOpenMenuIdx(null)}
                       >
-                        View all TRICKS games →
+                        View all {item.label.toLowerCase()} →
                       </Link>
                     </div>
                   </div>
@@ -122,6 +160,8 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
                 <Link
                   key={`${item.label}-${idx}`}
                   href={safeHref}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
                   className={`nav-link ${isActive(safeHref) ? 'is-active' : ''}`}
                 >
                   {item.label}
@@ -170,17 +210,30 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
         <div className="nav-drawer-links">
           {regularLinks.map((item, idx) => {
             const safeHref = sanitizeHref(item.href, '/');
+            const subLinks = resolveSubLinks(item, games);
+            const isExternal = Boolean(item.openInNewTab) || /^https?:\/\//i.test(safeHref);
             return (
               <React.Fragment key={`${item.label}-${idx}`}>
-                <Link href={safeHref} className="nav-link" onClick={() => setOpen(false)}>
+                <Link
+                  href={safeHref}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  className="nav-link"
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </Link>
-                {safeHref === '/games' ? (
+                {subLinks.length > 0 ? (
                   <div className="nav-drawer-sublinks">
-                    {GAME_SUBLINKS.map(sub => (
-                      <Link key={sub.href} href={sub.href} className="nav-drawer-sublink" onClick={() => setOpen(false)}>
+                    {subLinks.map((sub, sIdx) => (
+                      <Link
+                        key={`${sub.href}-${sIdx}`}
+                        href={sanitizeHref(sub.href, '/')}
+                        className="nav-drawer-sublink"
+                        onClick={() => setOpen(false)}
+                      >
                         <span>{sub.label}</span>
-                        <span className="nav-drawer-submeta">{sub.badge}</span>
+                        {sub.badge ? <span className="nav-drawer-submeta">{sub.badge}</span> : null}
                       </Link>
                     ))}
                   </div>
@@ -196,10 +249,12 @@ export function SiteHeader({ settings }: { settings: CmsSiteSettings | null }) {
               <span>{ctaLabel}</span>
             </Link>
           ) : null}
-          <a href="/game.html" className="nav-play" onClick={() => setOpen(false)}>
-            <Play size={14} fill="currentColor" aria-hidden="true" />
-            <span>Play Sample Round</span>
-          </a>
+          {gameLink ? (
+            <a href={sanitizeHref(gameLink.href, '/game.html')} className="nav-play" onClick={() => setOpen(false)}>
+              <Play size={14} fill="currentColor" aria-hidden="true" />
+              <span>{gameLink.label}</span>
+            </a>
+          ) : null}
         </div>
       </nav>
     </header>

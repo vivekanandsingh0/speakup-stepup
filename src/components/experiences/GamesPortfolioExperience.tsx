@@ -97,6 +97,7 @@ export function GamesPortfolioExperience({
     block.subheading ||
       'Every TRICKS game preserves its own gameplay mechanic and aesthetic identity while sharing one human-centered studio standard.'
   );
+  const emptySlotHint = typeof block.emptySlotHint === 'string' && block.emptySlotHint.trim() ? block.emptySlotHint.trim() : '';
 
   const items = games && games.length > 0 ? games : FALLBACK_GAMES;
 
@@ -199,8 +200,12 @@ export function GamesPortfolioExperience({
                           <Upload size={24} strokeWidth={1.8} aria-hidden="true" />
                           <span className="tricks-slot-title">{game.title} — Official Product Media Slot</span>
                           <span className="tricks-slot-note">
-                            Upload original {game.title} logo, card artwork, packaging, and gameplay screens in CMS Admin (
-                            <code>/admin/collections/games</code>) — zero placeholder graphics invented.
+                            {emptySlotHint || (
+                              <>
+                                Upload original {game.title} logo, card artwork, packaging, and gameplay screens in CMS Admin (
+                                <code>/admin/collections/games</code>) — zero placeholder graphics invented.
+                              </>
+                            )}
                           </span>
                         </div>
                       </div>

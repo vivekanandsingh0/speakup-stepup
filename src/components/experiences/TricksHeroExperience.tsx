@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import Link from 'next/link';
 import React from 'react';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
+import { resolveCmsMedia } from '@/lib/cms/mediaUrl';
 import type { CmsGameDoc } from '@/lib/cms/queries';
 import { sanitizeHref } from '@/lib/security/sanitize';
 
@@ -27,21 +28,32 @@ export function TricksHeroExperience({
   const secondaryLabel = String(block.secondaryCtaLabel || 'Discover Our Approach');
   const secondaryHref = sanitizeHref(String(block.secondaryCtaHref || '/approach'), '/approach');
 
+  const sentenceBefore = String(block.sentenceBefore || 'I');
+  const sentenceHighlight = String(block.sentenceHighlight || 'read');
+  const sentenceAfter = String(block.sentenceAfter || 'a book yesterday at the library.');
+
+  const backdrop = resolveCmsMedia(block.backdropImg, undefined, BRAND_ASSETS.classroomBackdrop);
+  const situation = resolveCmsMedia(block.situationImg, undefined, BRAND_ASSETS.speakUpSituationCard, 'Speak Up Step Up Situation Card');
+  const verb = resolveCmsMedia(block.verbImg, undefined, BRAND_ASSETS.speakUpVerbCard, 'Speak Up Step Up Verb Card');
+  const mic = resolveCmsMedia(block.micImg, undefined, BRAND_ASSETS.speakUpMic);
+  const mascot = resolveCmsMedia(block.mascotImg, undefined, BRAND_ASSETS.speakUpMascot, 'Student speaking confidently during classroom game play');
+  const box = resolveCmsMedia(block.boxImg, undefined, BRAND_ASSETS.speakUpBox, 'Speak Up Step Up physical card game box and category cards');
+  const digital = resolveCmsMedia(block.digitalImg, undefined, BRAND_ASSETS.speakUpAppScreens, 'Digital companion round and classroom insights interface');
+
   return (
     <section className="tricks-hero" aria-labelledby="tricks-hero-heading">
       <div className="tricks-hero-backdrop" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={BRAND_ASSETS.classroomBackdrop}
+          src={backdrop.src}
           alt=""
-          width={1152}
-          height={864}
+          width={backdrop.width || 1152}
+          height={backdrop.height || 864}
           className="tricks-hero-backdrop-img"
         />
       </div>
 
       <div className="container tricks-hero-grid">
-        {/* Left Editorial Brand & Message */}
         <motion.div
           className="tricks-hero-copy"
           initial={{ opacity: 0, y: 18 }}
@@ -72,7 +84,6 @@ export function TricksHeroExperience({
           </div>
         </motion.div>
 
-        {/* Right Curated Ecosystem Stage */}
         <motion.div
           className="tricks-hero-stage"
           initial={{ opacity: 0, scale: 0.97 }}
@@ -80,7 +91,6 @@ export function TricksHeroExperience({
           transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
           aria-label="TRICKS learning games ecosystem visual"
         >
-          {/* Floating Interactive Card Story (Situation + Verb -> Spoken Sentence) */}
           <motion.div
             className="tricks-stage-cards"
             initial={{ opacity: 0, y: 14 }}
@@ -90,10 +100,10 @@ export function TricksHeroExperience({
             <div className="tricks-stage-card-pair">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={BRAND_ASSETS.speakUpSituationCard}
-                alt="Speak Up Step Up Situation Card"
-                width={1080}
-                height={1456}
+                src={situation.src}
+                alt={situation.alt || 'Situation Card'}
+                width={situation.width || 1080}
+                height={situation.height || 1456}
                 className="tricks-stage-card tricks-stage-card-left"
               />
               <span className="tricks-stage-plus" aria-hidden="true">
@@ -101,39 +111,37 @@ export function TricksHeroExperience({
               </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={BRAND_ASSETS.speakUpVerbCard}
-                alt="Speak Up Step Up Verb Card"
-                width={1080}
-                height={1456}
+                src={verb.src}
+                alt={verb.alt || 'Verb Card'}
+                width={verb.width || 1080}
+                height={verb.height || 1456}
                 className="tricks-stage-card tricks-stage-card-right"
               />
             </div>
 
             <div className="tricks-stage-speech-pill">
               <span className="tricks-stage-sentence">
-                I <mark>read</mark> a book yesterday at the library.
+                {sentenceBefore} <mark>{sentenceHighlight}</mark> {sentenceAfter}
               </span>
               <span className="tricks-stage-mic-badge" aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={BRAND_ASSETS.speakUpMic} alt="" width={1312} height={1199} />
+                <img src={mic.src} alt="" width={mic.width || 1312} height={mic.height || 1199} />
               </span>
             </div>
           </motion.div>
 
-          {/* Speaking Student Participating in Classroom Scene */}
           <div className="tricks-stage-mascot-wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={BRAND_ASSETS.speakUpMascot}
-              alt="Student speaking confidently during classroom game play"
-              width={1312}
-              height={1199}
+              src={mascot.src}
+              alt={mascot.alt || 'Student speaking confidently during classroom game play'}
+              width={mascot.width || 1312}
+              height={mascot.height || 1199}
               fetchPriority="high"
               className="tricks-stage-mascot"
             />
           </div>
 
-          {/* Physical Game Kit Presentation */}
           <motion.div
             className="tricks-stage-box-wrap"
             whileHover={{ y: -4 }}
@@ -141,16 +149,15 @@ export function TricksHeroExperience({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={BRAND_ASSETS.speakUpBox}
-              alt="Speak Up Step Up physical card game box and category cards"
-              width={1423}
-              height={1105}
+              src={box.src}
+              alt={box.alt || 'Physical card game box'}
+              width={box.width || 1423}
+              height={box.height || 1105}
               fetchPriority="high"
               className="tricks-stage-box"
             />
           </motion.div>
 
-          {/* Companion Digital Gameplay Preview Frame */}
           <motion.div
             className="tricks-stage-digital-wrap"
             initial={{ opacity: 0, y: 18 }}
@@ -160,10 +167,10 @@ export function TricksHeroExperience({
             <div className="tricks-stage-digital-frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={BRAND_ASSETS.speakUpAppScreens}
-                alt="Digital companion round and classroom insights interface"
-                width={1600}
-                height={1663}
+                src={digital.src}
+                alt={digital.alt || 'Digital companion interface'}
+                width={digital.width || 1600}
+                height={digital.height || 1663}
                 className="tricks-stage-digital-img"
               />
             </div>

@@ -209,6 +209,18 @@ export interface Page {
   blocks?:
     | (
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             subheading: string;
@@ -218,25 +230,64 @@ export interface Page {
             secondaryCtaHref: string;
             liveRoundLabel?: string | null;
             liveRoundHref?: string | null;
+            sentenceBefore?: string | null;
+            sentenceHighlight?: string | null;
+            sentenceAfter?: string | null;
+            backdropImg?: (number | null) | Media;
+            situationImg?: (number | null) | Media;
+            verbImg?: (number | null) | Media;
+            micImg?: (number | null) | Media;
+            mascotImg?: (number | null) | Media;
+            boxImg?: (number | null) | Media;
+            digitalImg?: (number | null) | Media;
             id?: string | null;
             blockName?: string | null;
             blockType: 'tricksHero';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             subheading: string;
             passiveLabel?: string | null;
+            scrollLabel?: string | null;
+            beforeBadge?: string | null;
             passiveSummary?: string | null;
+            passiveImg?: (number | null) | Media;
             passiveImageUrl?: string | null;
             activeLabel?: string | null;
+            afterBadge?: string | null;
             activeSummary?: string | null;
+            activeImg?: (number | null) | Media;
             activeImageUrl?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'passiveToActive';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             subheading?: string | null;
@@ -245,6 +296,11 @@ export interface Page {
                   stepLabel: string;
                   caption: string;
                   visualKey?: ('challenge' | 'play' | 'interaction' | 'expression' | 'learning') | null;
+                  /**
+                   * Optional custom uploaded image replacing the default stage illustration.
+                   */
+                  stageImg?: (number | null) | Media;
+                  stageImgAlt?: string | null;
                   id?: string | null;
                 }[]
               | null;
@@ -253,26 +309,87 @@ export interface Page {
             blockType: 'learningFlow';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             subheading?: string | null;
+            /**
+             * Text shown inside a Game media slot before original artwork is uploaded.
+             */
+            emptySlotHint?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'gamesPortfolio';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             subheading?: string | null;
+            /**
+             * Customize format tab headlines, copy, and visuals directly in CMS.
+             */
+            formats?:
+              | {
+                  formatKey: 'physical' | 'hybrid' | 'online';
+                  tabLabel: string;
+                  headline: string;
+                  description: string;
+                  primaryImg?: (number | null) | Media;
+                  primaryUrl?: string | null;
+                  primaryAlt?: string | null;
+                  secondaryImg?: (number | null) | Media;
+                  secondaryUrl?: string | null;
+                  secondaryAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'formatEcosystem';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             subheading: string;
+            featuredImg?: (number | null) | Media;
             imageUrl?: string | null;
+            overlayImg?: (number | null) | Media;
+            overlayUrl?: string | null;
             disclosureNote?: string | null;
             concepts?:
               | {
@@ -286,8 +403,21 @@ export interface Page {
             blockType: 'nepRelevance';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
+            subheading?: string | null;
             groups?:
               | {
                   audienceTag: string;
@@ -303,21 +433,189 @@ export interface Page {
             blockType: 'stakeholders';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             institutionEyebrow?: string | null;
             institutionHeading: string;
             institutionBody: string;
             institutionCtaLabel: string;
             institutionCtaHref: string;
+            instImg?: (number | null) | Media;
             individualEyebrow?: string | null;
             individualHeading: string;
             individualBody: string;
             individualCtaLabel: string;
             individualCtaHref: string;
+            indImg?: (number | null) | Media;
             id?: string | null;
             blockName?: string | null;
             blockType: 'dualConversion';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            columns?: ('2' | '3' | '4') | null;
+            cards: {
+              badge?: string | null;
+              title: string;
+              description: string;
+              img?: (number | null) | Media;
+              imgUrl?: string | null;
+              imgAlt?: string | null;
+              linkLabel?: string | null;
+              linkHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardsGrid';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            columns?: ('2' | '3' | '4') | null;
+            items: {
+              img?: (number | null) | Media;
+              imgUrl?: string | null;
+              alt: string;
+              caption?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'galleryShowcase';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            headers: {
+              label: string;
+              id?: string | null;
+            }[];
+            rows: {
+              cells: {
+                value: string;
+                id?: string | null;
+              }[];
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comparisonTable';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            items: {
+              title: string;
+              body: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'accordion';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              note?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'metricsGrid';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             /**
@@ -396,6 +694,18 @@ export interface Page {
             blockType: 'hero';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             stats: {
               value: string;
               label: string;
@@ -406,6 +716,18 @@ export interface Page {
             blockType: 'statsStrip';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             /**
              * Approved YouTube or self-hosted MP4/WebM URL. Leave blank to hide this block on the public site.
@@ -420,6 +742,18 @@ export interface Page {
             blockType: 'video';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading?: string | null;
             background?: ('white' | 'cream' | 'stone' | 'dark') | null;
             content: {
@@ -442,6 +776,18 @@ export interface Page {
             blockType: 'richText';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             eyebrow?: string | null;
             heading: string;
             paragraphs?:
@@ -468,6 +814,18 @@ export interface Page {
             blockType: 'imageText';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             introParagraphs?:
               | {
@@ -475,10 +833,12 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            chartImg?: (number | null) | Media;
             chartImageUrl?: string | null;
             chartImageAlt?: string | null;
             symbolsHeading: string;
             symbolsBody: string;
+            symbolsImg?: (number | null) | Media;
             symbolsImageUrl?: string | null;
             symbolsImageAlt?: string | null;
             tenses: {
@@ -496,8 +856,21 @@ export interface Page {
             blockType: 'tenseShowcase';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             subtitle?: string | null;
+            diagramImg?: (number | null) | Media;
             diagramImageUrl?: string | null;
             diagramImageAlt?: string | null;
             steps: {
@@ -510,6 +883,18 @@ export interface Page {
             blockType: 'howTurnWorks';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             rows: {
               criterion: string;
@@ -523,8 +908,21 @@ export interface Page {
             blockType: 'scoringTable';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             situationsHeading: string;
             situationsBody: string;
+            situationsImg?: (number | null) | Media;
             situationsImageUrl?: string | null;
             situationsImageAlt?: string | null;
             situations?:
@@ -534,6 +932,7 @@ export interface Page {
                 }[]
               | null;
             sentenceTypesHeading: string;
+            sentenceTypesImg?: (number | null) | Media;
             sentenceTypesImageUrl?: string | null;
             sentenceTypesImageAlt?: string | null;
             sentenceTypes?:
@@ -545,6 +944,7 @@ export interface Page {
               | null;
             verbsHeading: string;
             verbsBody: string;
+            verbsImg?: (number | null) | Media;
             verbsImageUrl?: string | null;
             verbsImageAlt?: string | null;
             verbSets?:
@@ -561,6 +961,18 @@ export interface Page {
             blockType: 'cardsShowcase';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             subtitle: string;
             levels: {
@@ -575,6 +987,7 @@ export interface Page {
             }[];
             certificateHeading: string;
             certificateBody: string;
+            certificateImg?: (number | null) | Media;
             certificateImageUrl?: string | null;
             certificateImageAlt?: string | null;
             id?: string | null;
@@ -582,6 +995,18 @@ export interface Page {
             blockType: 'stepsProgression';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             subtitle?: string | null;
             background?: ('white' | 'cream' | 'stone') | null;
@@ -601,6 +1026,18 @@ export interface Page {
             blockType: 'featureGrid';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             offer: number | Offer;
             includeInlineSignupForm?: boolean | null;
             id?: string | null;
@@ -608,6 +1045,18 @@ export interface Page {
             blockType: 'offerBanner';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             body: string;
             buttonLabel: string;
@@ -619,9 +1068,21 @@ export interface Page {
             blockType: 'ctaBanner';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             /**
-             * Leave empty to show all FAQs or enter page slug (e.g. resources, how-to-play).
+             * Leave empty to show all FAQs or enter page slug (e.g. resources).
              */
             pageFilter?: string | null;
             id?: string | null;
@@ -629,6 +1090,18 @@ export interface Page {
             blockType: 'faqList';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             subtitle?: string | null;
             id?: string | null;
@@ -636,6 +1109,18 @@ export interface Page {
             blockType: 'testimonials';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             subtitle?: string | null;
             id?: string | null;
@@ -643,6 +1128,18 @@ export interface Page {
             blockType: 'resourceList';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             formType: 'demo' | 'general' | 'game_waitlist';
             heading: string;
             subheading?: string | null;
@@ -652,6 +1149,18 @@ export interface Page {
             blockType: 'formBlock';
           }
         | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
             heading: string;
             body?: string | null;
             id?: string | null;
@@ -766,6 +1275,8 @@ export interface Offer {
   createdAt: string;
 }
 /**
+ * Manage existing and new TRICKS games. Configure media, formats, highlights, SEO, or compose full custom landing page sections.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "games".
  */
@@ -779,12 +1290,14 @@ export interface Game {
   sortOrder: number;
   published?: boolean | null;
   status: 'available' | 'partial' | 'coming_soon';
-  tagline: string;
-  shortSummary: string;
   /**
-   * Product-specific accent color (never recolors the TRICKS parent header).
+   * Product accent hex (#RRGGBB). Does not alter TRICKS header.
    */
   accentHex?: string | null;
+  tagline: string;
+  shortSummary: string;
+  ctaLabel: string;
+  ctaHref: string;
   productLogo?: (number | null) | Media;
   productLogoFallbackUrl?: string | null;
   productLogoAlt?: string | null;
@@ -794,6 +1307,18 @@ export interface Game {
   showcaseImage?: (number | null) | Media;
   showcaseFallbackUrl?: string | null;
   showcaseAlt?: string | null;
+  /**
+   * Additional product photos, card spreads, or verified gameplay screenshots.
+   */
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        fallbackUrl?: string | null;
+        alt: string;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   formats?:
     | {
         formatType: 'physical' | 'hybrid' | 'online';
@@ -812,19 +1337,979 @@ export interface Game {
       }[]
     | null;
   /**
-   * Additional real product photos, card spreads, or verified gameplay screenshots.
+   * Optional extra blocks rendered on /games/[slug]. Build bespoke galleries, videos, FAQs, comparison tables, or CTAs directly inside this game.
    */
-  gallery?:
-    | {
-        image?: (number | null) | Media;
-        fallbackUrl?: string | null;
-        alt: string;
-        caption?: string | null;
-        id?: string | null;
-      }[]
+  sections?:
+    | (
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading: string;
+            primaryCtaLabel: string;
+            primaryCtaHref: string;
+            secondaryCtaLabel: string;
+            secondaryCtaHref: string;
+            liveRoundLabel?: string | null;
+            liveRoundHref?: string | null;
+            sentenceBefore?: string | null;
+            sentenceHighlight?: string | null;
+            sentenceAfter?: string | null;
+            backdropImg?: (number | null) | Media;
+            situationImg?: (number | null) | Media;
+            verbImg?: (number | null) | Media;
+            micImg?: (number | null) | Media;
+            mascotImg?: (number | null) | Media;
+            boxImg?: (number | null) | Media;
+            digitalImg?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tricksHero';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading: string;
+            passiveLabel?: string | null;
+            scrollLabel?: string | null;
+            beforeBadge?: string | null;
+            passiveSummary?: string | null;
+            passiveImg?: (number | null) | Media;
+            passiveImageUrl?: string | null;
+            activeLabel?: string | null;
+            afterBadge?: string | null;
+            activeSummary?: string | null;
+            activeImg?: (number | null) | Media;
+            activeImageUrl?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'passiveToActive';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            stages?:
+              | {
+                  stepLabel: string;
+                  caption: string;
+                  visualKey?: ('challenge' | 'play' | 'interaction' | 'expression' | 'learning') | null;
+                  /**
+                   * Optional custom uploaded image replacing the default stage illustration.
+                   */
+                  stageImg?: (number | null) | Media;
+                  stageImgAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'learningFlow';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            /**
+             * Text shown inside a Game media slot before original artwork is uploaded.
+             */
+            emptySlotHint?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gamesPortfolio';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            /**
+             * Customize format tab headlines, copy, and visuals directly in CMS.
+             */
+            formats?:
+              | {
+                  formatKey: 'physical' | 'hybrid' | 'online';
+                  tabLabel: string;
+                  headline: string;
+                  description: string;
+                  primaryImg?: (number | null) | Media;
+                  primaryUrl?: string | null;
+                  primaryAlt?: string | null;
+                  secondaryImg?: (number | null) | Media;
+                  secondaryUrl?: string | null;
+                  secondaryAlt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formatEcosystem';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading: string;
+            featuredImg?: (number | null) | Media;
+            imageUrl?: string | null;
+            overlayImg?: (number | null) | Media;
+            overlayUrl?: string | null;
+            disclosureNote?: string | null;
+            concepts?:
+              | {
+                  title: string;
+                  summary: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'nepRelevance';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            groups?:
+              | {
+                  audienceTag: string;
+                  roles: string;
+                  headline: string;
+                  ctaLabel: string;
+                  ctaHref: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'stakeholders';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            institutionEyebrow?: string | null;
+            institutionHeading: string;
+            institutionBody: string;
+            institutionCtaLabel: string;
+            institutionCtaHref: string;
+            instImg?: (number | null) | Media;
+            individualEyebrow?: string | null;
+            individualHeading: string;
+            individualBody: string;
+            individualCtaLabel: string;
+            individualCtaHref: string;
+            indImg?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'dualConversion';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            columns?: ('2' | '3' | '4') | null;
+            cards: {
+              badge?: string | null;
+              title: string;
+              description: string;
+              img?: (number | null) | Media;
+              imgUrl?: string | null;
+              imgAlt?: string | null;
+              linkLabel?: string | null;
+              linkHref?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardsGrid';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            columns?: ('2' | '3' | '4') | null;
+            items: {
+              img?: (number | null) | Media;
+              imgUrl?: string | null;
+              alt: string;
+              caption?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'galleryShowcase';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            headers: {
+              label: string;
+              id?: string | null;
+            }[];
+            rows: {
+              cells: {
+                value: string;
+                id?: string | null;
+              }[];
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comparisonTable';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            items: {
+              title: string;
+              body: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'accordion';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            subheading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              note?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'metricsGrid';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            /**
+             * Exact phrase inside Heading to underline with the gold brush stroke.
+             */
+            headingHighlight?: string | null;
+            subheading: string;
+            highlights?:
+              | {
+                  icon?: ('target' | 'layers' | 'classroom') | null;
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            primaryCtaLabel: string;
+            primaryCtaSublabel?: string | null;
+            primaryCtaHref: string;
+            secondaryCtaLabel?: string | null;
+            secondaryCtaSublabel?: string | null;
+            secondaryCtaHref?: string | null;
+            secondaryDownloadName?: string | null;
+            primaryImage?: (number | null) | Media;
+            primaryImageFallbackUrl?: string | null;
+            primaryImageAlt?: string | null;
+            secondaryImage?: (number | null) | Media;
+            secondaryImageFallbackUrl?: string | null;
+            secondaryImageAlt?: string | null;
+            /**
+             * Render the floating card-equation, spoken sentence pill, and 5-step pathway over the hero visual.
+             */
+            showShowcase?: boolean | null;
+            showcaseCardsImage?: (number | null) | Media;
+            showcaseCardsImageFallbackUrl?: string | null;
+            showcaseCardsImageAlt?: string | null;
+            showcaseSituationTag?: string | null;
+            showcaseSituationText?: string | null;
+            showcaseVerbTag?: string | null;
+            showcaseVerbWord?: string | null;
+            showcaseSentenceBefore?: string | null;
+            showcaseSentenceHighlight?: string | null;
+            showcaseSentenceAfter?: string | null;
+            showcaseSteps?:
+              | {
+                  number: string;
+                  label: string;
+                  tone?: ('teal' | 'green' | 'gold' | 'orange' | 'purple') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Interactive sample card rounds shown in the Hero playable loop.
+             */
+            showcaseRounds?:
+              | {
+                  tenseLabel: string;
+                  situationTag?: string | null;
+                  situationBadge?: string | null;
+                  situationText: string;
+                  scene?: ('library' | 'morning' | 'school' | 'classroom') | null;
+                  verbTag?: string | null;
+                  verbWord: string;
+                  sentenceBefore: string;
+                  correctVerb: string;
+                  /**
+                   * Comma-separated tense options (e.g. "read, reads, will read").
+                   */
+                  verbOptions: string;
+                  sentenceAfter: string;
+                  hint?: string | null;
+                  stepNumber?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            stats: {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statsStrip';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            /**
+             * Approved YouTube or self-hosted MP4/WebM URL. Leave blank to hide this block on the public site.
+             */
+            videoUrl?: string | null;
+            posterImage?: (number | null) | Media;
+            posterFallbackUrl?: string | null;
+            caption?: string | null;
+            transcript?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'video';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading?: string | null;
+            background?: ('white' | 'cream' | 'stone' | 'dark') | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            eyebrow?: string | null;
+            heading: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            bullets?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            imageFallbackUrl?: string | null;
+            imageAlt?: string | null;
+            imagePosition?: ('left' | 'right') | null;
+            theme?: ('light' | 'dark' | 'cream') | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageText';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            introParagraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            chartImg?: (number | null) | Media;
+            chartImageUrl?: string | null;
+            chartImageAlt?: string | null;
+            symbolsHeading: string;
+            symbolsBody: string;
+            symbolsImg?: (number | null) | Media;
+            symbolsImageUrl?: string | null;
+            symbolsImageAlt?: string | null;
+            tenses: {
+              number: string;
+              name: string;
+              time: 'Past' | 'Present' | 'Future' | 'Mood';
+              aspect: string;
+              symbolDescription: string;
+              formula: string;
+              example: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tenseShowcase';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            subtitle?: string | null;
+            diagramImg?: (number | null) | Media;
+            diagramImageUrl?: string | null;
+            diagramImageAlt?: string | null;
+            steps: {
+              title: string;
+              description: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'howTurnWorks';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            rows: {
+              criterion: string;
+              points: number;
+              id?: string | null;
+            }[];
+            calloutTitle: string;
+            calloutBody: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scoringTable';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            situationsHeading: string;
+            situationsBody: string;
+            situationsImg?: (number | null) | Media;
+            situationsImageUrl?: string | null;
+            situationsImageAlt?: string | null;
+            situations?:
+              | {
+                  name: string;
+                  id?: string | null;
+                }[]
+              | null;
+            sentenceTypesHeading: string;
+            sentenceTypesImg?: (number | null) | Media;
+            sentenceTypesImageUrl?: string | null;
+            sentenceTypesImageAlt?: string | null;
+            sentenceTypes?:
+              | {
+                  title: string;
+                  example: string;
+                  id?: string | null;
+                }[]
+              | null;
+            verbsHeading: string;
+            verbsBody: string;
+            verbsImg?: (number | null) | Media;
+            verbsImageUrl?: string | null;
+            verbsImageAlt?: string | null;
+            verbSets?:
+              | {
+                  setNumber: string;
+                  theme: string;
+                  examples: string;
+                  highlight?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardsShowcase';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            subtitle: string;
+            levels: {
+              number: number;
+              name: string;
+              motto: string;
+              color: string;
+              heightPx: number;
+              detail: string;
+              canDoStatement?: string | null;
+              id?: string | null;
+            }[];
+            certificateHeading: string;
+            certificateBody: string;
+            certificateImg?: (number | null) | Media;
+            certificateImageUrl?: string | null;
+            certificateImageAlt?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'stepsProgression';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            subtitle?: string | null;
+            background?: ('white' | 'cream' | 'stone') | null;
+            styleVariant?: ('bordered' | 'accentLeft' | 'institution') | null;
+            items: {
+              title: string;
+              description: string;
+              id?: string | null;
+            }[];
+            ctaCardEyebrow?: string | null;
+            ctaCardHeading?: string | null;
+            ctaCardBody?: string | null;
+            ctaCardButtonLabel?: string | null;
+            ctaCardButtonHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featureGrid';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            offer: number | Offer;
+            includeInlineSignupForm?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'offerBanner';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            body: string;
+            buttonLabel: string;
+            buttonHref: string;
+            downloadName?: string | null;
+            variant?: ('gold' | 'dark' | 'brown') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBanner';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            /**
+             * Leave empty to show all FAQs or enter page slug (e.g. resources).
+             */
+            pageFilter?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqList';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            subtitle?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonials';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            subtitle?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'resourceList';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            formType: 'demo' | 'general' | 'game_waitlist';
+            heading: string;
+            subheading?: string | null;
+            submitLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            /**
+             * Optional visibility, deep-link anchor ID, background theme, and spacing overrides.
+             */
+            sectionStyle?: {
+              /**
+               * Optional HTML id for #anchor links (e.g. formats, kit).
+               */
+              anchorId?: string | null;
+              bgTheme?: ('inherit' | 'ivory' | 'white' | 'navy' | 'cream') | null;
+              padding?: ('default' | 'compact' | 'large') | null;
+              hideSection?: boolean | null;
+            };
+            heading: string;
+            body?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCard';
+          }
+      )[]
     | null;
-  ctaLabel: string;
-  ctaHref: string;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -1241,6 +2726,14 @@ export interface PagesSelect<T extends boolean = true> {
         tricksHero?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               subheading?: T;
@@ -1250,20 +2743,43 @@ export interface PagesSelect<T extends boolean = true> {
               secondaryCtaHref?: T;
               liveRoundLabel?: T;
               liveRoundHref?: T;
+              sentenceBefore?: T;
+              sentenceHighlight?: T;
+              sentenceAfter?: T;
+              backdropImg?: T;
+              situationImg?: T;
+              verbImg?: T;
+              micImg?: T;
+              mascotImg?: T;
+              boxImg?: T;
+              digitalImg?: T;
               id?: T;
               blockName?: T;
             };
         passiveToActive?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               subheading?: T;
               passiveLabel?: T;
+              scrollLabel?: T;
+              beforeBadge?: T;
               passiveSummary?: T;
+              passiveImg?: T;
               passiveImageUrl?: T;
               activeLabel?: T;
+              afterBadge?: T;
               activeSummary?: T;
+              activeImg?: T;
               activeImageUrl?: T;
               id?: T;
               blockName?: T;
@@ -1271,6 +2787,14 @@ export interface PagesSelect<T extends boolean = true> {
         learningFlow?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               subheading?: T;
@@ -1280,6 +2804,8 @@ export interface PagesSelect<T extends boolean = true> {
                     stepLabel?: T;
                     caption?: T;
                     visualKey?: T;
+                    stageImg?: T;
+                    stageImgAlt?: T;
                     id?: T;
                   };
               id?: T;
@@ -1288,28 +2814,71 @@ export interface PagesSelect<T extends boolean = true> {
         gamesPortfolio?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               subheading?: T;
+              emptySlotHint?: T;
               id?: T;
               blockName?: T;
             };
         formatEcosystem?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               subheading?: T;
+              formats?:
+                | T
+                | {
+                    formatKey?: T;
+                    tabLabel?: T;
+                    headline?: T;
+                    description?: T;
+                    primaryImg?: T;
+                    primaryUrl?: T;
+                    primaryAlt?: T;
+                    secondaryImg?: T;
+                    secondaryUrl?: T;
+                    secondaryAlt?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
         nepRelevance?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               subheading?: T;
+              featuredImg?: T;
               imageUrl?: T;
+              overlayImg?: T;
+              overlayUrl?: T;
               disclosureNote?: T;
               concepts?:
                 | T
@@ -1324,8 +2893,17 @@ export interface PagesSelect<T extends boolean = true> {
         stakeholders?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
+              subheading?: T;
               groups?:
                 | T
                 | {
@@ -1342,22 +2920,181 @@ export interface PagesSelect<T extends boolean = true> {
         dualConversion?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               institutionEyebrow?: T;
               institutionHeading?: T;
               institutionBody?: T;
               institutionCtaLabel?: T;
               institutionCtaHref?: T;
+              instImg?: T;
               individualEyebrow?: T;
               individualHeading?: T;
               individualBody?: T;
               individualCtaLabel?: T;
               individualCtaHref?: T;
+              indImg?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cardsGrid?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              columns?: T;
+              cards?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    img?: T;
+                    imgUrl?: T;
+                    imgAlt?: T;
+                    linkLabel?: T;
+                    linkHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        galleryShowcase?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              columns?: T;
+              items?:
+                | T
+                | {
+                    img?: T;
+                    imgUrl?: T;
+                    alt?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        comparisonTable?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              headers?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    cells?:
+                      | T
+                      | {
+                          value?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        accordion?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    body?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        metricsGrid?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
         hero?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               headingHighlight?: T;
@@ -1425,6 +3162,14 @@ export interface PagesSelect<T extends boolean = true> {
         statsStrip?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               stats?:
                 | T
                 | {
@@ -1438,6 +3183,14 @@ export interface PagesSelect<T extends boolean = true> {
         video?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               videoUrl?: T;
               posterImage?: T;
@@ -1450,6 +3203,14 @@ export interface PagesSelect<T extends boolean = true> {
         richText?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               background?: T;
               content?: T;
@@ -1459,6 +3220,14 @@ export interface PagesSelect<T extends boolean = true> {
         imageText?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               eyebrow?: T;
               heading?: T;
               paragraphs?:
@@ -1486,6 +3255,14 @@ export interface PagesSelect<T extends boolean = true> {
         tenseShowcase?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               introParagraphs?:
                 | T
@@ -1493,10 +3270,12 @@ export interface PagesSelect<T extends boolean = true> {
                     text?: T;
                     id?: T;
                   };
+              chartImg?: T;
               chartImageUrl?: T;
               chartImageAlt?: T;
               symbolsHeading?: T;
               symbolsBody?: T;
+              symbolsImg?: T;
               symbolsImageUrl?: T;
               symbolsImageAlt?: T;
               tenses?:
@@ -1517,8 +3296,17 @@ export interface PagesSelect<T extends boolean = true> {
         howTurnWorks?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               subtitle?: T;
+              diagramImg?: T;
               diagramImageUrl?: T;
               diagramImageAlt?: T;
               steps?:
@@ -1534,6 +3322,14 @@ export interface PagesSelect<T extends boolean = true> {
         scoringTable?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               rows?:
                 | T
@@ -1550,8 +3346,17 @@ export interface PagesSelect<T extends boolean = true> {
         cardsShowcase?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               situationsHeading?: T;
               situationsBody?: T;
+              situationsImg?: T;
               situationsImageUrl?: T;
               situationsImageAlt?: T;
               situations?:
@@ -1561,6 +3366,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               sentenceTypesHeading?: T;
+              sentenceTypesImg?: T;
               sentenceTypesImageUrl?: T;
               sentenceTypesImageAlt?: T;
               sentenceTypes?:
@@ -1572,6 +3378,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               verbsHeading?: T;
               verbsBody?: T;
+              verbsImg?: T;
               verbsImageUrl?: T;
               verbsImageAlt?: T;
               verbSets?:
@@ -1589,6 +3396,14 @@ export interface PagesSelect<T extends boolean = true> {
         stepsProgression?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               subtitle?: T;
               levels?:
@@ -1605,6 +3420,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               certificateHeading?: T;
               certificateBody?: T;
+              certificateImg?: T;
               certificateImageUrl?: T;
               certificateImageAlt?: T;
               id?: T;
@@ -1613,6 +3429,14 @@ export interface PagesSelect<T extends boolean = true> {
         featureGrid?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               subtitle?: T;
               background?: T;
@@ -1635,6 +3459,14 @@ export interface PagesSelect<T extends boolean = true> {
         offerBanner?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               offer?: T;
               includeInlineSignupForm?: T;
               id?: T;
@@ -1643,6 +3475,14 @@ export interface PagesSelect<T extends boolean = true> {
         ctaBanner?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               body?: T;
               buttonLabel?: T;
@@ -1655,6 +3495,14 @@ export interface PagesSelect<T extends boolean = true> {
         faqList?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               pageFilter?: T;
               id?: T;
@@ -1663,6 +3511,14 @@ export interface PagesSelect<T extends boolean = true> {
         testimonials?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               subtitle?: T;
               id?: T;
@@ -1671,6 +3527,14 @@ export interface PagesSelect<T extends boolean = true> {
         resourceList?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               subtitle?: T;
               id?: T;
@@ -1679,6 +3543,14 @@ export interface PagesSelect<T extends boolean = true> {
         formBlock?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               formType?: T;
               heading?: T;
               subheading?: T;
@@ -1689,6 +3561,14 @@ export interface PagesSelect<T extends boolean = true> {
         contactCard?:
           | T
           | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
               heading?: T;
               body?: T;
               id?: T;
@@ -1716,9 +3596,11 @@ export interface GamesSelect<T extends boolean = true> {
   sortOrder?: T;
   published?: T;
   status?: T;
+  accentHex?: T;
   tagline?: T;
   shortSummary?: T;
-  accentHex?: T;
+  ctaLabel?: T;
+  ctaHref?: T;
   productLogo?: T;
   productLogoFallbackUrl?: T;
   productLogoAlt?: T;
@@ -1728,6 +3610,15 @@ export interface GamesSelect<T extends boolean = true> {
   showcaseImage?: T;
   showcaseFallbackUrl?: T;
   showcaseAlt?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        fallbackUrl?: T;
+        alt?: T;
+        caption?: T;
+        id?: T;
+      };
   formats?:
     | T
     | {
@@ -1745,17 +3636,868 @@ export interface GamesSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
-  gallery?:
+  sections?:
     | T
     | {
-        image?: T;
-        fallbackUrl?: T;
-        alt?: T;
-        caption?: T;
-        id?: T;
+        tricksHero?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              primaryCtaLabel?: T;
+              primaryCtaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaHref?: T;
+              liveRoundLabel?: T;
+              liveRoundHref?: T;
+              sentenceBefore?: T;
+              sentenceHighlight?: T;
+              sentenceAfter?: T;
+              backdropImg?: T;
+              situationImg?: T;
+              verbImg?: T;
+              micImg?: T;
+              mascotImg?: T;
+              boxImg?: T;
+              digitalImg?: T;
+              id?: T;
+              blockName?: T;
+            };
+        passiveToActive?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              passiveLabel?: T;
+              scrollLabel?: T;
+              beforeBadge?: T;
+              passiveSummary?: T;
+              passiveImg?: T;
+              passiveImageUrl?: T;
+              activeLabel?: T;
+              afterBadge?: T;
+              activeSummary?: T;
+              activeImg?: T;
+              activeImageUrl?: T;
+              id?: T;
+              blockName?: T;
+            };
+        learningFlow?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              stages?:
+                | T
+                | {
+                    stepLabel?: T;
+                    caption?: T;
+                    visualKey?: T;
+                    stageImg?: T;
+                    stageImgAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        gamesPortfolio?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              emptySlotHint?: T;
+              id?: T;
+              blockName?: T;
+            };
+        formatEcosystem?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              formats?:
+                | T
+                | {
+                    formatKey?: T;
+                    tabLabel?: T;
+                    headline?: T;
+                    description?: T;
+                    primaryImg?: T;
+                    primaryUrl?: T;
+                    primaryAlt?: T;
+                    secondaryImg?: T;
+                    secondaryUrl?: T;
+                    secondaryAlt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        nepRelevance?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              featuredImg?: T;
+              imageUrl?: T;
+              overlayImg?: T;
+              overlayUrl?: T;
+              disclosureNote?: T;
+              concepts?:
+                | T
+                | {
+                    title?: T;
+                    summary?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        stakeholders?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              groups?:
+                | T
+                | {
+                    audienceTag?: T;
+                    roles?: T;
+                    headline?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        dualConversion?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              institutionEyebrow?: T;
+              institutionHeading?: T;
+              institutionBody?: T;
+              institutionCtaLabel?: T;
+              institutionCtaHref?: T;
+              instImg?: T;
+              individualEyebrow?: T;
+              individualHeading?: T;
+              individualBody?: T;
+              individualCtaLabel?: T;
+              individualCtaHref?: T;
+              indImg?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cardsGrid?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              columns?: T;
+              cards?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    description?: T;
+                    img?: T;
+                    imgUrl?: T;
+                    imgAlt?: T;
+                    linkLabel?: T;
+                    linkHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        galleryShowcase?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              columns?: T;
+              items?:
+                | T
+                | {
+                    img?: T;
+                    imgUrl?: T;
+                    alt?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        comparisonTable?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              headers?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    cells?:
+                      | T
+                      | {
+                          value?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        accordion?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    body?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        metricsGrid?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        hero?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              headingHighlight?: T;
+              subheading?: T;
+              highlights?:
+                | T
+                | {
+                    icon?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              primaryCtaLabel?: T;
+              primaryCtaSublabel?: T;
+              primaryCtaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaSublabel?: T;
+              secondaryCtaHref?: T;
+              secondaryDownloadName?: T;
+              primaryImage?: T;
+              primaryImageFallbackUrl?: T;
+              primaryImageAlt?: T;
+              secondaryImage?: T;
+              secondaryImageFallbackUrl?: T;
+              secondaryImageAlt?: T;
+              showShowcase?: T;
+              showcaseCardsImage?: T;
+              showcaseCardsImageFallbackUrl?: T;
+              showcaseCardsImageAlt?: T;
+              showcaseSituationTag?: T;
+              showcaseSituationText?: T;
+              showcaseVerbTag?: T;
+              showcaseVerbWord?: T;
+              showcaseSentenceBefore?: T;
+              showcaseSentenceHighlight?: T;
+              showcaseSentenceAfter?: T;
+              showcaseSteps?:
+                | T
+                | {
+                    number?: T;
+                    label?: T;
+                    tone?: T;
+                    id?: T;
+                  };
+              showcaseRounds?:
+                | T
+                | {
+                    tenseLabel?: T;
+                    situationTag?: T;
+                    situationBadge?: T;
+                    situationText?: T;
+                    scene?: T;
+                    verbTag?: T;
+                    verbWord?: T;
+                    sentenceBefore?: T;
+                    correctVerb?: T;
+                    verbOptions?: T;
+                    sentenceAfter?: T;
+                    hint?: T;
+                    stepNumber?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statsStrip?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              stats?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        video?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              videoUrl?: T;
+              posterImage?: T;
+              posterFallbackUrl?: T;
+              caption?: T;
+              transcript?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              background?: T;
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageText?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              imageFallbackUrl?: T;
+              imageAlt?: T;
+              imagePosition?: T;
+              theme?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        tenseShowcase?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              introParagraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              chartImg?: T;
+              chartImageUrl?: T;
+              chartImageAlt?: T;
+              symbolsHeading?: T;
+              symbolsBody?: T;
+              symbolsImg?: T;
+              symbolsImageUrl?: T;
+              symbolsImageAlt?: T;
+              tenses?:
+                | T
+                | {
+                    number?: T;
+                    name?: T;
+                    time?: T;
+                    aspect?: T;
+                    symbolDescription?: T;
+                    formula?: T;
+                    example?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        howTurnWorks?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              subtitle?: T;
+              diagramImg?: T;
+              diagramImageUrl?: T;
+              diagramImageAlt?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        scoringTable?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              rows?:
+                | T
+                | {
+                    criterion?: T;
+                    points?: T;
+                    id?: T;
+                  };
+              calloutTitle?: T;
+              calloutBody?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cardsShowcase?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              situationsHeading?: T;
+              situationsBody?: T;
+              situationsImg?: T;
+              situationsImageUrl?: T;
+              situationsImageAlt?: T;
+              situations?:
+                | T
+                | {
+                    name?: T;
+                    id?: T;
+                  };
+              sentenceTypesHeading?: T;
+              sentenceTypesImg?: T;
+              sentenceTypesImageUrl?: T;
+              sentenceTypesImageAlt?: T;
+              sentenceTypes?:
+                | T
+                | {
+                    title?: T;
+                    example?: T;
+                    id?: T;
+                  };
+              verbsHeading?: T;
+              verbsBody?: T;
+              verbsImg?: T;
+              verbsImageUrl?: T;
+              verbsImageAlt?: T;
+              verbSets?:
+                | T
+                | {
+                    setNumber?: T;
+                    theme?: T;
+                    examples?: T;
+                    highlight?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        stepsProgression?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              subtitle?: T;
+              levels?:
+                | T
+                | {
+                    number?: T;
+                    name?: T;
+                    motto?: T;
+                    color?: T;
+                    heightPx?: T;
+                    detail?: T;
+                    canDoStatement?: T;
+                    id?: T;
+                  };
+              certificateHeading?: T;
+              certificateBody?: T;
+              certificateImg?: T;
+              certificateImageUrl?: T;
+              certificateImageAlt?: T;
+              id?: T;
+              blockName?: T;
+            };
+        featureGrid?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              subtitle?: T;
+              background?: T;
+              styleVariant?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              ctaCardEyebrow?: T;
+              ctaCardHeading?: T;
+              ctaCardBody?: T;
+              ctaCardButtonLabel?: T;
+              ctaCardButtonHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        offerBanner?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              offer?: T;
+              includeInlineSignupForm?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ctaBanner?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              body?: T;
+              buttonLabel?: T;
+              buttonHref?: T;
+              downloadName?: T;
+              variant?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqList?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              pageFilter?: T;
+              id?: T;
+              blockName?: T;
+            };
+        testimonials?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              subtitle?: T;
+              id?: T;
+              blockName?: T;
+            };
+        resourceList?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              subtitle?: T;
+              id?: T;
+              blockName?: T;
+            };
+        formBlock?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              formType?: T;
+              heading?: T;
+              subheading?: T;
+              submitLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCard?:
+          | T
+          | {
+              sectionStyle?:
+                | T
+                | {
+                    anchorId?: T;
+                    bgTheme?: T;
+                    padding?: T;
+                    hideSection?: T;
+                  };
+              heading?: T;
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
-  ctaLabel?: T;
-  ctaHref?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2042,6 +4784,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Control global brand logos, announcement banner, navigation menus & dropdowns, footer, theme palette, form labels/options, Thank-You/404 copy, and SEO defaults.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -2049,14 +4793,60 @@ export interface SiteSetting {
   id: number;
   siteName: string;
   tagline?: string | null;
+  /**
+   * Primary header brand logo (Media Library upload overrides URL below).
+   */
+  logoUpload?: (number | null) | Media;
+  /**
+   * Bundled logo path fallback.
+   */
   logoUrl?: string | null;
+  /**
+   * Footer brand logo upload (overrides URL below).
+   */
+  partnerLogoUpload?: (number | null) | Media;
   partnerLogoUrl?: string | null;
   partnerLogoAlt?: string | null;
+  /**
+   * Default social sharing image (1200×630) when a page does not define one.
+   */
+  defaultOgImageUpload?: (number | null) | Media;
+  defaultOgImageUrl?: string | null;
+  /**
+   * Enable or pause the top announcement bar across the website.
+   */
+  showAnnouncementBar?: boolean | null;
+  /**
+   * Optional evergreen announcement text shown when no timed Offer targets the top bar.
+   */
+  announcementFallbackText?: string | null;
+  announcementFallbackLinkLabel?: string | null;
+  announcementFallbackHref?: string | null;
+  /**
+   * Top navigation items. Add Sub-Links to turn any link into a dropdown menu.
+   */
   headerLinks?:
     | {
         label: string;
         href: string;
         isGameLink?: boolean | null;
+        openInNewTab?: boolean | null;
+        /**
+         * Automatically list all published Games inside this item’s dropdown menu.
+         */
+        autoPopulateGamesDropdown?: boolean | null;
+        /**
+         * Manual dropdown menu links (shown unless Auto-Populate Games is enabled with no manual override).
+         */
+        subLinks?:
+          | {
+              label: string;
+              href: string;
+              badge?: string | null;
+              openInNewTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -2066,6 +4856,7 @@ export interface SiteSetting {
     | {
         label: string;
         href: string;
+        openInNewTab?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -2077,6 +4868,105 @@ export interface SiteSetting {
       }[]
     | null;
   copyrightText?: string | null;
+  /**
+   * Show quick Call / WhatsApp / CTA bar at the bottom on small mobile screens.
+   */
+  mobileStickyBarEnabled?: boolean | null;
+  mobileCallLabel?: string | null;
+  mobileWhatsappLabel?: string | null;
+  mobilePrimaryCtaLabel?: string | null;
+  mobilePrimaryCtaHref?: string | null;
+  /**
+   * Customize safe TRICKS design tokens (hex #RRGGBB). Accessible foreground contrast is applied automatically.
+   */
+  theme?: {
+    brandNavy?: string | null;
+    brandNavySecondary?: string | null;
+    brandYellow?: string | null;
+    brandOrange?: string | null;
+    backgroundPrimary?: string | null;
+    surfaceNeutral?: string | null;
+    buttonStyle?: ('pill' | 'rounded' | 'soft') | null;
+    sectionSpacing?: ('airy' | 'balanced' | 'compact') | null;
+  };
+  /**
+   * Customize field labels, dropdown options (city/institution/learner ranges), and form defaults — all mapped cleanly to HubSpot CRM.
+   */
+  formsConfig?: {
+    contactNameLabel?: string | null;
+    phoneLabel?: string | null;
+    emailLabel?: string | null;
+    institutionNameLabel?: string | null;
+    institutionTypeLabel?: string | null;
+    designationLabel?: string | null;
+    cityLabel?: string | null;
+    stateLabel?: string | null;
+    messageLabel?: string | null;
+    demoOptionalSummary?: string | null;
+    /**
+     * Leave empty to use default School / College / Coaching / Corporate / Other options.
+     */
+    institutionTypeOptions?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Leave empty to use default Principal / Director / HOD / Trainer / Administrator options.
+     */
+    designationOptions?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Leave empty to use default 1-50, 51-200, 201-500, 500+ ranges.
+     */
+    expectedLearnersOptions?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    preferredMethodOptions?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    preferredTimeOptions?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Optional comma- or newline-separated regions list (leave empty for all 37 Indian States & UTs).
+     */
+    customStatesCsv?: string | null;
+  };
+  enquirySuccessSla: string;
+  consentNoticeVersion?: string | null;
+  consentNoticeText?: string | null;
+  thankYouEyebrow?: string | null;
+  thankYouHeading?: string | null;
+  thankYouHelpHeading?: string | null;
+  thankYouBackLabel?: string | null;
+  thankYouSecondaryLabel?: string | null;
+  thankYouSecondaryHref?: string | null;
+  notFoundEyebrow?: string | null;
+  notFoundHeading?: string | null;
+  notFoundBody?: string | null;
+  notFoundPrimaryLabel?: string | null;
+  notFoundPrimaryHref?: string | null;
+  notFoundSecondaryLabel?: string | null;
+  notFoundSecondaryHref?: string | null;
   contactPersonTitle?: string | null;
   contactEmail: string;
   contactPhone: string;
@@ -2086,14 +4976,17 @@ export interface SiteSetting {
   locationText?: string | null;
   linkedinUrl?: string | null;
   youtubeUrl?: string | null;
+  socialLinks?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
   defaultSeoTitle?: string | null;
   defaultSeoDescription?: string | null;
-  defaultOgImageUrl?: string | null;
   plausibleDomain?: string | null;
   notificationEmails?: string | null;
-  enquirySuccessSla: string;
-  consentNoticeVersion?: string | null;
-  consentNoticeText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2104,15 +4997,34 @@ export interface SiteSetting {
 export interface SiteSettingsSelect<T extends boolean = true> {
   siteName?: T;
   tagline?: T;
+  logoUpload?: T;
   logoUrl?: T;
+  partnerLogoUpload?: T;
   partnerLogoUrl?: T;
   partnerLogoAlt?: T;
+  defaultOgImageUpload?: T;
+  defaultOgImageUrl?: T;
+  showAnnouncementBar?: T;
+  announcementFallbackText?: T;
+  announcementFallbackLinkLabel?: T;
+  announcementFallbackHref?: T;
   headerLinks?:
     | T
     | {
         label?: T;
         href?: T;
         isGameLink?: T;
+        openInNewTab?: T;
+        autoPopulateGamesDropdown?: T;
+        subLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              badge?: T;
+              openInNewTab?: T;
+              id?: T;
+            };
         id?: T;
       };
   headerCtaLabel?: T;
@@ -2122,6 +5034,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         label?: T;
         href?: T;
+        openInNewTab?: T;
         id?: T;
       };
   legalLinks?:
@@ -2132,6 +5045,88 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   copyrightText?: T;
+  mobileStickyBarEnabled?: T;
+  mobileCallLabel?: T;
+  mobileWhatsappLabel?: T;
+  mobilePrimaryCtaLabel?: T;
+  mobilePrimaryCtaHref?: T;
+  theme?:
+    | T
+    | {
+        brandNavy?: T;
+        brandNavySecondary?: T;
+        brandYellow?: T;
+        brandOrange?: T;
+        backgroundPrimary?: T;
+        surfaceNeutral?: T;
+        buttonStyle?: T;
+        sectionSpacing?: T;
+      };
+  formsConfig?:
+    | T
+    | {
+        contactNameLabel?: T;
+        phoneLabel?: T;
+        emailLabel?: T;
+        institutionNameLabel?: T;
+        institutionTypeLabel?: T;
+        designationLabel?: T;
+        cityLabel?: T;
+        stateLabel?: T;
+        messageLabel?: T;
+        demoOptionalSummary?: T;
+        institutionTypeOptions?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        designationOptions?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        expectedLearnersOptions?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        preferredMethodOptions?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        preferredTimeOptions?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        customStatesCsv?: T;
+      };
+  enquirySuccessSla?: T;
+  consentNoticeVersion?: T;
+  consentNoticeText?: T;
+  thankYouEyebrow?: T;
+  thankYouHeading?: T;
+  thankYouHelpHeading?: T;
+  thankYouBackLabel?: T;
+  thankYouSecondaryLabel?: T;
+  thankYouSecondaryHref?: T;
+  notFoundEyebrow?: T;
+  notFoundHeading?: T;
+  notFoundBody?: T;
+  notFoundPrimaryLabel?: T;
+  notFoundPrimaryHref?: T;
+  notFoundSecondaryLabel?: T;
+  notFoundSecondaryHref?: T;
   contactPersonTitle?: T;
   contactEmail?: T;
   contactPhone?: T;
@@ -2141,14 +5136,17 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   locationText?: T;
   linkedinUrl?: T;
   youtubeUrl?: T;
+  socialLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
   defaultSeoTitle?: T;
   defaultSeoDescription?: T;
-  defaultOgImageUrl?: T;
   plausibleDomain?: T;
   notificationEmails?: T;
-  enquirySuccessSla?: T;
-  consentNoticeVersion?: T;
-  consentNoticeText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

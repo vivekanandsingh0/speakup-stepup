@@ -39,6 +39,9 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' — TRICKS CMS'
+    },
+    components: {
+      beforeDashboard: ['@/components/admin/TricksAdminDashboard#TricksAdminDashboard']
     }
   },
   collections: [Users, Pages, Games, Media, Faqs, Testimonials, Offers, Resources, Enquiries, AuditLogs],
@@ -62,12 +65,13 @@ export default buildConfig({
   sharp,
   plugins: [
     seoPlugin({
-      collections: ['pages'],
+      collections: ['pages', 'games'],
       uploadsCollection: 'media',
-      generateTitle: ({ doc }) => `${doc?.title || 'Speak Up Step Up'} | Speak Up Step Up`,
+      generateTitle: ({ doc }) => `${doc?.title || 'TRICKS'} | TRICKS`,
       generateDescription: ({ doc }) =>
         (doc?.meta as { description?: string } | undefined)?.description ||
-        'Classroom spoken English game for schools, colleges, and coaching institutes: seven tenses on one time line.'
+        (doc?.shortSummary as string | undefined) ||
+        'TRICKS creates thoughtfully designed classroom and home learning games — home of Speak Up Step Up and Whaaat!?.'
     }),
     redirectsPlugin({
       collections: ['pages'],

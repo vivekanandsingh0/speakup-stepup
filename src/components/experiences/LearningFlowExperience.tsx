@@ -3,12 +3,15 @@
 import { ChevronRight } from 'lucide-react';
 import React from 'react';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
+import { resolveCmsMedia } from '@/lib/cms/mediaUrl';
 import { InteractiveCardSurface, RevealBlock } from '../motion/TricksMotion';
 
 interface FlowStage {
   stepLabel: string;
   caption: string;
   visualKey: string;
+  stageImg?: unknown;
+  stageImgAlt?: string | null;
 }
 
 const DEFAULT_STAGES: FlowStage[] = [
@@ -19,8 +22,18 @@ const DEFAULT_STAGES: FlowStage[] = [
   { stepLabel: 'Learning', caption: 'Structured milestones turn hesitant talkers into fluent speakers.', visualKey: 'learning' }
 ];
 
-function StageVisual({ visualKey }: { visualKey: string }) {
-  switch (visualKey) {
+function StageVisual({ stage }: { stage: FlowStage }) {
+  const custom = resolveCmsMedia(stage.stageImg, undefined, '', stage.stageImgAlt || stage.stepLabel);
+  if (custom.src) {
+    return (
+      <div className="tricks-flow-visual">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={custom.src} alt={custom.alt || stage.stepLabel} width={custom.width || 800} height={custom.height || 500} loading="lazy" />
+      </div>
+    );
+  }
+
+  switch (stage.visualKey) {
     case 'challenge':
       return (
         <div className="tricks-flow-visual tricks-flow-visual-cards">
@@ -78,7 +91,7 @@ export function LearningFlowExperience({
     block.subheading || 'Every TRICKS experience connects a clear spark to real student expression inside a natural flow.'
   );
   const rawStages = Array.isArray(block.stages) ? (block.stages as FlowStage[]) : [];
-  const stages = rawStages.length === 5 ? rawStages : DEFAULT_STAGES;
+  const stages = rawStages.length > 0 ? rawStages : DEFAULT_STAGES;
 
   return (
     <section className="tricks-section tricks-flow-section" aria-labelledby="learning-flow-heading">
@@ -105,7 +118,7 @@ export function LearningFlowExperience({
                         <ChevronRight size={16} className="tricks-flow-arrow" aria-hidden="true" />
                       ) : null}
                     </div>
-                    <StageVisual visualKey={stage.visualKey} />
+                    <StageVisual stage={stage} />
                     <p className="tricks-flow-caption">{stage.caption}</p>
                   </InteractiveCardSurface>
                 </RevealBlock>

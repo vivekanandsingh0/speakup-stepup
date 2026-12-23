@@ -48,6 +48,10 @@ export function StakeholdersExperience({
   const heading = String(
     block.heading || 'Contextual Support for Every Learning Stakeholder — Without Barriers.'
   );
+  const subheading = String(
+    block.subheading ||
+      'Whether you oversee a campus curriculum, facilitate a classroom, or explore games with your family at home, browse freely without forced audience gates.'
+  );
   const rawGroups = Array.isArray(block.groups) ? (block.groups as StakeholderGroup[]) : [];
   const groups = rawGroups.length > 0 ? rawGroups : DEFAULT_GROUPS;
 
@@ -61,9 +65,7 @@ export function StakeholdersExperience({
               {heading}
             </HeadingTag>
           </div>
-          <p className="tricks-lead-compact">
-            Whether you oversee a campus curriculum, facilitate a classroom, or explore games with your family at home, browse freely without forced audience gates.
-          </p>
+          <p className="tricks-lead-compact">{subheading}</p>
         </RevealBlock>
 
         <div className="tricks-stakeholders-grid">

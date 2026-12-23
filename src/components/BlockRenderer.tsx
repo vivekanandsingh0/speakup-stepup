@@ -17,6 +17,13 @@ import { HeroShowcase } from './HeroShowcase';
 import { ObfuscatedEmail } from './ObfuscatedEmail';
 import { ResourceDownloadLink } from './ResourceDownloadLink';
 import { RichTextRenderer } from './RichTextRenderer';
+import {
+  AccordionSection,
+  CardsGridSection,
+  ComparisonTableSection,
+  GalleryShowcaseSection,
+  MetricsGridSection
+} from './UniversalBlocks';
 import { VideoEmbedPlayer } from './VideoEmbedPlayer';
 
 interface FaqItem {
@@ -94,31 +101,54 @@ export function BlockRenderer({
         const type = String(block.blockType || '');
         const key = `${type}-${String(block.id || index)}`;
         const useH1 = !hasHero && index === 0;
+        const styleCfg = (block.sectionStyle || {}) as {
+          anchorId?: string;
+          bgTheme?: string;
+          padding?: string;
+          hideSection?: boolean;
+        };
+        if (styleCfg.hideSection) return null;
 
-        switch (type) {
+        const renderBlock = (): React.ReactNode => {
+          switch (type) {
           case 'tricksHero':
-            return <TricksHeroExperience key={key} block={block} games={games} />;
+            return <TricksHeroExperience block={block} games={games} />;
 
           case 'passiveToActive':
-            return <PassiveToActiveExperience key={key} block={block} asH1={useH1} />;
+            return <PassiveToActiveExperience block={block} asH1={useH1} />;
 
           case 'learningFlow':
-            return <LearningFlowExperience key={key} block={block} asH1={useH1} />;
+            return <LearningFlowExperience block={block} asH1={useH1} />;
 
           case 'gamesPortfolio':
-            return <GamesPortfolioExperience key={key} block={block} games={games} />;
+            return <GamesPortfolioExperience block={block} games={games} />;
 
           case 'formatEcosystem':
-            return <FormatEcosystemExperience key={key} block={block} games={games} />;
+            return <FormatEcosystemExperience block={block} games={games} />;
 
           case 'nepRelevance':
-            return <NepRelevanceExperience key={key} block={block} asH1={useH1} />;
+            return <NepRelevanceExperience block={block} asH1={useH1} />;
 
           case 'stakeholders':
-            return <StakeholdersExperience key={key} block={block} asH1={useH1} />;
+            return <StakeholdersExperience block={block} asH1={useH1} />;
 
           case 'dualConversion':
-            return <DualConversionExperience key={key} block={block} />;
+            return <DualConversionExperience block={block} />;
+
+          case 'cardsGrid':
+            return <CardsGridSection block={block} asH1={useH1} />;
+
+          case 'galleryShowcase':
+            return <GalleryShowcaseSection block={block} asH1={useH1} />;
+
+          case 'comparisonTable':
+            return <ComparisonTableSection block={block} asH1={useH1} />;
+
+          case 'accordion':
+            return <AccordionSection block={block} asH1={useH1} />;
+
+          case 'metricsGrid':
+            return <MetricsGridSection block={block} asH1={useH1} />;
 
           case 'hero': {
             const pImg = mediaMeta(block.primaryImage, block.primaryImageFallbackUrl);
@@ -250,17 +280,20 @@ export function BlockRenderer({
                       </p>
                     ))}
                   </div>
-                  {block.chartImageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={String(block.chartImageUrl)}
-                      alt={String(block.chartImageAlt || '')}
-                      width={KNOWN_DIMENSIONS[String(block.chartImageUrl)]?.width}
-                      height={KNOWN_DIMENSIONS[String(block.chartImageUrl)]?.height}
-                      className="bordered-img"
-                      loading="lazy"
-                    />
-                  ) : null}
+                  {(() => {
+                    const chartMedia = mediaMeta(block.chartImg, block.chartImageUrl);
+                    return chartMedia.src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={chartMedia.src}
+                        alt={String(block.chartImageAlt || '')}
+                        width={chartMedia.width}
+                        height={chartMedia.height}
+                        className="bordered-img"
+                        loading="lazy"
+                      />
+                    ) : null;
+                  })()}
                   {/* WEB-5: Accessible HTML table equivalent for the 7-tense chart */}
                   <div className="table-scroll">
                     <table className="data-table" aria-label="Seven tenses and modal verbs on one time line">
@@ -295,19 +328,22 @@ export function BlockRenderer({
                       <h3 className="h3">{String(block.symbolsHeading || '')}</h3>
                       <p className="body-p">{String(block.symbolsBody || '')}</p>
                     </div>
-                    {block.symbolsImageUrl ? (
-                      <div className="split-media">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={String(block.symbolsImageUrl)}
-                          alt={String(block.symbolsImageAlt || '')}
-                          width={KNOWN_DIMENSIONS[String(block.symbolsImageUrl)]?.width}
-                          height={KNOWN_DIMENSIONS[String(block.symbolsImageUrl)]?.height}
-                          className="bordered-img"
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : null}
+                    {(() => {
+                      const symMedia = mediaMeta(block.symbolsImg, block.symbolsImageUrl);
+                      return symMedia.src ? (
+                        <div className="split-media">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={symMedia.src}
+                            alt={String(block.symbolsImageAlt || '')}
+                            width={symMedia.width}
+                            height={symMedia.height}
+                            className="bordered-img"
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : null;
+                    })()}
                   </div>
                 </div>
               </section>
@@ -323,16 +359,19 @@ export function BlockRenderer({
                     <h2 className="h2">{String(block.heading || '')}</h2>
                     {block.subtitle ? <p className="body-p">{String(block.subtitle)}</p> : null}
                   </div>
-                  {block.diagramImageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={String(block.diagramImageUrl)}
-                      alt={String(block.diagramImageAlt || '')}
-                      width={KNOWN_DIMENSIONS[String(block.diagramImageUrl)]?.width}
-                      height={KNOWN_DIMENSIONS[String(block.diagramImageUrl)]?.height}
-                      loading="lazy"
-                    />
-                  ) : null}
+                  {(() => {
+                    const diaMedia = mediaMeta(block.diagramImg, block.diagramImageUrl);
+                    return diaMedia.src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={diaMedia.src}
+                        alt={String(block.diagramImageAlt || '')}
+                        width={diaMedia.width}
+                        height={diaMedia.height}
+                        loading="lazy"
+                      />
+                    ) : null;
+                  })()}
                   <div className="cards-grid">
                     {steps.map((s, i) => (
                       <div key={i} className="card-box">
@@ -385,18 +424,21 @@ export function BlockRenderer({
               <section key={key} className="section">
                 <div className="container stack-xl">
                   <div className="split-grid">
-                    {block.situationsImageUrl ? (
-                      <div className="split-media">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={String(block.situationsImageUrl)}
-                          alt={String(block.situationsImageAlt || '')}
-                          width={KNOWN_DIMENSIONS[String(block.situationsImageUrl)]?.width}
-                          height={KNOWN_DIMENSIONS[String(block.situationsImageUrl)]?.height}
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : null}
+                    {(() => {
+                      const sitMedia = mediaMeta(block.situationsImg, block.situationsImageUrl);
+                      return sitMedia.src ? (
+                        <div className="split-media">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={sitMedia.src}
+                            alt={String(block.situationsImageAlt || '')}
+                            width={sitMedia.width}
+                            height={sitMedia.height}
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : null;
+                    })()}
                     <div className="split-body">
                       <h2 className="h2">{String(block.situationsHeading || '')}</h2>
                       <p className="body-p">{String(block.situationsBody || '')}</p>
@@ -412,16 +454,19 @@ export function BlockRenderer({
 
                   <div className="stack-md">
                     <h3 className="h3">{String(block.sentenceTypesHeading || '')}</h3>
-                    {block.sentenceTypesImageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={String(block.sentenceTypesImageUrl)}
-                        alt={String(block.sentenceTypesImageAlt || '')}
-                        width={KNOWN_DIMENSIONS[String(block.sentenceTypesImageUrl)]?.width}
-                        height={KNOWN_DIMENSIONS[String(block.sentenceTypesImageUrl)]?.height}
-                        loading="lazy"
-                      />
-                    ) : null}
+                    {(() => {
+                      const stMedia = mediaMeta(block.sentenceTypesImg, block.sentenceTypesImageUrl);
+                      return stMedia.src ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={stMedia.src}
+                          alt={String(block.sentenceTypesImageAlt || '')}
+                          width={stMedia.width}
+                          height={stMedia.height}
+                          loading="lazy"
+                        />
+                      ) : null;
+                    })()}
                     <div className="cards-grid-4">
                       {sentenceTypes.map((st, i) => (
                         <div key={i} className="card-box">
@@ -435,16 +480,19 @@ export function BlockRenderer({
                   <div className="stack-md">
                     <h2 className="h2">{String(block.verbsHeading || '')}</h2>
                     <p className="body-p" style={{ maxWidth: 820 }}>{String(block.verbsBody || '')}</p>
-                    {block.verbsImageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={String(block.verbsImageUrl)}
-                        alt={String(block.verbsImageAlt || '')}
-                        width={KNOWN_DIMENSIONS[String(block.verbsImageUrl)]?.width}
-                        height={KNOWN_DIMENSIONS[String(block.verbsImageUrl)]?.height}
-                        loading="lazy"
-                      />
-                    ) : null}
+                    {(() => {
+                      const vMedia = mediaMeta(block.verbsImg, block.verbsImageUrl);
+                      return vMedia.src ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={vMedia.src}
+                          alt={String(block.verbsImageAlt || '')}
+                          width={vMedia.width}
+                          height={vMedia.height}
+                          loading="lazy"
+                        />
+                      ) : null;
+                    })()}
                     <div className="table-scroll">
                       <table className="data-table">
                         <thead>
@@ -522,19 +570,22 @@ export function BlockRenderer({
                         </ul>
                       </details>
                     </div>
-                    {block.certificateImageUrl ? (
-                      <div className="split-media">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={String(block.certificateImageUrl)}
-                          alt={String(block.certificateImageAlt || '')}
-                          width={KNOWN_DIMENSIONS[String(block.certificateImageUrl)]?.width}
-                          height={KNOWN_DIMENSIONS[String(block.certificateImageUrl)]?.height}
-                          className="rounded-img"
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : null}
+                    {(() => {
+                      const certMedia = mediaMeta(block.certificateImg, block.certificateImageUrl);
+                      return certMedia.src ? (
+                        <div className="split-media">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={certMedia.src}
+                            alt={String(block.certificateImageAlt || '')}
+                            width={certMedia.width}
+                            height={certMedia.height}
+                            className="rounded-img"
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : null;
+                    })()}
                   </div>
                 </div>
               </section>
@@ -660,6 +711,7 @@ export function BlockRenderer({
                       consentNoticeVersion={settings?.consentNoticeVersion || '2026-12-07'}
                       consentNoticeText={settings?.consentNoticeText || undefined}
                       sourcePage={sourcePath}
+                      formsConfig={settings?.formsConfig}
                     />
                   </div>
                 </div>
@@ -806,6 +858,7 @@ export function BlockRenderer({
                     initialError={initialFormError}
                     sourcePage={sourcePath}
                     asH1={useH1}
+                    formsConfig={settings?.formsConfig}
                   />
                 </div>
               </section>
@@ -858,7 +911,34 @@ export function BlockRenderer({
 
           default:
             return null;
+          }
+        };
+
+        const rendered = renderBlock();
+        if (!rendered) return null;
+
+        const hasCustomWrap =
+          Boolean(styleCfg.anchorId?.trim()) ||
+          (styleCfg.bgTheme && styleCfg.bgTheme !== 'inherit') ||
+          (styleCfg.padding && styleCfg.padding !== 'default');
+
+        if (!hasCustomWrap) {
+          return <React.Fragment key={key}>{rendered}</React.Fragment>;
         }
+
+        const wrapClasses = [
+          'cms-block-wrap',
+          styleCfg.bgTheme && styleCfg.bgTheme !== 'inherit' ? `cms-bg-${styleCfg.bgTheme}` : '',
+          styleCfg.padding && styleCfg.padding !== 'default' ? `cms-pad-${styleCfg.padding}` : ''
+        ]
+          .filter(Boolean)
+          .join(' ');
+
+        return (
+          <div key={key} id={styleCfg.anchorId?.trim() || undefined} className={wrapClasses || undefined}>
+            {rendered}
+          </div>
+        );
       })}
     </>
   );

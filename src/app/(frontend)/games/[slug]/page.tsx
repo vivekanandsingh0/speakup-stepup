@@ -8,9 +8,7 @@ import { BlockRenderer } from '@/components/BlockRenderer';
 import { DualConversionExperience } from '@/components/experiences/DualConversionExperience';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
 import { isAuthorizedPreview } from '@/lib/cms/preview';
-import type {
-  CmsGameDoc
-} from '@/lib/cms/queries';
+import type { CmsGameDoc } from '@/lib/cms/queries';
 import {
   getFaqs,
   getGameBySlug,
@@ -20,7 +18,12 @@ import {
   getSiteSettings,
   getTestimonials
 } from '@/lib/cms/queries';
-import { buildBreadcrumbJsonLd, buildPageMetadata, buildVideoObjectJsonLd } from '@/lib/cms/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildGameMetadata,
+  buildPageMetadata,
+  buildVideoObjectJsonLd
+} from '@/lib/cms/seo';
 import { safeJsonLd, sanitizeHref } from '@/lib/security/sanitize';
 
 export const dynamic = 'force-dynamic';
@@ -78,22 +81,14 @@ export async function generateMetadata({ params, searchParams }: GamePageProps):
   const isPreview = await isAuthorizedPreview(sp?.preview, pathSlug, reqHeaders);
   const [page, game, settings] = await Promise.all([
     getPageBySlug(pathSlug, isPreview),
-    getGameBySlug(slug),
+    getGameBySlug(slug, isPreview),
     getSiteSettings()
   ]);
 
   if (page) return buildPageMetadata(page, settings, pathSlug, isPreview);
 
   const resolved = game || (slug === 'whaaat' ? FALLBACK_WHAAAT : null);
-  if (!resolved) {
-    return { title: 'Game Not Found — TRICKS', robots: { index: false, follow: false } };
-  }
-
-  return {
-    title: `${resolved.title} — TRICKS`,
-    description: resolved.shortSummary,
-    alternates: { canonical: `/games/${resolved.slug}` }
-  };
+  return buildGameMetadata(resolved, settings, isPreview);
 }
 
 export default async function GameDetailPage({ params, searchParams }: GamePageProps) {
@@ -102,7 +97,7 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
   const isPreview = await isAuthorizedPreview(sp?.preview, pathSlug, reqHeaders);
 
   const [game, cmsPage, games, faqs, testimonials, resources, settings] = await Promise.all([
-    getGameBySlug(slug),
+    getGameBySlug(slug, isPreview),
     getPageBySlug(pathSlug, isPreview),
     getPublishedGames(),
     getFaqs(pathSlug),
@@ -315,6 +310,44 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                 </div>
               </div>
             </section>
+          ) : null}
+
+          {resolvedGame?.gallery?.length ? (
+            <section className="tricks-section" style={{ background: '#FFFFFF' }}>
+              <div className="container">
+                <span className="tricks-kicker">Product Gallery</span>
+                <h2 className="tricks-h2" style={{ marginBottom: 24 }}>
+                  Inside {displayTitle}
+                </h2>
+                <div className="tricks-u-grid cols-3">
+                  {resolvedGame.gallery.map((item, i) => {
+                    const src = item.image?.supabaseUrl || item.image?.url || item.fallbackUrl || '';
+                    if (!src) return null;
+                    return (
+                      <figure key={`${src}-${i}`} className="tricks-u-figure">
+                        <div className="tricks-u-figure-frame">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={src} alt={item.alt || displayTitle} width={900} height={620} loading="lazy" />
+                        </div>
+                        {item.caption ? <figcaption className="tricks-u-caption">{item.caption}</figcaption> : null}
+                      </figure>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          ) : null}
+
+          {resolvedGame?.sections?.length ? (
+            <BlockRenderer
+              blocks={resolvedGame.sections}
+              faqs={faqs}
+              testimonials={testimonials}
+              resources={resources}
+              games={games}
+              settings={settings}
+              sourcePath={`/games/${slug}`}
+            />
           ) : null}
 
           <DualConversionExperience block={{}} />

@@ -2,6 +2,7 @@ import { ArrowRight, Building2, Users } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
+import { resolveCmsMedia } from '@/lib/cms/mediaUrl';
 import { sanitizeHref } from '@/lib/security/sanitize';
 import { RevealBlock } from '../motion/TricksMotion';
 
@@ -14,6 +15,7 @@ export function DualConversionExperience({ block }: { block: Record<string, unkn
   );
   const instLabel = String(block.institutionCtaLabel || 'Book an Institutional Demo');
   const instHref = sanitizeHref(String(block.institutionCtaHref || '/book-a-demo'), '/book-a-demo');
+  const instMedia = resolveCmsMedia(block.instImg, undefined, BRAND_ASSETS.speakUpBox);
 
   const indEyebrow = String(block.individualEyebrow || 'For Individuals & Families');
   const indHeading = String(block.individualHeading || 'Play Online or Explore Home Editions.');
@@ -23,11 +25,11 @@ export function DualConversionExperience({ block }: { block: Record<string, unkn
   );
   const indLabel = String(block.individualCtaLabel || 'Explore Our Games');
   const indHref = sanitizeHref(String(block.individualCtaHref || '/games'), '/games');
+  const indMedia = resolveCmsMedia(block.indImg, undefined, BRAND_ASSETS.speakUpFourCards);
 
   return (
     <section className="tricks-section tricks-conversion-section" aria-label="Institutional demo and individual game paths">
       <div className="container tricks-conversion-grid">
-        {/* Destination 1: Institutions */}
         <RevealBlock>
           <div className="tricks-conv-panel tricks-conv-institutions">
             <div className="tricks-conv-copy">
@@ -44,12 +46,11 @@ export function DualConversionExperience({ block }: { block: Record<string, unkn
             </div>
             <div className="tricks-conv-visual" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={BRAND_ASSETS.speakUpBox} alt="" width={1423} height={1105} loading="lazy" />
+              <img src={instMedia.src} alt="" width={instMedia.width || 1423} height={instMedia.height || 1105} loading="lazy" />
             </div>
           </div>
         </RevealBlock>
 
-        {/* Destination 2: Individuals and Families */}
         <RevealBlock delay={0.08}>
           <div className="tricks-conv-panel tricks-conv-individuals">
             <div className="tricks-conv-copy">
@@ -68,7 +69,7 @@ export function DualConversionExperience({ block }: { block: Record<string, unkn
             </div>
             <div className="tricks-conv-visual tricks-conv-cards-visual" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={BRAND_ASSETS.speakUpFourCards} alt="" width={1774} height={887} loading="lazy" />
+              <img src={indMedia.src} alt="" width={indMedia.width || 1774} height={indMedia.height || 887} loading="lazy" />
             </div>
           </div>
         </RevealBlock>

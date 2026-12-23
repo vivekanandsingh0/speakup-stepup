@@ -25,12 +25,12 @@ export const SEED_SITE_SETTINGS = {
   partnerLogoUrl: '/assets/4b3301ff3fc577b5c966e9ecee22b291.png',
   partnerLogoAlt: 'TRICKS – Crafting Confident Communicators',
   headerLinks: [
-    { label: 'Home', href: '/', isGameLink: false },
-    { label: 'Our Approach', href: '/approach', isGameLink: false },
-    { label: 'Our Games', href: '/games', isGameLink: false },
-    { label: 'For Institutions', href: '/institutions', isGameLink: false },
-    { label: 'Resources', href: '/resources', isGameLink: false },
-    { label: 'About TRICKS', href: '/about', isGameLink: false }
+    { label: 'Home', href: '/', isGameLink: false, autoPopulateGamesDropdown: false },
+    { label: 'Our Approach', href: '/approach', isGameLink: false, autoPopulateGamesDropdown: false },
+    { label: 'Our Games', href: '/games', isGameLink: false, autoPopulateGamesDropdown: true },
+    { label: 'For Institutions', href: '/institutions', isGameLink: false, autoPopulateGamesDropdown: false },
+    { label: 'Resources', href: '/resources', isGameLink: false, autoPopulateGamesDropdown: false },
+    { label: 'About TRICKS', href: '/about', isGameLink: false, autoPopulateGamesDropdown: false }
   ],
   headerCtaLabel: 'Book a Demo',
   headerCtaHref: '/book-a-demo',
@@ -376,6 +376,22 @@ export function buildSeedPages(offerId: string | number) {
             'Try free online game experiences and discover physical card editions designed for confident communication.',
           individualCtaLabel: 'Explore Our Games',
           individualCtaHref: '/games'
+        }
+      ]
+    },
+    {
+      title: 'Thoughtfully Designed Learning Games.',
+      slug: 'games',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Our Games | Speak Up Step Up & Whaaat!? — TRICKS',
+        description:
+          'Explore interactive learning games created by TRICKS — including Speak Up Step Up and Whaaat!? across Physical, Hybrid, and Online formats.'
+      },
+      blocks: [
+        {
+          blockType: 'dualConversion'
         }
       ]
     },

@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import React, { useRef, useState } from 'react';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
+import { resolveCmsMedia } from '@/lib/cms/mediaUrl';
 import { RevealBlock } from '../motion/TricksMotion';
 
 export function PassiveToActiveExperience({
@@ -30,17 +31,30 @@ export function PassiveToActiveExperience({
       'Real retention starts when learners stop silently copying notes and begin thinking, deciding, and speaking together.'
   );
   const passiveLabel = String(block.passiveLabel || 'Passive Classroom');
+  const scrollLabel = String(block.scrollLabel || 'Scroll Reveal');
+  const beforeBadge = String(block.beforeBadge || 'Before');
   const passiveSummary = String(
     block.passiveSummary ||
       'Learners listen quietly in straight rows while textbooks remain closed on authentic conversation.'
   );
   const activeLabel = String(block.activeLabel || 'Active Participation');
+  const afterBadge = String(block.afterBadge || 'With TRICKS');
   const activeSummary = String(
     block.activeSummary ||
       'Tabletop cards spark turn-taking, discussion, spoken reasoning, and peer energy across every group.'
   );
-  const passiveImg = String(block.passiveImageUrl || BRAND_ASSETS.classroomPassive);
-  const activeImg = String(block.activeImageUrl || BRAND_ASSETS.classroomActive);
+  const passiveMedia = resolveCmsMedia(
+    block.passiveImg,
+    block.passiveImageUrl,
+    BRAND_ASSETS.classroomPassive,
+    'Classroom during passive lecture before game-based participation'
+  );
+  const activeMedia = resolveCmsMedia(
+    block.activeImg,
+    block.activeImageUrl,
+    BRAND_ASSETS.classroomActive,
+    'Identical classroom transformed into collaborative small-group card gameplay'
+  );
 
   return (
     <section ref={containerRef} className="tricks-section tricks-transform-section" aria-labelledby="passive-active-heading">
@@ -70,7 +84,7 @@ export function PassiveToActiveExperience({
             onClick={() => setManualMode('auto')}
             aria-pressed={manualMode === 'auto'}
           >
-            Scroll Reveal
+            {scrollLabel}
           </button>
           <button
             type="button"
@@ -83,24 +97,22 @@ export function PassiveToActiveExperience({
         </div>
 
         <div className="tricks-transform-stage">
-          {/* Base Layer: Same Classroom Architectural Frame in Passive State */}
           <div className="tricks-transform-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={passiveImg}
-              alt="Classroom during passive lecture before game-based participation"
-              width={1344}
-              height={756}
+              src={passiveMedia.src}
+              alt={passiveMedia.alt || 'Classroom during passive lecture'}
+              width={passiveMedia.width || 1344}
+              height={passiveMedia.height || 756}
               loading="lazy"
               className="tricks-transform-img"
             />
             <div className="tricks-transform-caption tricks-caption-passive">
-              <span className="tricks-caption-badge">Before</span>
+              <span className="tricks-caption-badge">{beforeBadge}</span>
               <p>{passiveSummary}</p>
             </div>
           </div>
 
-          {/* Overlay Layer: Identical Perspective Transformed Into Game-Based Active Learning */}
           <motion.div
             className="tricks-transform-overlay"
             style={
@@ -111,15 +123,15 @@ export function PassiveToActiveExperience({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={activeImg}
-              alt="Identical classroom transformed into collaborative small-group card gameplay"
-              width={1344}
-              height={756}
+              src={activeMedia.src}
+              alt={activeMedia.alt || 'Classroom during active card gameplay'}
+              width={activeMedia.width || 1344}
+              height={activeMedia.height || 756}
               loading="lazy"
               className="tricks-transform-img"
             />
             <div className="tricks-transform-caption tricks-caption-active">
-              <span className="tricks-caption-badge is-active">With TRICKS</span>
+              <span className="tricks-caption-badge is-active">{afterBadge}</span>
               <p>{activeSummary}</p>
             </div>
           </motion.div>

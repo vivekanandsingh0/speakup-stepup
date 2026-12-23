@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import React, { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
+import type { CmsFormsConfig } from '@/lib/cms/queries';
 import {
   CONTACT_METHODS,
   DESIGNATIONS,
@@ -26,6 +27,7 @@ interface EnquiryFormProps {
   initialError?: string;
   sourcePage?: string;
   asH1?: boolean;
+  formsConfig?: CmsFormsConfig | null;
 }
 
 declare global {
@@ -55,9 +57,31 @@ export function EnquiryForm({
   consentNoticeText = 'I agree to be contacted by the Speak Up Step Up team regarding my enquiry and accept the Privacy Policy.',
   initialError,
   sourcePage,
-  asH1 = false
+  asH1 = false,
+  formsConfig
 }: EnquiryFormProps) {
   const HeadingTag = asH1 ? 'h1' : 'h3';
+  const institutionTypes = formsConfig?.institutionTypeOptions?.length
+    ? formsConfig.institutionTypeOptions
+    : INSTITUTION_TYPES;
+  const designations = formsConfig?.designationOptions?.length
+    ? formsConfig.designationOptions
+    : DESIGNATIONS;
+  const learnerOptions = formsConfig?.expectedLearnersOptions?.length
+    ? formsConfig.expectedLearnersOptions.map(o => o.label)
+    : EXPECTED_LEARNERS_OPTIONS.filter(x => x !== 'Not sure');
+  const methodOptions = formsConfig?.preferredMethodOptions?.length
+    ? formsConfig.preferredMethodOptions
+    : CONTACT_METHODS;
+  const timeOptions = formsConfig?.preferredTimeOptions?.length
+    ? formsConfig.preferredTimeOptions
+    : TIME_WINDOWS;
+  const statesList = formsConfig?.customStatesCsv?.trim()
+    ? formsConfig.customStatesCsv
+        .split(/[\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean)
+    : [...INDIAN_STATES_AND_UTS];
   const router = useRouter();
   const errorSummaryRef = useRef<HTMLDivElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -257,7 +281,7 @@ export function EnquiryForm({
 
       <div className="form-grid">
         <label className="form-field">
-          <span>Contact name *</span>
+          <span>{formsConfig?.contactNameLabel || 'Contact name *'}</span>
           <input
             type="text"
             name="contactName"
@@ -271,7 +295,7 @@ export function EnquiryForm({
         </label>
 
         <label className="form-field">
-          <span>Phone / WhatsApp {formType === 'demo' ? '*' : ''}</span>
+          <span>{formsConfig?.phoneLabel || 'Phone / WhatsApp'} {formType === 'demo' ? '*' : ''}</span>
           <input
             type="tel"
             name="phone"
@@ -285,7 +309,7 @@ export function EnquiryForm({
         </label>
 
         <label className="form-field">
-          <span>Email {formType === 'demo' ? '(optional)' : ''}</span>
+          <span>{formsConfig?.emailLabel || 'Email'} {formType === 'demo' ? '(optional)' : ''}</span>
           <input
             type="email"
             name="email"
@@ -318,7 +342,7 @@ export function EnquiryForm({
         {formType === 'demo' ? (
           <>
             <label className="form-field">
-              <span>Institution name *</span>
+              <span>{formsConfig?.institutionNameLabel || 'Institution name *'}</span>
               <input
                 type="text"
                 name="institutionName"
@@ -332,12 +356,12 @@ export function EnquiryForm({
             </label>
 
             <label className="form-field">
-              <span>Institution type *</span>
+              <span>{formsConfig?.institutionTypeLabel || 'Institution type *'}</span>
               <select name="institutionType" required defaultValue="" aria-invalid={Boolean(fieldErrors.institutionType)}>
                 <option value="" disabled>
                   Select institution type
                 </option>
-                {INSTITUTION_TYPES.map(opt => (
+                {institutionTypes.map(opt => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
                   </option>
@@ -347,12 +371,12 @@ export function EnquiryForm({
             </label>
 
             <label className="form-field">
-              <span>Designation *</span>
+              <span>{formsConfig?.designationLabel || 'Designation *'}</span>
               <select name="designation" required defaultValue="" aria-invalid={Boolean(fieldErrors.designation)}>
                 <option value="" disabled>
                   Select designation
                 </option>
-                {DESIGNATIONS.map(opt => (
+                {designations.map(opt => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
                   </option>
@@ -362,18 +386,18 @@ export function EnquiryForm({
             </label>
 
             <label className="form-field">
-              <span>City *</span>
+              <span>{formsConfig?.cityLabel || 'City *'}</span>
               <input type="text" name="city" required minLength={2} maxLength={120} aria-invalid={Boolean(fieldErrors.city)} />
               {fieldErrors.city ? <span className="field-err">{fieldErrors.city}</span> : null}
             </label>
 
             <label className="form-field">
-              <span>State / Region *</span>
+              <span>{formsConfig?.stateLabel || 'State / Region *'}</span>
               <select name="state" required defaultValue="" aria-invalid={Boolean(fieldErrors.state)}>
                 <option value="" disabled>
                   Select state / region
                 </option>
-                {INDIAN_STATES_AND_UTS.map(st => (
+                {statesList.map(st => (
                   <option key={st} value={st}>
                     {st}
                   </option>
@@ -388,7 +412,7 @@ export function EnquiryForm({
       {formType === 'demo' ? (
         <details className="form-optional-box" open={Boolean(fieldErrors.message)}>
           <summary className="form-optional-summary">
-            Optional: learner count, demo timing &amp; notes
+            {formsConfig?.demoOptionalSummary || 'Optional: learner count, demo timing & notes'}
           </summary>
           <div className="form-optional-body">
             <div className="form-grid">
@@ -396,7 +420,7 @@ export function EnquiryForm({
                 <span>Expected learners</span>
                 <select name="expectedLearners" defaultValue="">
                   <option value="">Not sure</option>
-                  {EXPECTED_LEARNERS_OPTIONS.filter(x => x !== 'Not sure').map(opt => (
+                  {learnerOptions.map(opt => (
                     <option key={opt} value={opt}>
                       {opt}
                     </option>
@@ -407,7 +431,7 @@ export function EnquiryForm({
               <label className="form-field">
                 <span>Contact method</span>
                 <select name="preferredMethod" defaultValue="whatsapp">
-                  {CONTACT_METHODS.map(opt => (
+                  {methodOptions.map(opt => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
@@ -419,7 +443,7 @@ export function EnquiryForm({
                 <span>Preferred time</span>
                 <select name="preferredTime" defaultValue="">
                   <option value="">Any time</option>
-                  {TIME_WINDOWS.map(opt => (
+                  {timeOptions.map(opt => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
@@ -434,7 +458,7 @@ export function EnquiryForm({
             </div>
 
             <label className="form-field">
-              <span>Message</span>
+              <span>{formsConfig?.messageLabel || 'Message'}</span>
               <textarea
                 name="message"
                 rows={2}
