@@ -52,6 +52,10 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts')
   },
   db: postgresAdapter({
+    // Prevent Payload dev-mode auto schema push across 215 tables on every cold start
+    // (which can time out over Supabase Session Pooler and emit unhandledRejection: undefined).
+    // Opt in explicitly with PAYLOAD_PUSH=true when modifying CMS schema locally.
+    push: process.env.PAYLOAD_PUSH === 'true',
     pool: {
       connectionString: dbUri,
       max: 5,

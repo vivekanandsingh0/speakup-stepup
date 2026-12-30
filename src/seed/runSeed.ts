@@ -84,7 +84,7 @@ async function run() {
   const speakUpId = gameIdBySlug.get('speak-up-step-up');
   const whaaatId = gameIdBySlug.get('whaaat');
 
-  // 4. FAQs (auto-linked to Speak Up Step Up)
+  // 4. FAQs (auto-linked to Speak Up Step Up or Whaaat!?)
   for (const faq of SEED_FAQS) {
     const found = await payload.find({
       collection: 'faqs',
@@ -92,9 +92,11 @@ async function run() {
       limit: 1,
       overrideAccess: true
     });
+    const isWhaaat = /whaaat|red hint|fundoo/i.test(faq.question);
+    const linkedGame = isWhaaat ? whaaatId : speakUpId;
     const faqData = {
       ...faq,
-      ...(speakUpId ? { relatedGames: [speakUpId] } : {})
+      ...(linkedGame ? { relatedGames: [linkedGame] } : {})
     };
     if (!found.docs.length) {
       await payload.create({

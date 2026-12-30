@@ -75,8 +75,8 @@ describe('SEO & AIO architecture', () => {
     });
     const entity = graph[0] as Record<string, unknown>;
     expect(entity['@type']).toEqual(['Product', 'LearningResource', 'Game']);
-    expect(entity.teaches).toContain('Spontaneous Expression');
-    expect(entity.teaches).toContain('Classroom Icebreakers & Warm-Ups');
+    expect(entity.teaches).toContain('100% NCERT-Sourced Vocabulary');
+    expect(entity.teaches).toContain('Classroom Icebreakers & Team Play');
     expect(graph.some(node => (node as Record<string, unknown>)['@type'] === 'FAQPage')).toBe(true);
   });
 

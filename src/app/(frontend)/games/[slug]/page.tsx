@@ -1,4 +1,4 @@
-import { ArrowRight, Globe, Layers, Package, Play, Upload } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Globe, Layers, Package, Play, Sparkles, Upload } from 'lucide-react';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import Link from 'next/link';
@@ -45,41 +45,132 @@ const FALLBACK_WHAAAT: CmsGameDoc = {
   sortOrder: 2,
   published: true,
   status: 'available',
-  tagline: 'Spontaneous Expression & Classroom Icebreaker Card Game',
+  tagline: 'Wild ideas. Funny reasons. One tough judge.',
   shortSummary:
-    'A quick-thinking TRICKS game built for spontaneous expression, classroom icebreakers, and lively group play—free online and in physical cards (B2B & B2C).',
+    'An NCERT-sourced Noun + Adjective persuasion card game (Ages 7+, 3–10+ players, 15–20 mins) built for wild pitches, classroom teams, and family play.',
   accentHex: '#E98B4A',
+  productLogoFallbackUrl: BRAND_ASSETS.whaaatLogo,
+  productLogoAlt: 'Whaaat!? official comic game logo',
+  packagingFallbackUrl: BRAND_ASSETS.whaaatPackaging,
+  packagingAlt: 'Whaaat!? card game box featuring The Red Hint Deck (Nouns) and The Green Fundoo Match Deck (Adjectives)',
+  showcaseFallbackUrl: BRAND_ASSETS.whaaatClassroomRound,
+  showcaseAlt: 'Classroom round of Whaaat!? with Teacher as Judge and student pitching an adjective link',
   learningDomain: [
-    { skill: 'Spontaneous Expression' },
-    { skill: 'Quick Thinking & Ideation' },
-    { skill: 'Classroom Icebreakers & Warm-Ups' }
+    { skill: '100% NCERT-Sourced Vocabulary' },
+    { skill: 'Spontaneous Persuasion & Reasoning' },
+    { skill: 'Nouns & Adjectives in Sentences' },
+    { skill: 'Classroom Icebreakers & Team Play' }
   ],
-  typicalAgeRange: '8+',
-  playerCountLabel: 'Small groups, classroom tables & families',
-  sessionDurationLabel: '15-30 minutes (or 5-min warm-up)',
+  typicalAgeRange: '7+',
+  playerCountLabel: '3-10+ players (or 4-6 classroom teams)',
+  sessionDurationLabel: '15-20 minutes',
   targetAudiences: ['Schools', 'Colleges & Universities', 'Coaching Institutes', 'Teachers', 'Families', 'Individuals'],
   formats: [
     {
       formatType: 'online',
       availabilityLabel: 'Online — Free',
-      description: 'Open online access designed for spontaneous expression and fast group warm-ups.',
+      description: 'Open online access designed for spontaneous persuasion pitches and fast warm-ups.',
       actionLabel: 'Request Online Access Info',
       actionHref: '/contact'
     },
     {
       formatType: 'physical',
       availabilityLabel: 'Physical Cards — B2B & B2C',
-      description: 'Tactile card packs tailored for schools, classroom icebreakers, and families at home.',
+      description: 'Complete Red Hint Deck (Nouns) & Green Fundoo Match Deck (Adjectives) for schools and families.',
       actionLabel: 'Enquire for B2B / B2C Cards',
       actionHref: '/book-a-demo'
     }
   ],
   highlights: [
-    { title: 'Spontaneous Expression', description: 'Prompts fast reactions without rigid rote memorization.' },
-    { title: 'Classroom Icebreaker & Warm-Up', description: 'Energizes 5-10 minute school/college warm-ups or group play.' },
-    { title: 'B2B & B2C Physical Cards', description: 'Adaptable tabletop card deck alongside free online access.' }
+    { title: '100% NCERT-Sourced Vocabulary', description: 'Red Hint Cards draw familiar people, places, and things straight from NCERT books.' },
+    { title: '4-Step Pitch & Judge Loop', description: 'FLIP a Red Noun, pick 1 of 5 secret Green Adjectives, and pitch for 15–20 seconds.' },
+    { title: 'First to 5 Wins Master Persuader', description: 'Supports 4–6 classroom teams (30s huddle) and Bonus Grammar Challenge tie-breakers.' }
   ],
-  ctaLabel: 'Enquire About Whaaat!?',
+  gallery: [
+    {
+      fallbackUrl: BRAND_ASSETS.whaaatCardsPair,
+      alt: 'Red Hint Card A Banyan Tree paired with Green Fundoo Match Card Sneaky',
+      caption: 'Combine a Red Hint Card (Noun) with a secret Green Fundoo Match Card (Adjective) to craft a 15–20 second persuasion pitch.'
+    },
+    {
+      fallbackUrl: BRAND_ASSETS.whaaatClassroomRound,
+      alt: 'Indian school teacher acting as Judge while student pitches a green card link in front of classmates',
+      caption: 'The Teacher starts as Judge (or rotate judges at home) and shouts “WHAAAT!?” to crown the funniest, smartest link.'
+    },
+    {
+      fallbackUrl: BRAND_ASSETS.whaaatPackaging,
+      alt: 'Whaaat!? tabletop card box with Red Hint Deck and Green Fundoo Match Deck',
+      caption: '100% NCERT-sourced Nouns paired with imaginative Adjectives for Ages 7+ and groups of 3–10+.'
+    }
+  ],
+  answerCapsules: [
+    {
+      question: 'What decks are inside the Whaaat!? card game?',
+      answer:
+        'Whaaat!? includes two decks built around 100% NCERT-sourced vocabulary: The Red Hint Deck (Nouns covering people, places, and things from NCERT books) and The Green Fundoo Match Deck (Adjectives that spark creative explanations).'
+    },
+    {
+      question: 'How do you play one round of Whaaat!??',
+      answer:
+        'Deal 5 secret Green Fundoo Match cards per player or team. The Judge flips a Red Hint Card (e.g., “A Banyan Tree”), players pick 1 Green Adjective (e.g., “Sneaky”) and take 15–20 seconds to pitch why it fits, and the Judge awards the Red Card to the best pitch before everyone draws back to 5.'
+    },
+    {
+      question: 'How do players win Whaaat!? and become Master Persuader?',
+      answer:
+        'The first player or classroom team to persuade the Judge and collect 5 Red Hint Cards wins the game and earns the classroom crown of Master Persuader.'
+    }
+  ],
+  sections: [
+    {
+      blockType: 'statsStrip',
+      stats: [
+        { value: '100%', label: 'NCERT-sourced vocabulary (Nouns & Adjectives)' },
+        { value: 'Ages 7+', label: 'Accessible across schools, colleges & families' },
+        { value: '3–10+', label: 'Players individually or in 4–6 classroom teams' },
+        { value: '15–20', label: 'Minutes per full match (first to 5 cards)' },
+        { value: '5 cards', label: 'Dealt face-down to every player or team' }
+      ]
+    },
+    {
+      blockType: 'howTurnWorks',
+      heading: 'How a round works',
+      subtitle: 'Each round takes under two minutes around one tough Judge—zero textbook prep required.',
+      diagramImageUrl: BRAND_ASSETS.whaaatClassroomRound,
+      diagramImageAlt: 'Teacher acting as Judge with Red Hint Card while a student pitches a Green Fundoo Match link',
+      steps: [
+        {
+          title: '1. FLIP! Reveal The Hint',
+          description: 'The Judge flips over the top card of The Red Hint Deck and reads the NCERT Noun aloud—for example: “A Banyan Tree”.'
+        },
+        {
+          title: '2. HMMM... Pick a Fundoo Match',
+          description: 'Look at your 5 secret Green Adjective cards and choose 1 Green Fundoo Match card—e.g. “Sneaky”.'
+        },
+        {
+          title: '3. BAM! Pitch Your Reason!',
+          description: 'Take 15–20 seconds to convince the Judge: “A Banyan Tree is sneaky because its roots drop down quietly and secretly grow into a whole forest!”'
+        },
+        {
+          title: '4. WHAAAT!? Judge & Reload!',
+          description: 'The Judge shouts “WHAAAT!?” and awards the Red Hint Card to the best pitch. Everyone draws 1 new Green card back to 5!'
+        }
+      ]
+    },
+    {
+      blockType: 'scoringTable',
+      heading: 'How you win & classroom pro-tips',
+      rows: [
+        { criterion: 'First player or team to collect 5 Red Hint Cards — Crowned Master Persuader', points: 5 },
+        { criterion: 'Player pitch window (per round after flipping the Red Hint Card)', points: 20 },
+        { criterion: 'Big Class Team Huddle (split into 4–6 teams, whisper & choose 1 speaker)', points: 30 },
+        { criterion: 'Tie-breaker Bonus Grammar Challenge (full Noun + Adjective sentence)', points: 1 }
+      ],
+      calloutTitle: 'Bonus Grammar Challenge (Playbook Pro-Tip)',
+      calloutBody:
+        'Need a tie-breaker or a classroom grammar focus? Award a bonus point if a player uses both the Red Noun and Green Adjective in one complete, grammatically sound sentence.'
+    }
+  ],
+  ctaLabel: 'Book a Demo / Enquire',
   ctaHref: '/book-a-demo'
 };
 
@@ -161,6 +252,48 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
     resolvedGame?.packagingImage?.url ||
     resolvedGame?.packagingFallbackUrl ||
     (slug === 'speak-up-step-up' ? BRAND_ASSETS.speakUpBox : '');
+  const showcaseSrc =
+    resolvedGame?.showcaseImage?.supabaseUrl ||
+    resolvedGame?.showcaseImage?.url ||
+    resolvedGame?.showcaseFallbackUrl ||
+    (slug === 'speak-up-step-up' ? BRAND_ASSETS.speakUpJourney : '');
+
+  const rawSections = Array.isArray(resolvedGame?.sections) ? resolvedGame.sections : [];
+  const customStatsBlock = rawSections.find(b => b.blockType === 'statsStrip') as
+    | { stats?: Array<{ value: string; label: string }> }
+    | undefined;
+  const remainingSections = rawSections.filter(b => b.blockType !== 'statsStrip');
+
+  const autoStats: Array<{ value: string; label: string }> = [];
+  if (resolvedGame?.typicalAgeRange) {
+    autoStats.push({ value: `Ages ${resolvedGame.typicalAgeRange}`, label: 'Recommended age range' });
+  }
+  if (resolvedGame?.playerCountLabel) {
+    autoStats.push({ value: resolvedGame.playerCountLabel, label: 'Table & classroom format' });
+  }
+  if (resolvedGame?.sessionDurationLabel) {
+    autoStats.push({ value: resolvedGame.sessionDurationLabel, label: 'Typical game session' });
+  }
+  if (resolvedGame?.formats?.length) {
+    autoStats.push({
+      value: `${resolvedGame.formats.length}`,
+      label: `Available ${resolvedGame.formats.length === 1 ? 'edition' : 'editions & formats'}`
+    });
+  }
+  if (resolvedGame?.learningDomain?.length) {
+    autoStats.push({
+      value: `${resolvedGame.learningDomain.length}`,
+      label: 'Core communication & grammar domains'
+    });
+  }
+  const heroStats = customStatsBlock?.stats?.length ? customStatsBlock.stats : autoStats;
+
+  const isSelfHref = (href?: string | null) =>
+    !href || href === `/games/${slug}` || href === `/${slug}`;
+  const heroPrimaryHref = isSelfHref(resolvedGame?.ctaHref) ? '/book-a-demo' : resolvedGame!.ctaHref;
+  const heroPrimaryLabel = isSelfHref(resolvedGame?.ctaHref)
+    ? `Book a ${displayTitle} Demo`
+    : resolvedGame?.ctaLabel || 'Book a Demo / Enquire';
 
   const siblingGames = games.filter(g => g.slug !== slug);
 
@@ -238,7 +371,7 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
         </>
       ) : (
         <>
-          <section className="tricks-page-hero">
+          <section className="tricks-game-hero">
             <div className="container tricks-nep-grid">
               <div>
                 {logoSrc ? (
@@ -246,21 +379,34 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                   <img
                     src={logoSrc}
                     alt={resolvedGame?.productLogoAlt || displayTitle}
-                    width={220}
-                    height={74}
-                    style={{ height: '54px', width: 'auto', marginBottom: '16px', objectFit: 'contain' }}
+                    width={240}
+                    height={84}
+                    style={{ height: '62px', width: 'auto', marginBottom: '16px', objectFit: 'contain' }}
                   />
                 ) : null}
                 <span className="tricks-kicker">TRICKS Original Game</span>
-                <h1 className="tricks-hero-h1" style={{ maxWidth: 'none', marginBottom: '16px' }}>
+                <h1 className="tricks-hero-h1" style={{ maxWidth: 'none', marginBottom: '12px' }}>
                   {displayTitle}
                 </h1>
-                <p style={{ fontSize: '20px', fontWeight: 700, color: 'var(--brand-orange)', margin: '0 0 12px' }}>
-                  {resolvedGame?.tagline}
-                </p>
-                <p className="tricks-lead-compact" style={{ marginBottom: '24px' }}>
+                {resolvedGame?.tagline ? (
+                  <p className="tricks-game-hero-tagline">
+                    <span>{resolvedGame.tagline}</span>
+                  </p>
+                ) : null}
+                <p className="tricks-lead-compact" style={{ marginBottom: '20px' }}>
                   {resolvedGame?.shortSummary}
                 </p>
+
+                {resolvedGame?.highlights?.length ? (
+                  <ul className="tricks-game-hero-highlights" aria-label={`${displayTitle} key highlights`}>
+                    {resolvedGame.highlights.slice(0, 3).map((hl, i) => (
+                      <li key={`${hl.title}-${i}`} className="tricks-game-highlight-pill">
+                        <CheckCircle2 size={16} strokeWidth={2.2} aria-hidden="true" />
+                        <span>{hl.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
 
                 {(resolvedGame?.typicalAgeRange || resolvedGame?.playerCountLabel || resolvedGame?.sessionDurationLabel) ? (
                   <dl className="pill-wrap" style={{ marginBottom: '22px' }}>
@@ -286,27 +432,41 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                 ) : null}
 
                 <div className="tricks-hero-actions">
-                  <Link href={sanitizeHref(resolvedGame?.ctaHref || '/book-a-demo', '/book-a-demo')} className="tricks-btn tricks-btn-primary">
-                    <span>{resolvedGame?.ctaLabel || 'Book a Demo / Enquire'}</span>
+                  <Link href={sanitizeHref(heroPrimaryHref, '/book-a-demo')} className="tricks-btn tricks-btn-primary">
+                    <span>{heroPrimaryLabel}</span>
                     <ArrowRight size={17} aria-hidden="true" />
                   </Link>
-                  <Link href="/games" className="tricks-btn tricks-btn-secondary">
-                    <span>Explore All Games</span>
-                  </Link>
+                  <a href="#game-details" className="tricks-btn tricks-btn-secondary">
+                    <span>See How It Plays</span>
+                  </a>
                 </div>
               </div>
 
               <div>
-                {packSrc ? (
-                  <div className="tricks-formats-stage">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={packSrc}
-                      alt={resolvedGame?.packagingAlt || `${displayTitle} packaging`}
-                      width={1000}
-                      height={780}
-                      style={{ maxHeight: '340px', width: 'auto', objectFit: 'contain' }}
-                    />
+                {packSrc || showcaseSrc ? (
+                  <div className="tricks-game-stage">
+                    {packSrc ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={packSrc}
+                        alt={resolvedGame?.packagingAlt || `${displayTitle} packaging`}
+                        width={1000}
+                        height={780}
+                        className="tricks-game-stage-main"
+                      />
+                    ) : null}
+                    {showcaseSrc && showcaseSrc !== packSrc ? (
+                      <div className="tricks-game-stage-inset">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={showcaseSrc}
+                          alt={resolvedGame?.showcaseAlt || `${displayTitle} gameplay scene`}
+                          width={640}
+                          height={360}
+                          className="tricks-game-stage-inset-img"
+                        />
+                      </div>
+                    ) : null}
                   </div>
                 ) : (
                   <div className="tricks-asset-slot" aria-label={`${displayTitle} official asset upload slot`}>
@@ -324,6 +484,33 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
             </div>
           </section>
 
+          {heroStats.length ? (
+            <section className="band-brown">
+              <div className="container stats-grid">
+                {heroStats.map((st, i) => (
+                  <div key={`${st.value}-${i}`} className="stat-item">
+                    <span className="stat-num">{st.value}</span>
+                    <span className="stat-label">{st.label}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <div id="game-details">
+            {remainingSections.length ? (
+              <BlockRenderer
+                blocks={remainingSections}
+                faqs={gameFaqs.length ? gameFaqs : allFaqs}
+                testimonials={gameTestimonials.length ? gameTestimonials : allTestimonials}
+                resources={gameResources.length ? gameResources : allResources}
+                games={games}
+                settings={settings}
+                sourcePath={`/games/${slug}`}
+              />
+            ) : null}
+          </div>
+
           {resolvedGame?.formats?.length ? (
             <section className="tricks-section" style={{ background: '#FFFFFF' }}>
               <div className="container">
@@ -336,10 +523,17 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                       <h3 style={{ fontSize: '20px' }}>{fmt.availabilityLabel}</h3>
                       <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{fmt.description}</p>
                       {fmt.actionLabel && fmt.actionHref ? (
-                        <Link href={sanitizeHref(fmt.actionHref, '/book-a-demo')} className="tricks-inline-link">
-                          <span>{fmt.actionLabel}</span>
-                          <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
+                        fmt.actionHref.endsWith('.html') ? (
+                          <a href={sanitizeHref(fmt.actionHref, '/game.html')} className="tricks-inline-link">
+                            <Play size={14} fill="currentColor" aria-hidden="true" />
+                            <span>{fmt.actionLabel}</span>
+                          </a>
+                        ) : (
+                          <Link href={sanitizeHref(fmt.actionHref, '/book-a-demo')} className="tricks-inline-link">
+                            <span>{fmt.actionLabel}</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
+                        )
                       ) : null}
                     </div>
                   ))}
@@ -364,6 +558,22 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                     </div>
                   ))}
                 </div>
+
+                {resolvedGame?.learningDomain?.length ? (
+                  <div className="tricks-game-skills-bar">
+                    <span className="tricks-game-skills-label">
+                      <Sparkles size={15} aria-hidden="true" />
+                      <span>Skills Developed:</span>
+                    </span>
+                    <div className="pill-wrap">
+                      {resolvedGame.learningDomain.map((d, i) => (
+                        <span key={`${d.skill}-${i}`} className="situation-pill">
+                          {d.skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </section>
           ) : null}
@@ -392,18 +602,6 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                 </div>
               </div>
             </section>
-          ) : null}
-
-          {resolvedGame?.sections?.length ? (
-            <BlockRenderer
-              blocks={resolvedGame.sections}
-              faqs={gameFaqs.length ? gameFaqs : allFaqs}
-              testimonials={gameTestimonials.length ? gameTestimonials : allTestimonials}
-              resources={gameResources.length ? gameResources : allResources}
-              games={games}
-              settings={settings}
-              sourcePath={`/games/${slug}`}
-            />
           ) : null}
         </>
       )}

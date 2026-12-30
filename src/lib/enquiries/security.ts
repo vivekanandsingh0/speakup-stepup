@@ -62,10 +62,18 @@ export async function verifyTurnstileToken(token: string, remoteIp: string): Pro
       body: body.toString(),
       signal: AbortSignal.timeout(5000)
     });
-    if (!res.ok) return false;
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
-  } catch {
+    if (!res.ok) {
+      console.warn('[turnstile] siteverify HTTP error:', res.status);
+      return false;
+    }
+    const data = (await res.json()) as { success?: boolean; 'error-codes'?: string[] };
+    if (data.success !== true) {
+      console.warn('[turnstile] siteverify rejected:', data['error-codes'] || 'unknown');
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('[turnstile] siteverify exception:', err instanceof Error ? err.message : 'unknown');
     return false;
   }
 }

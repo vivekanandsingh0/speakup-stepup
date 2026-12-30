@@ -246,9 +246,20 @@ export function BlockRenderer({
                     ) : null}
                     {block.ctaLabel && block.ctaHref ? (
                       <div>
-                        <Link href={sanitizeHref(String(block.ctaHref), '/book-a-demo')} className="btn-primary">
-                          {String(block.ctaLabel)}
-                        </Link>
+                        {/^https?:\/\//i.test(String(block.ctaHref)) ? (
+                          <a
+                            href={sanitizeHref(String(block.ctaHref), '/book-a-demo')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary"
+                          >
+                            {String(block.ctaLabel)}
+                          </a>
+                        ) : (
+                          <Link href={sanitizeHref(String(block.ctaHref), '/book-a-demo')} className="btn-primary">
+                            {String(block.ctaLabel)}
+                          </Link>
+                        )}
                       </div>
                     ) : null}
                   </div>

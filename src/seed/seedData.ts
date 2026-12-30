@@ -157,73 +157,205 @@ export const SEED_GAMES = [
     sortOrder: 2,
     published: true,
     status: 'available' as const,
-    tagline: 'Spontaneous Expression & Classroom Icebreaker Card Game',
+    tagline: 'Wild ideas. Funny reasons. One tough judge.',
     shortSummary:
-      'A quick-thinking TRICKS game built for spontaneous expression, classroom icebreakers, and lively group play—free online and in physical cards (B2B & B2C).',
+      'An NCERT-sourced Noun + Adjective persuasion card game (Ages 7+, 3–10+ players, 15–20 mins) built for wild pitches, classroom teams, and family play.',
     accentHex: '#E98B4A',
+    productLogoFallbackUrl: '/assets/whaaat/whaaat-logo.png',
+    productLogoAlt: 'Whaaat!? official comic game logo',
+    packagingFallbackUrl: '/assets/whaaat/whaaat-packaging.webp',
+    packagingAlt: 'Whaaat!? card game box featuring The Red Hint Deck (Nouns) and The Green Fundoo Match Deck (Adjectives)',
+    showcaseFallbackUrl: '/assets/whaaat/whaaat-classroom-round.webp',
+    showcaseAlt: 'Classroom round of Whaaat!? with Teacher as Judge and student pitching an adjective link',
+    gallery: [
+      {
+        fallbackUrl: '/assets/whaaat/whaaat-cards-pair.webp',
+        alt: 'Red Hint Card A Banyan Tree paired with Green Fundoo Match Card Sneaky',
+        caption: 'Combine a Red Hint Card (Noun) with a secret Green Fundoo Match Card (Adjective) to craft a 15–20 second persuasion pitch.'
+      },
+      {
+        fallbackUrl: '/assets/whaaat/whaaat-classroom-round.webp',
+        alt: 'Indian school teacher acting as Judge while student pitches a green card link in front of classmates',
+        caption: 'The Teacher starts as Judge (or rotate judges at home) and shouts “WHAAAT!?” to crown the funniest, smartest link.'
+      },
+      {
+        fallbackUrl: '/assets/whaaat/whaaat-packaging.webp',
+        alt: 'Whaaat!? tabletop card box with Red Hint Deck and Green Fundoo Match Deck',
+        caption: '100% NCERT-sourced Nouns paired with imaginative Adjectives for Ages 7+ and groups of 3–10+.'
+      }
+    ],
     formats: [
       {
         formatType: 'online' as const,
         availabilityLabel: 'Online — Free',
-        description: 'Free online format designed for spontaneous expression, quick thinking, and effortless play by individuals and families.',
+        description: 'Open online format built for rapid, spontaneous creative pitches and lively warm-ups for individuals and families.',
         actionLabel: 'Enquire About Online Access',
         actionHref: '/contact'
       },
       {
         formatType: 'physical' as const,
         availabilityLabel: 'Physical Cards — B2B & B2C',
-        description: 'Physical card sets tailored for both B2B school/college classroom icebreakers and B2C family table play.',
+        description: 'Complete tabletop card sets with The Red Hint Deck (Nouns) & The Green Fundoo Match Deck (Adjectives) for schools and homes.',
         actionLabel: 'Request B2B / B2C Cards Info',
         actionHref: '/book-a-demo'
       }
     ],
     highlights: [
-      { title: 'Spontaneous Expression', description: 'Prompts fast, natural communication and lively group interaction without rigid memorization.' },
-      { title: 'Classroom Icebreaker & Warm-Up', description: 'Energizes 5-10 minute school/college warm-ups or full team rounds with minimal setup.' },
-      { title: 'Free Online + B2B & B2C Cards', description: 'Open online access alongside physical card editions for institutions and families.' }
+      {
+        title: '100% NCERT-Sourced Vocabulary',
+        description: 'The Red Hint Deck draws familiar people, places, and things straight from NCERT books for instant classroom relevance.'
+      },
+      {
+        title: '4-Step Pitch & Judge Loop',
+        description: 'FLIP a Red Noun, pick 1 of 5 secret Green Adjectives, pitch for 15–20 seconds, and earn the Judge’s shout of “WHAAAT!?”'
+      },
+      {
+        title: 'Master Persuader & Team Pro-Tips',
+        description: 'First to 5 Red Hint Cards wins Master Persuader; supports 4–6 classroom teams (30s huddle) and Bonus Grammar Challenges.'
+      }
     ],
     learningDomain: [
-      { skill: 'Spontaneous Expression' },
-      { skill: 'Quick Thinking & Ideation' },
-      { skill: 'Classroom Icebreakers & Warm-Ups' },
-      { skill: 'Interactive Group Communication' }
+      { skill: '100% NCERT-Sourced Vocabulary' },
+      { skill: 'Spontaneous Persuasion & Reasoning' },
+      { skill: 'Nouns & Adjectives in Sentences' },
+      { skill: 'Classroom Icebreakers & Team Play' }
     ],
-    typicalAgeRange: '8+',
-    playerCountLabel: 'Small groups, classroom tables & families',
-    sessionDurationLabel: '15-30 minutes (or 5-min warm-up)',
+    typicalAgeRange: '7+',
+    playerCountLabel: '3-10+ players (or 4-6 classroom teams)',
+    sessionDurationLabel: '15-20 minutes',
     targetAudiences: ['Schools', 'Colleges & Universities', 'Coaching Institutes', 'Teachers', 'Families', 'Individuals'],
     answerCapsules: [
       {
+        question: 'What decks are inside the Whaaat!? card game?',
+        answer:
+          'Whaaat!? includes two decks built around 100% NCERT-sourced vocabulary: The Red Hint Deck (Nouns covering people, places, and things from NCERT books) and The Green Fundoo Match Deck (Adjectives that spark creative explanations).'
+      },
+      {
+        question: 'How do you play one round of Whaaat!??',
+        answer:
+          'Deal 5 secret Green Fundoo Match cards per player or team. The Judge flips a Red Hint Card (e.g., “A Banyan Tree”), players pick 1 Green Adjective (e.g., “Sneaky”) and take 15–20 seconds to pitch why it fits, and the Judge awards the Red Card to the best pitch before everyone draws back to 5.'
+      },
+      {
+        question: 'How do players win Whaaat!? and become Master Persuader?',
+        answer:
+          'The first player or classroom team to persuade the Judge and collect 5 Red Hint Cards wins the game and earns the classroom crown of Master Persuader.'
+      },
+      {
+        question: 'How do Big Class Team Mode and the Bonus Grammar Challenge work?',
+        answer:
+          'Teachers can split large classes into 4–6 teams—giving each team 30 seconds to whisper, pick 1 Green card, and send one speaker up to pitch—plus award a tie-breaker Bonus Grammar point when a student uses both Noun and Adjective in one complete, grammatically sound sentence.'
+      },
+      {
         question: 'How is Whaaat!? available to schools, educators, and families?',
         answer:
-          'Whaaat!? is offered as a free online game for individual learners and families, alongside physical card editions tailored for both B2B classroom workshops and B2C home play.'
-      },
-      {
-        question: 'What skills does Whaaat!? develop in classrooms and warm-ups?',
-        answer:
-          'Whaaat!? strengthens spontaneous expression, quick thinking, active listening, and classroom icebreaker participation across small groups without hesitant silence.'
-      },
-      {
-        question: 'How is Whaaat!? different from Speak Up Step Up?',
-        answer:
-          'Speak Up Step Up focuses specifically on mastering English tenses, verbs, and sentence accuracy across 5 progressive steps, while Whaaat!? is designed for rapid spontaneous expression, creative reactions, and group icebreakers.'
+          'Whaaat!? is offered as a free online game for individual learners and families, alongside physical Red Hint & Green Fundoo Match card editions tailored for both B2B classroom workshops and B2C home play.'
       }
     ],
     sections: [
       {
+        blockType: 'statsStrip',
+        stats: [
+          { value: '100%', label: 'NCERT-sourced vocabulary (Nouns & Adjectives)' },
+          { value: 'Ages 7+', label: 'Accessible across schools, colleges & families' },
+          { value: '3–10+', label: 'Players individually or in 4–6 classroom teams' },
+          { value: '15–20', label: 'Minutes per full match (first to 5 cards)' },
+          { value: '5 cards', label: 'Dealt face-down to every player or team' }
+        ]
+      },
+      {
         blockType: 'comparisonTable',
-        eyebrow: 'Editions at a Glance',
-        heading: 'Whaaat!? Formats: Online Free vs. Physical Cards',
-        subheading: 'Choose digital spontaneity or tactile tabletop play for schools, colleges, and families.',
+        eyebrow: 'Classroom Impact Comparison',
+        heading: 'Passive Vocabulary Lists vs. Whaaat!? Active Persuasion',
+        subheading: 'How pairing familiar NCERT nouns with playful adjectives turns silent recall into confident spoken reasoning.',
         headers: [
-          { label: 'Dimension' },
-          { label: 'Online Edition' },
-          { label: 'Physical Card Sets' }
+          { label: 'Learning Dimension' },
+          { label: 'Traditional Word Definitions' },
+          { label: 'Whaaat!? Playbook Sessions' }
         ],
         rows: [
-          { cells: [{ value: 'Access & Availability' }, { value: 'Free Online Access' }, { value: 'B2B Classrooms & B2C Home Packs' }] },
-          { cells: [{ value: 'Core Strength' }, { value: 'Quick individual & peer play' }, { value: 'Screen-free tabletop icebreakers' }] },
-          { cells: [{ value: 'Best Setting' }, { value: 'Homes, individuals & quick warm-ups' }, { value: 'Schools, colleges, workshops & families' }] }
+          { cells: [{ value: 'Vocabulary Source' }, { value: 'Isolated textbook memorization' }, { value: '100% NCERT-sourced Nouns paired with creative Adjectives' }] },
+          { cells: [{ value: 'Speaking Stimulus' }, { value: 'Repeating fixed answers' }, { value: '15–20 second spontaneous pitch explaining a surprising link' }] },
+          { cells: [{ value: 'Classroom Inclusion' }, { value: '1–2 vocal students answer' }, { value: '4–6 teams huddle for 30s and send rotating speakers up' }] },
+          { cells: [{ value: 'Grammar Reinforcement' }, { value: 'Dry worksheet drills' }, { value: 'Bonus Grammar Challenge awards ties for clean Noun + Adjective sentences' }] }
+        ]
+      },
+      {
+        blockType: 'howTurnWorks',
+        heading: 'How a round works',
+        subtitle: 'Each round takes under two minutes around one tough Judge—zero textbook prep required.',
+        diagramImageUrl: '/assets/whaaat/whaaat-classroom-round.webp',
+        diagramImageAlt: 'Teacher acting as Judge with Red Hint Card while a student pitches a Green Fundoo Match link',
+        steps: [
+          {
+            title: '1. FLIP! Reveal The Hint',
+            description: 'The Judge flips over the top card of The Red Hint Deck and reads the NCERT Noun aloud—for example: “A Banyan Tree”.'
+          },
+          {
+            title: '2. HMMM... Pick a Fundoo Match',
+            description: 'Look at your 5 secret Green Adjective cards and choose 1 Green Fundoo Match card for the funniest or smartest link—e.g. “Sneaky”.'
+          },
+          {
+            title: '3. BAM! Pitch Your Reason!',
+            description: 'Take 15–20 seconds to convince the Judge: “A Banyan Tree is sneaky because its roots drop down quietly and secretly grow into a whole forest!”'
+          },
+          {
+            title: '4. WHAAAT!? Judge & Reload!',
+            description: 'The Judge shouts “WHAAAT!?” and awards the Red Hint Card to the best pitch. Everyone draws 1 new Green card back to 5 for the next round!'
+          }
+        ]
+      },
+      {
+        blockType: 'scoringTable',
+        heading: 'How you win & classroom pro-tips',
+        rows: [
+          { criterion: 'First player or team to collect 5 Red Hint Cards — Crowned Master Persuader', points: 5 },
+          { criterion: 'Player pitch window (per round after flipping the Red Hint Card)', points: 20 },
+          { criterion: 'Big Class Team Huddle (split into 4–6 teams, whisper & choose 1 speaker)', points: 30 },
+          { criterion: 'Tie-breaker Bonus Grammar Challenge (full Noun + Adjective sentence)', points: 1 }
+        ],
+        calloutTitle: 'Bonus Grammar Challenge (Playbook Pro-Tip)',
+        calloutBody:
+          'Need a tie-breaker or a classroom grammar focus? Award a bonus point if a player uses both the Red Noun and Green Adjective in one complete, grammatically sound sentence.'
+      },
+      {
+        blockType: 'imageText',
+        eyebrow: 'Inside the Box & Setup',
+        heading: 'What You Need & 60-Second Classroom Setup',
+        theme: 'cream',
+        imagePosition: 'left',
+        imageFallbackUrl: '/assets/whaaat/whaaat-cards-pair.webp',
+        imageAlt: 'Whaaat!? Red Hint Card A Banyan Tree matched with Green Fundoo Match Card Sneaky',
+        paragraphs: [
+          {
+            text: 'Whaaat!? turns everyday NCERT nouns and vivid adjectives into a high-energy persuasion arena with almost zero teacher prep.'
+          }
+        ],
+        bullets: [
+          { text: 'The Red Hint Deck (Nouns): People, places, and things straight from NCERT books' },
+          { text: 'The Green Fundoo Match Deck (Adjectives): Expressive describing words that spark creative links' },
+          { text: 'Step 1 Setup — Pick the Judge: The Teacher starts as Judge (or rotate Judges each round at home)' },
+          { text: 'Step 2 Setup — Deal the Matches: Shuffle the Green Deck and deal 5 secret cards face-down per player or team' },
+          { text: 'Step 3 Setup — Prep the Hints: Place the Red Hint Deck face-down in front of the Judge' },
+          { text: 'Mission Goal: First player or team to collect 5 Red Hint Cards becomes Master Persuader!' }
+        ],
+        ctaLabel: 'Download Whaaat!? Playbook PDF',
+        ctaHref: 'https://drive.google.com/file/d/1W8Sy7mmJ287fK0Gj-R2RvvaA-6ktWhyi/view?usp=sharing'
+      },
+      {
+        blockType: 'comparisonTable',
+        eyebrow: 'Playbook Modes & Editions',
+        heading: 'Home & Small Groups vs. Big Classroom Team Mode',
+        subheading: 'Adapted effortlessly for school periods, college warm-ups, and family tables.',
+        headers: [
+          { label: 'Mode / Dimension' },
+          { label: 'Home & Small Group (3–10+ Players)' },
+          { label: 'Big Classroom Team Mode (4–6 Teams)' }
+        ],
+        rows: [
+          { cells: [{ value: 'Judge Role' }, { value: 'Rotate Judges clockwise every round' }, { value: 'Teacher starts as Chief Judge' }] },
+          { cells: [{ value: 'Thinking & Pitch' }, { value: 'Pick 1 Green card & pitch for 15–20 seconds' }, { value: 'Teams get 30s to whisper, pick 1 card & send 1 speaker up' }] },
+          { cells: [{ value: 'Tie-Breaker Rule' }, { value: 'Judge awards the most convincing pitch' }, { value: 'Bonus Grammar Challenge: +1 pt for full Noun + Adjective sentence' }] },
+          { cells: [{ value: 'Available Formats' }, { value: 'Online (Free) & B2C Home Card Sets' }, { value: 'B2B Classroom Card Packs & Workshops' }] }
         ]
       }
     ],
@@ -278,6 +410,24 @@ export const SEED_FAQS = [
     category: 'kit_app' as const,
     sortOrder: 3,
     showOnPages: ['resources', 'for-schools-and-colleges'] as Array<'resources' | 'how-to-play' | 'for-schools-and-colleges' | 'book-a-demo'>
+  },
+  {
+    question: 'What are the Red Hint Cards and Green Fundoo Match Cards in Whaaat!??',
+    answer: lexicalParagraphs([
+      'Whaaat!? pairs two 100% NCERT-sourced decks: The Red Hint Deck (Nouns covering people, places, and things from NCERT books) and The Green Fundoo Match Deck (Adjectives dealt 5 cards face-down per player or team). First to win 5 Red Hint Cards becomes Master Persuader.'
+    ]),
+    category: 'gameplay' as const,
+    sortOrder: 4,
+    showOnPages: ['resources'] as Array<'resources' | 'how-to-play' | 'for-schools-and-colleges' | 'book-a-demo'>
+  },
+  {
+    question: 'How does Whaaat!? work for big classes of 20–40 students?',
+    answer: lexicalParagraphs([
+      'Split the class into 4–6 teams and have the Teacher start as Judge. Teams get 30 seconds to whisper, pick 1 Green Fundoo Match card, and send one speaker up to deliver a 15–20 second pitch—with a Bonus Grammar Challenge point for using both Noun and Adjective in one complete, grammatically sound sentence.'
+    ]),
+    category: 'institutions' as const,
+    sortOrder: 5,
+    showOnPages: ['resources', 'book-a-demo'] as Array<'resources' | 'how-to-play' | 'for-schools-and-colleges' | 'book-a-demo'>
   }
 ];
 
@@ -295,13 +445,13 @@ export const SEED_RESOURCES = [
     published: true
   },
   {
-    title: 'Whaaat!? User Guide',
-    description: 'Official rules and facilitation guide for playing Whaaat!? in classrooms, groups, and with families.',
+    title: 'Whaaat!? Official Playbook & User Guide',
+    description: 'Complete classroom playbook covering Red Hint Cards (NCERT Nouns), Green Fundoo Match Cards (Adjectives), 4-step rounds, Master Persuader rules, and 4–6 team mode.',
     resourceType: 'pdf' as const,
-    version: '',
-    publishedDate: '',
+    version: 'Playbook v1',
+    publishedDate: '30 December 2026',
     fallbackUrl: 'https://drive.google.com/file/d/1W8Sy7mmJ287fK0Gj-R2RvvaA-6ktWhyi/view?usp=sharing',
-    downloadFilename: 'Whaaat-User-Guide.pdf',
+    downloadFilename: 'Whaaat-Playbook-User-Guide.pdf',
     fileSizeLabel: '',
     category: 'guide' as const,
     published: true

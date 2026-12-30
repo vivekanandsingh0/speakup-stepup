@@ -44,7 +44,13 @@ export const ASSET_DIMENSIONS: Record<string, AssetDimensions> = {
   '/assets/hero-classroom-backdrop.webp': { width: 1152, height: 864 },
   '/assets/generated/classroom-passive.webp': { width: 1344, height: 756 },
   '/assets/generated/classroom-active.webp': { width: 1344, height: 756 },
-  '/assets/generated/nep-educators-scene.webp': { width: 1344, height: 756 }
+  '/assets/generated/nep-educators-scene.webp': { width: 1344, height: 756 },
+
+  // Whaaat!? Product & Classroom Assets
+  '/assets/whaaat/whaaat-logo.png': { width: 912, height: 596 },
+  '/assets/whaaat/whaaat-packaging.webp': { width: 1152, height: 864 },
+  '/assets/whaaat/whaaat-cards-pair.webp': { width: 1248, height: 832 },
+  '/assets/whaaat/whaaat-classroom-round.webp': { width: 1344, height: 756 }
 };
 
 export const BRAND_ASSETS = {
@@ -66,5 +72,9 @@ export const BRAND_ASSETS = {
   classroomBackdrop: '/assets/hero-classroom-backdrop.webp',
   classroomPassive: '/assets/generated/classroom-passive.webp',
   classroomActive: '/assets/generated/classroom-active.webp',
-  nepEducatorsScene: '/assets/generated/nep-educators-scene.webp'
+  nepEducatorsScene: '/assets/generated/nep-educators-scene.webp',
+  whaaatLogo: '/assets/whaaat/whaaat-logo.png',
+  whaaatPackaging: '/assets/whaaat/whaaat-packaging.webp',
+  whaaatCardsPair: '/assets/whaaat/whaaat-cards-pair.webp',
+  whaaatClassroomRound: '/assets/whaaat/whaaat-classroom-round.webp'
 } as const;

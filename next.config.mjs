@@ -27,11 +27,11 @@ const nextConfig = {
   async headers() {
     const isProd = process.env.NODE_ENV === 'production';
     const scriptSrc = isProd
-      ? "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://plausible.io"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://plausible.io";
+      ? "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.challenges.cloudflare.com https://plausible.io"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://*.challenges.cloudflare.com https://plausible.io";
     const connectSrc = isProd
-      ? "connect-src 'self' https://*.supabase.co https://plausible.io https://challenges.cloudflare.com"
-      : "connect-src 'self' ws: wss: https://*.supabase.co https://plausible.io https://challenges.cloudflare.com";
+      ? "connect-src 'self' https://*.supabase.co https://plausible.io https://challenges.cloudflare.com https://*.challenges.cloudflare.com"
+      : "connect-src 'self' ws: wss: https://*.supabase.co https://plausible.io https://challenges.cloudflare.com https://*.challenges.cloudflare.com";
 
     const csp = [
       "default-src 'self'",
@@ -39,7 +39,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://*.supabase.co https://i.ytimg.com https://www.gravatar.com",
       "font-src 'self' data:",
-      "frame-src 'self' https://www.youtube-nocookie.com https://challenges.cloudflare.com",
+      "frame-src 'self' https://www.youtube-nocookie.com https://challenges.cloudflare.com https://*.challenges.cloudflare.com",
       connectSrc,
       "object-src 'none'",
       "base-uri 'self'",

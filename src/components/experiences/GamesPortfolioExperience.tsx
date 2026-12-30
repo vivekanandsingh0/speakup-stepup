@@ -57,10 +57,16 @@ const FALLBACK_GAMES: CmsGameDoc[] = [
     sortOrder: 2,
     published: true,
     status: 'available',
-    tagline: 'Spontaneous Expression & Classroom Icebreaker Card Game',
+    tagline: 'Wild ideas. Funny reasons. One tough judge.',
     shortSummary:
-      'A quick-thinking TRICKS game built for spontaneous expression, classroom icebreakers, and lively group play—free online and in physical cards (B2B & B2C).',
+      'An NCERT-sourced Noun + Adjective persuasion card game (Ages 7+, 3–10+ players, 15–20 mins) built for wild pitches, classroom teams, and family play.',
     accentHex: '#E98B4A',
+    productLogoFallbackUrl: BRAND_ASSETS.whaaatLogo,
+    productLogoAlt: 'Whaaat!? official comic game logo',
+    packagingFallbackUrl: BRAND_ASSETS.whaaatPackaging,
+    packagingAlt: 'Whaaat!? card game box featuring The Red Hint Deck and The Green Fundoo Match Deck',
+    showcaseFallbackUrl: BRAND_ASSETS.whaaatClassroomRound,
+    showcaseAlt: 'Classroom round of Whaaat!? with Teacher as Judge and student pitching',
     formats: [
       {
         formatType: 'online',
@@ -70,7 +76,7 @@ const FALLBACK_GAMES: CmsGameDoc[] = [
       {
         formatType: 'physical',
         availabilityLabel: 'Physical Cards — B2B & B2C',
-        description: 'Available for institutional classroom packs and individual family sets.'
+        description: 'Red Hint Deck (Nouns) & Green Fundoo Match Deck (Adjectives) for schools and homes.'
       }
     ],
     ctaLabel: 'Explore Whaaat!?',

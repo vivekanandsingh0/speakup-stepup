@@ -38,12 +38,15 @@ declare global {
         options: {
           sitekey: string;
           theme?: 'light' | 'dark' | 'auto';
+          size?: 'normal' | 'compact' | 'flexible';
           callback: (token: string) => void;
           'expired-callback'?: () => void;
-          'error-callback'?: () => void;
+          'error-callback'?: (errorCode?: string) => void;
+          'unsupported-callback'?: () => void;
         }
       ) => string;
       reset: (widgetId: string) => void;
+      remove?: (widgetId: string) => void;
     };
   }
 }
@@ -85,6 +88,7 @@ export function EnquiryForm({
   const router = useRouter();
   const errorSummaryRef = useRef<HTMLDivElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
+  const turnstileWrapRef = useRef<HTMLDivElement | null>(null);
   const turnstileRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetId = useRef<string | null>(null);
   const startedRef = useRef(false);
@@ -97,6 +101,10 @@ export function EnquiryForm({
   const [currentPath, setCurrentPath] = useState(sourcePage || '/book-a-demo');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileError, setTurnstileError] = useState<string | null>(null);
+  const [turnstileExpired, setTurnstileExpired] = useState(false);
+  const [turnstileSize, setTurnstileSize] = useState<'compact' | 'flexible'>('flexible');
+  const [turnstileRetryTick, setTurnstileRetryTick] = useState(0);
 
   const [emailInput, setEmailInput] = useState('');
   const [emailSuggestion, setEmailSuggestion] = useState<string | null>(null);
@@ -123,17 +131,101 @@ export function EnquiryForm({
     }
   }, [formType, sourcePage]);
 
+  // Detect already-loaded window.turnstile across client-side SPA navigations
   useEffect(() => {
-    if (!turnstileSiteKey || !turnstileReady || !turnstileRef.current || !window.turnstile) return;
-    if (turnstileWidgetId.current) return;
-    turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+    if (!turnstileSiteKey) return;
+    if (window.turnstile?.render) {
+      setTurnstileReady(true);
+      return;
+    }
+    const interval = window.setInterval(() => {
+      if (window.turnstile?.render) {
+        setTurnstileReady(true);
+        window.clearInterval(interval);
+      }
+    }, 150);
+    const timeout = window.setTimeout(() => window.clearInterval(interval), 10000);
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(timeout);
+    };
+  }, [turnstileSiteKey]);
+
+  // Keep Turnstile size responsive: compact (150x140) on narrow mobile viewports, flexible (100%) on wider screens
+  useEffect(() => {
+    if (!turnstileSiteKey) return;
+    const updateSize = () => {
+      const containerW = turnstileWrapRef.current?.clientWidth || window.innerWidth;
+      const nextSize: 'compact' | 'flexible' =
+        window.innerWidth < 375 || containerW < 304 ? 'compact' : 'flexible';
+      setTurnstileSize(prev => (prev === nextSize ? prev : nextSize));
+    };
+    updateSize();
+    window.addEventListener('resize', updateSize, { passive: true });
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && turnstileWrapRef.current) {
+      ro = new ResizeObserver(updateSize);
+      ro.observe(turnstileWrapRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', updateSize);
+      ro?.disconnect();
+    };
+  }, [turnstileSiteKey]);
+
+  useEffect(() => {
+    const container = turnstileRef.current;
+    const api = window.turnstile;
+    if (!turnstileSiteKey || !turnstileReady || !container || !api?.render) return;
+
+    container.innerHTML = '';
+    setTurnstileError(null);
+    setTurnstileExpired(false);
+
+    const widgetId = api.render(container, {
       sitekey: turnstileSiteKey,
       theme: 'light',
-      callback: token => setTurnstileToken(token),
-      'expired-callback': () => setTurnstileToken(''),
-      'error-callback': () => setTurnstileToken('')
+      size: turnstileSize,
+      callback: token => {
+        setTurnstileToken(token);
+        setTurnstileError(null);
+        setTurnstileExpired(false);
+      },
+      'expired-callback': () => {
+        setTurnstileToken('');
+        setTurnstileExpired(true);
+      },
+      'error-callback': errorCode => {
+        setTurnstileToken('');
+        setTurnstileError(errorCode ? String(errorCode) : 'failed');
+      },
+      'unsupported-callback': () => {
+        setTurnstileToken('');
+        setTurnstileError('unsupported');
+      }
     });
-  }, [turnstileReady, turnstileSiteKey]);
+    turnstileWidgetId.current = widgetId;
+
+    return () => {
+      turnstileWidgetId.current = null;
+      if (widgetId && window.turnstile?.remove) {
+        try {
+          window.turnstile.remove(widgetId);
+        } catch {
+          // Ignore cleanup errors if DOM node already detached
+        }
+      }
+      container.innerHTML = '';
+    };
+  }, [turnstileReady, turnstileSiteKey, turnstileSize, turnstileRetryTick]);
+
+  const handleRetryTurnstile = () => {
+    setTurnstileToken('');
+    setTurnstileError(null);
+    setTurnstileExpired(false);
+    setFormError('');
+    setTurnstileRetryTick(n => n + 1);
+  };
 
   const markStarted = () => {
     if (startedRef.current) return;
@@ -158,6 +250,18 @@ export function EnquiryForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting) return;
+
+    if (turnstileSiteKey && !turnstileToken) {
+      setFieldErrors({ turnstile: 'Please complete verification.' });
+      setFormError(
+        turnstileError
+          ? 'Security verification failed. Click "Retry check" below, or reach us directly via WhatsApp / Phone.'
+          : 'Please complete the Cloudflare security check below before submitting.'
+      );
+      requestAnimationFrame(() => errorSummaryRef.current?.focus());
+      return;
+    }
+
     setSubmitting(true);
     setFormError('');
     setFieldErrors({});
@@ -192,7 +296,11 @@ export function EnquiryForm({
         setFormError(errMsg);
         trackEvent('demo_form_error', { type: formType, reason: Object.keys(errs)[0] || 'server' });
         if (turnstileWidgetId.current && window.turnstile) {
-          window.turnstile.reset(turnstileWidgetId.current);
+          try {
+            window.turnstile.reset(turnstileWidgetId.current);
+          } catch {
+            setTurnstileRetryTick(n => n + 1);
+          }
           setTurnstileToken('');
         }
         setSubmitting(false);
@@ -495,7 +603,29 @@ export function EnquiryForm({
       </label>
       {fieldErrors.consent ? <span className="field-err">{fieldErrors.consent}</span> : null}
 
-      {turnstileSiteKey ? <div ref={turnstileRef} /> : null}
+      {turnstileSiteKey ? (
+        <div ref={turnstileWrapRef} className="enquiry-turnstile-wrap">
+          <div ref={turnstileRef} className="enquiry-turnstile-box" />
+          {turnstileError ? (
+            <div role="status" className="enquiry-turnstile-status">
+              <span>
+                Security check did not complete
+                {turnstileError !== 'failed' ? ` (code ${turnstileError})` : ''}.{' '}
+                {turnstileError === '110200'
+                  ? 'Make sure this domain is added to Cloudflare Turnstile Hostnames.'
+                  : 'Try disabling ad/tracker blockers or retrying below.'}
+              </span>
+              <button type="button" onClick={handleRetryTurnstile} className="enquiry-turnstile-retry">
+                Retry check
+              </button>
+            </div>
+          ) : turnstileExpired ? (
+            <div role="status" className="enquiry-turnstile-status">
+              <span>Verification expired — please check the security box again.</span>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <button type="submit" disabled={submitting} className="btn-submit">
         {submitting ? 'Submitting…' : submitLabel || (formType === 'demo' ? 'Book a free demo' : 'Send enquiry')}
