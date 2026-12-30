@@ -1275,7 +1275,7 @@ export interface Offer {
   createdAt: string;
 }
 /**
- * Manage existing and new TRICKS games. Configure media, formats, highlights, SEO, or compose full custom landing page sections.
+ * Create or edit any TRICKS game. Publishing automatically generates SEO metadata, Schema.org entities, sitemap.xml, /llms.txt, and IndexNow notifications.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "games".
@@ -1295,6 +1295,9 @@ export interface Game {
    */
   accentHex?: string | null;
   tagline: string;
+  /**
+   * Concise 140–160 character summary used as automatic meta description, AI Engine definition, and catalog preview.
+   */
   shortSummary: string;
   ctaLabel: string;
   ctaHref: string;
@@ -1337,7 +1340,44 @@ export interface Game {
       }[]
     | null;
   /**
-   * Optional extra blocks rendered on /games/[slug]. Build bespoke galleries, videos, FAQs, comparison tables, or CTAs directly inside this game.
+   * Skills / concepts taught (e.g. "Spoken English", "Critical Thinking"). Automatically populates Schema.org teaches + /llms.txt.
+   */
+  learningDomain?:
+    | {
+        skill: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Schema typicalAgeRange (e.g. "10-22" or "8+").
+   */
+  typicalAgeRange?: string | null;
+  /**
+   * Schema numberOfPlayers (e.g. "2-6 players or classroom teams").
+   */
+  playerCountLabel?: string | null;
+  /**
+   * Typical round/session duration (e.g. "30-45 minutes").
+   */
+  sessionDurationLabel?: string | null;
+  targetAudiences?:
+    ('Schools' | 'Colleges & Universities' | 'Coaching Institutes' | 'Teachers' | 'Families' | 'Individuals')[] | null;
+  /**
+   * AIO-optimized Question & 40-word Answer pairs rendered clearly on the game page and exported to FAQPage JSON-LD + /llms-full.txt.
+   */
+  answerCapsules?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this game from search engines & sitemap.xml while drafting or testing.
+   */
+  noindex?: boolean | null;
+  /**
+   * Build custom sections on /games/[slug]. Any VideoBlock or HowTurnWorksBlock added here also emits VideoObject / HowTo JSON-LD automatically.
    */
   sections?:
     | (
@@ -2337,6 +2377,10 @@ export interface Faq {
   };
   category?: ('general' | 'gameplay' | 'institutions' | 'kit_app') | null;
   sortOrder?: number | null;
+  /**
+   * Link to one or more TRICKS games so this FAQ renders and outputs FAQPage schema on their /games/[slug] pages automatically.
+   */
+  relatedGames?: (number | Game)[] | null;
   showOnPages?: ('resources' | 'how-to-play' | 'for-schools-and-colleges' | 'book-a-demo')[] | null;
   updatedAt: string;
   createdAt: string;
@@ -2352,6 +2396,10 @@ export interface Testimonial {
   role: string;
   institution: string;
   photo?: (number | null) | Media;
+  /**
+   * Optional: display this educator quote on specific /games/[slug] pages automatically.
+   */
+  relatedGames?: (number | Game)[] | null;
   /**
    * Testimonial only renders publicly when consentToPublish is true.
    */
@@ -2381,6 +2429,10 @@ export interface Resource {
   videoUrl?: string | null;
   category?: ('guide' | 'sheets' | 'videos') | null;
   published?: boolean | null;
+  /**
+   * Link this guide to one or more Games so it auto-appears in downloads and DigitalDocument schema on /games/[slug].
+   */
+  relatedGames?: (number | Game)[] | null;
   deletedAt?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -3636,6 +3688,24 @@ export interface GamesSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
+  learningDomain?:
+    | T
+    | {
+        skill?: T;
+        id?: T;
+      };
+  typicalAgeRange?: T;
+  playerCountLabel?: T;
+  sessionDurationLabel?: T;
+  targetAudiences?: T;
+  answerCapsules?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  noindex?: T;
   sections?:
     | T
     | {
@@ -4576,6 +4646,7 @@ export interface FaqsSelect<T extends boolean = true> {
   answer?: T;
   category?: T;
   sortOrder?: T;
+  relatedGames?: T;
   showOnPages?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4590,6 +4661,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   role?: T;
   institution?: T;
   photo?: T;
+  relatedGames?: T;
   consentToPublish?: T;
   sortOrder?: T;
   updatedAt?: T;
@@ -4629,6 +4701,7 @@ export interface ResourcesSelect<T extends boolean = true> {
   videoUrl?: T;
   category?: T;
   published?: T;
+  relatedGames?: T;
   deletedAt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4985,6 +5058,14 @@ export interface SiteSetting {
     | null;
   defaultSeoTitle?: string | null;
   defaultSeoDescription?: string | null;
+  /**
+   * Optional Google Search Console HTML tag verification code (content attribute value).
+   */
+  googleSiteVerification?: string | null;
+  /**
+   * Optional Bing Webmaster Tools verification code (msvalidate.01 content value).
+   */
+  bingSiteVerification?: string | null;
   plausibleDomain?: string | null;
   notificationEmails?: string | null;
   updatedAt?: string | null;
@@ -5145,6 +5226,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   defaultSeoTitle?: T;
   defaultSeoDescription?: T;
+  googleSiteVerification?: T;
+  bingSiteVerification?: T;
   plausibleDomain?: T;
   notificationEmails?: T;
   updatedAt?: T;

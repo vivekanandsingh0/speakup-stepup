@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { createSignedPreviewToken } from '@/lib/cms/previewToken';
 import { canEditContent, canPublishField, getUserRole, isPublisherOrAdmin, publishedOrEditor } from '../access';
-import { recordAuditLog, revalidateCmsCache } from '../audit';
+import { pingIndexNow, recordAuditLog, revalidateCmsCache } from '../audit';
 import { ALL_PAGE_BLOCKS } from '../blocks';
 
 export const Pages: CollectionConfig = {
@@ -174,6 +174,10 @@ export const Pages: CollectionConfig = {
         });
 
         revalidateCmsCache();
+        if (doc._status === 'published' && !doc.noindex) {
+          const urlPath = doc.slug === 'home' ? '/' : `/${doc.slug}`;
+          void pingIndexNow([urlPath, '/sitemap.xml', '/llms.txt']);
+        }
       }
     ],
     beforeDelete: [

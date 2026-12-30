@@ -1,12 +1,14 @@
 import type { CollectionConfig } from 'payload';
 import { createSignedPreviewToken } from '@/lib/cms/previewToken';
 import { canEditContent, isPublisherOrAdmin } from '../access';
-import { recordAuditLog, revalidateCmsCache } from '../audit';
+import { pingIndexNow, recordAuditLog, revalidateCmsCache } from '../audit';
 import { ALL_PAGE_BLOCKS } from '../blocks';
 
 /**
  * Scalable product portfolio collection for TRICKS learning games
  * (Speak Up Step Up, Whaaat!?, and future titles).
+ * Publishing any new game here automatically generates its route, SEO meta,
+ * Schema.org Product/LearningResource graph, sitemap entry, and /llms.txt listing.
  */
 export const Games: CollectionConfig = {
   slug: 'games',
@@ -15,11 +17,11 @@ export const Games: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'status', 'published', 'sortOrder', 'updatedAt'],
     group: 'Content',
     description:
-      'Manage existing and new TRICKS games. Configure media, formats, highlights, SEO, or compose full custom landing page sections.',
+      'Create or edit any TRICKS game. Publishing automatically generates SEO metadata, Schema.org entities, sitemap.xml, /llms.txt, and IndexNow notifications.',
     livePreview: {
       url: ({ data }) => {
         const slug = String(data?.slug || 'whaaat');
-        const base = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+        const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://speakupstepup.com';
         const token = createSignedPreviewToken(`games/${slug}`);
         return `${base}/games/${slug}?preview=${encodeURIComponent(token)}`;
       }
@@ -77,7 +79,15 @@ export const Games: CollectionConfig = {
               ]
             },
             { name: 'tagline', type: 'text', required: true },
-            { name: 'shortSummary', type: 'textarea', required: true },
+            {
+              name: 'shortSummary',
+              type: 'textarea',
+              required: true,
+              admin: {
+                description:
+                  'Concise 140–160 character summary used as automatic meta description, AI Engine definition, and catalog preview.'
+              }
+            },
             {
               type: 'row',
               fields: [
@@ -162,6 +172,71 @@ export const Games: CollectionConfig = {
           ]
         },
         {
+          label: 'SEO & AIO Profile',
+          fields: [
+            {
+              name: 'learningDomain',
+              type: 'array',
+              admin: {
+                description:
+                  'Skills / concepts taught (e.g. "Spoken English", "Critical Thinking"). Automatically populates Schema.org teaches + /llms.txt.'
+              },
+              fields: [{ name: 'skill', type: 'text', required: true }]
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'typicalAgeRange',
+                  type: 'text',
+                  admin: { description: 'Schema typicalAgeRange (e.g. "10-22" or "8+").' }
+                },
+                {
+                  name: 'playerCountLabel',
+                  type: 'text',
+                  admin: { description: 'Schema numberOfPlayers (e.g. "2-6 players or classroom teams").' }
+                },
+                {
+                  name: 'sessionDurationLabel',
+                  type: 'text',
+                  admin: { description: 'Typical round/session duration (e.g. "30-45 minutes").' }
+                }
+              ]
+            },
+            {
+              name: 'targetAudiences',
+              type: 'select',
+              hasMany: true,
+              options: [
+                { label: 'Schools', value: 'Schools' },
+                { label: 'Colleges & Universities', value: 'Colleges & Universities' },
+                { label: 'Coaching & Training Institutes', value: 'Coaching Institutes' },
+                { label: 'Teachers & Facilitators', value: 'Teachers' },
+                { label: 'Parents & Families', value: 'Families' },
+                { label: 'Individual Learners', value: 'Individuals' }
+              ]
+            },
+            {
+              name: 'answerCapsules',
+              type: 'array',
+              admin: {
+                description:
+                  'AIO-optimized Question & 40-word Answer pairs rendered clearly on the game page and exported to FAQPage JSON-LD + /llms-full.txt.'
+              },
+              fields: [
+                { name: 'question', type: 'text', required: true },
+                { name: 'answer', type: 'textarea', required: true }
+              ]
+            },
+            {
+              name: 'noindex',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: { description: 'Hide this game from search engines & sitemap.xml while drafting or testing.' }
+            }
+          ]
+        },
+        {
           label: 'Custom Page Sections',
           fields: [
             {
@@ -170,7 +245,7 @@ export const Games: CollectionConfig = {
               blocks: ALL_PAGE_BLOCKS,
               admin: {
                 description:
-                  'Optional extra blocks rendered on /games/[slug]. Build bespoke galleries, videos, FAQs, comparison tables, or CTAs directly inside this game.'
+                  'Build custom sections on /games/[slug]. Any VideoBlock or HowTurnWorksBlock added here also emits VideoObject / HowTo JSON-LD automatically.'
               }
             }
           ]
@@ -190,6 +265,9 @@ export const Games: CollectionConfig = {
           summary: `Game "${doc.title}" (/games/${doc.slug}) updated.`
         });
         revalidateCmsCache();
+        if (doc.published && !doc.noindex) {
+          void pingIndexNow([`/games/${doc.slug}`, '/games', '/sitemap.xml', '/llms.txt']);
+        }
       }
     ]
   }

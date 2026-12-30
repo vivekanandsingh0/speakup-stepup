@@ -393,12 +393,27 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'href', type: 'text', required: true }
               ]
             },
-            { name: 'defaultSeoTitle', type: 'text', defaultValue: 'TRICKS | Crafting Confident Communicators — Learning Games' },
+            { name: 'defaultSeoTitle', type: 'text', defaultValue: 'TRICKS | Classroom & Home Learning Games — Speak Up Step Up & Whaaat!?' },
             {
               name: 'defaultSeoDescription',
               type: 'textarea',
               defaultValue:
-                'TRICKS creates thoughtfully designed classroom and home learning games—including Speak Up Step Up and Whaaat!?—that turn passive learning into confident communication.'
+                'TRICKS creates thoughtfully designed classroom and home learning games—including Speak Up Step Up and Whaaat!?—that turn passive lessons into active communication.'
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'googleSiteVerification',
+                  type: 'text',
+                  admin: { description: 'Optional Google Search Console HTML tag verification code (content attribute value).' }
+                },
+                {
+                  name: 'bingSiteVerification',
+                  type: 'text',
+                  admin: { description: 'Optional Bing Webmaster Tools verification code (msvalidate.01 content value).' }
+                }
+              ]
             },
             { name: 'plausibleDomain', type: 'text', defaultValue: 'speakupstepup.com' },
             {

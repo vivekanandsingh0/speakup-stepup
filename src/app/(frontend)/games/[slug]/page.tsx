@@ -6,23 +6,28 @@ import { notFound } from 'next/navigation';
 import React from 'react';
 import { BlockRenderer } from '@/components/BlockRenderer';
 import { DualConversionExperience } from '@/components/experiences/DualConversionExperience';
+import { ResourceDownloadLink } from '@/components/ResourceDownloadLink';
+import { RichTextRenderer } from '@/components/RichTextRenderer';
 import { BRAND_ASSETS } from '@/design-system/assetCatalog';
 import { isAuthorizedPreview } from '@/lib/cms/preview';
 import type { CmsGameDoc } from '@/lib/cms/queries';
 import {
   getFaqs,
+  getFaqsForGame,
   getGameBySlug,
   getPageBySlug,
   getPublishedGames,
   getResources,
+  getResourcesForGame,
   getSiteSettings,
-  getTestimonials
+  getTestimonials,
+  getTestimonialsForGame
 } from '@/lib/cms/queries';
 import {
   buildBreadcrumbJsonLd,
+  buildGameEntityGraph,
   buildGameMetadata,
-  buildPageMetadata,
-  buildVideoObjectJsonLd
+  buildPageMetadata
 } from '@/lib/cms/seo';
 import { safeJsonLd, sanitizeHref } from '@/lib/security/sanitize';
 
@@ -40,30 +45,39 @@ const FALLBACK_WHAAAT: CmsGameDoc = {
   sortOrder: 2,
   published: true,
   status: 'available',
-  tagline: 'Fast, Expressive Play Built for Spontaneous Discovery',
+  tagline: 'Spontaneous Expression & Classroom Icebreaker Card Game',
   shortSummary:
-    'Whaaat!? stands as an independent learning experience inside the TRICKS ecosystem—available free online for open access and as physical cards for institutional classrooms and families.',
+    'A quick-thinking TRICKS game built for spontaneous expression, classroom icebreakers, and lively group play—free online and in physical cards (B2B & B2C).',
   accentHex: '#E98B4A',
+  learningDomain: [
+    { skill: 'Spontaneous Expression' },
+    { skill: 'Quick Thinking & Ideation' },
+    { skill: 'Classroom Icebreakers & Warm-Ups' }
+  ],
+  typicalAgeRange: '8+',
+  playerCountLabel: 'Small groups, classroom tables & families',
+  sessionDurationLabel: '15-30 minutes (or 5-min warm-up)',
+  targetAudiences: ['Schools', 'Colleges & Universities', 'Coaching Institutes', 'Teachers', 'Families', 'Individuals'],
   formats: [
     {
       formatType: 'online',
       availabilityLabel: 'Online — Free',
-      description: 'Open online access designed for effortless individual play and warmups.',
+      description: 'Open online access designed for spontaneous expression and fast group warm-ups.',
       actionLabel: 'Request Online Access Info',
       actionHref: '/contact'
     },
     {
       formatType: 'physical',
       availabilityLabel: 'Physical Cards — B2B & B2C',
-      description: 'Tactile card packs tailored for schools, training workshops, and families at home.',
+      description: 'Tactile card packs tailored for schools, classroom icebreakers, and families at home.',
       actionLabel: 'Enquire for B2B / B2C Cards',
       actionHref: '/book-a-demo'
     }
   ],
   highlights: [
-    { title: 'Spontaneous Expression', description: 'Prompts lively reactions without rigid rote memorization.' },
-    { title: 'Free Online Entry', description: 'Accessible directly to individual learners and families exploring TRICKS.' },
-    { title: 'B2B & B2C Physical Cards', description: 'Adaptable tabletop card deck for school workshops or living-room tables.' }
+    { title: 'Spontaneous Expression', description: 'Prompts fast reactions without rigid rote memorization.' },
+    { title: 'Classroom Icebreaker & Warm-Up', description: 'Energizes 5-10 minute school/college warm-ups or group play.' },
+    { title: 'B2B & B2C Physical Cards', description: 'Adaptable tabletop card deck alongside free online access.' }
   ],
   ctaLabel: 'Enquire About Whaaat!?',
   ctaHref: '/book-a-demo'
@@ -96,7 +110,7 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
   const pathSlug = `games/${slug}`;
   const isPreview = await isAuthorizedPreview(sp?.preview, pathSlug, reqHeaders);
 
-  const [game, cmsPage, games, faqs, testimonials, resources, settings] = await Promise.all([
+  const [game, cmsPage, games, allFaqs, allTestimonials, allResources, settings] = await Promise.all([
     getGameBySlug(slug, isPreview),
     getPageBySlug(pathSlug, isPreview),
     getPublishedGames(),
@@ -111,6 +125,14 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
     notFound();
   }
 
+  const [gameFaqs, gameResources, gameTestimonials] = resolvedGame
+    ? await Promise.all([
+        getFaqsForGame(resolvedGame.id, resolvedGame.slug),
+        getResourcesForGame(resolvedGame.id, resolvedGame.slug),
+        getTestimonialsForGame(resolvedGame.id, resolvedGame.slug)
+      ])
+    : [[], [], []];
+
   const displayTitle = resolvedGame?.title || cmsPage?.title || 'TRICKS Game';
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -118,8 +140,16 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
     { name: displayTitle, path: `/games/${slug}` }
   ];
 
-  const videoSchemas = cmsPage ? buildVideoObjectJsonLd(cmsPage.blocks, settings) : [];
-  const schemas = [buildBreadcrumbJsonLd(breadcrumbs), ...videoSchemas];
+  const activeBlocks = cmsPage?.blocks || resolvedGame?.sections || [];
+  const gameSchemas = resolvedGame
+    ? buildGameEntityGraph(resolvedGame, settings, {
+        faqs: gameFaqs,
+        resources: gameResources,
+        blocks: activeBlocks
+      })
+    : [];
+
+  const schemas = [buildBreadcrumbJsonLd(breadcrumbs), ...gameSchemas];
 
   const logoSrc =
     resolvedGame?.productLogo?.supabaseUrl ||
@@ -131,6 +161,8 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
     resolvedGame?.packagingImage?.url ||
     resolvedGame?.packagingFallbackUrl ||
     (slug === 'speak-up-step-up' ? BRAND_ASSETS.speakUpBox : '');
+
+  const siblingGames = games.filter(g => g.slug !== slug);
 
   return (
     <>
@@ -157,16 +189,17 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
         </ol>
       </nav>
 
-      {/* If dedicated CMS page blocks exist (e.g. Speak Up Step Up full 10-section page), render them cleanly */}
+      {/* Rich CMS Page Sections (when present as dedicated Page doc) OR automatic universal Game template */}
       {cmsPage?.blocks?.length ? (
         <>
           <BlockRenderer
             blocks={cmsPage.blocks}
-            faqs={faqs}
-            testimonials={testimonials}
-            resources={resources}
+            faqs={gameFaqs.length ? gameFaqs : allFaqs}
+            testimonials={gameTestimonials.length ? gameTestimonials : allTestimonials}
+            resources={gameResources.length ? gameResources : allResources}
             games={games}
             settings={settings}
+            sourcePath={`/games/${slug}`}
           />
           {resolvedGame?.formats?.length ? (
             <section className="tricks-section" style={{ background: '#FFFFFF', borderTop: '1px solid rgba(20,35,64,0.08)' }}>
@@ -204,7 +237,6 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
           ) : null}
         </>
       ) : (
-        /* Dynamic Product Page for Whaaat!? or any new future game managed in CMS */
         <>
           <section className="tricks-page-hero">
             <div className="container tricks-nep-grid">
@@ -229,6 +261,30 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
                 <p className="tricks-lead-compact" style={{ marginBottom: '24px' }}>
                   {resolvedGame?.shortSummary}
                 </p>
+
+                {(resolvedGame?.typicalAgeRange || resolvedGame?.playerCountLabel || resolvedGame?.sessionDurationLabel) ? (
+                  <dl className="pill-wrap" style={{ marginBottom: '22px' }}>
+                    {resolvedGame.typicalAgeRange ? (
+                      <div className="situation-pill">
+                        <dt style={{ display: 'inline', fontWeight: 700 }}>Age: </dt>
+                        <dd style={{ display: 'inline', margin: 0 }}>{resolvedGame.typicalAgeRange}</dd>
+                      </div>
+                    ) : null}
+                    {resolvedGame.playerCountLabel ? (
+                      <div className="situation-pill">
+                        <dt style={{ display: 'inline', fontWeight: 700 }}>Players: </dt>
+                        <dd style={{ display: 'inline', margin: 0 }}>{resolvedGame.playerCountLabel}</dd>
+                      </div>
+                    ) : null}
+                    {resolvedGame.sessionDurationLabel ? (
+                      <div className="situation-pill">
+                        <dt style={{ display: 'inline', fontWeight: 700 }}>Duration: </dt>
+                        <dd style={{ display: 'inline', margin: 0 }}>{resolvedGame.sessionDurationLabel}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                ) : null}
+
                 <div className="tricks-hero-actions">
                   <Link href={sanitizeHref(resolvedGame?.ctaHref || '/book-a-demo', '/book-a-demo')} className="tricks-btn tricks-btn-primary">
                     <span>{resolvedGame?.ctaLabel || 'Book a Demo / Enquire'}</span>
@@ -341,18 +397,126 @@ export default async function GameDetailPage({ params, searchParams }: GamePageP
           {resolvedGame?.sections?.length ? (
             <BlockRenderer
               blocks={resolvedGame.sections}
-              faqs={faqs}
-              testimonials={testimonials}
-              resources={resources}
+              faqs={gameFaqs.length ? gameFaqs : allFaqs}
+              testimonials={gameTestimonials.length ? gameTestimonials : allTestimonials}
+              resources={gameResources.length ? gameResources : allResources}
               games={games}
               settings={settings}
               sourcePath={`/games/${slug}`}
             />
           ) : null}
-
-          <DualConversionExperience block={{}} />
         </>
       )}
+
+      {/* Auto-Rendered AIO Key Facts & Game-Linked Resources / FAQs / Sibling Links (Zero Manual Page Wiring Needed) */}
+      {resolvedGame?.answerCapsules?.length || gameFaqs.length ? (
+        <section className="tricks-section" style={{ background: 'var(--background-primary)' }}>
+          <div className="container" style={{ maxWidth: 920 }}>
+            <span className="tricks-kicker">Quick Facts &amp; Questions</span>
+            <h2 className="tricks-h2" style={{ marginBottom: 22 }}>
+              Everything to Know About {displayTitle}
+            </h2>
+            <div className="faq-list">
+              {(resolvedGame?.answerCapsules || []).map((c, idx) => (
+                <details key={`cap-${idx}`} className="faq-item" open={idx === 0}>
+                  <summary>{c.question}</summary>
+                  <div className="faq-answer">
+                    <p>{c.answer}</p>
+                  </div>
+                </details>
+              ))}
+              {gameFaqs.map(faq => (
+                <details key={`faq-${faq.id}`} className="faq-item">
+                  <summary>{faq.question}</summary>
+                  <div className="faq-answer">
+                    <RichTextRenderer content={faq.answer} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {gameResources.length ? (
+        <section className="tricks-section" style={{ background: '#FFFFFF' }}>
+          <div className="container">
+            <span className="tricks-kicker">Official Guides &amp; Rules</span>
+            <h2 className="tricks-h2" style={{ marginBottom: 20 }}>
+              {displayTitle} Downloads
+            </h2>
+            <div className="cards-grid">
+              {gameResources.map(res => {
+                const fileHref = sanitizeHref(res.file?.supabaseUrl || res.file?.url || res.fallbackUrl, '#');
+                const dlName = res.downloadFilename || res.file?.filename || 'guide.pdf';
+                return (
+                  <div key={res.id} className="card-box">
+                    <span className="eyebrow">{res.resourceType.toUpperCase()}</span>
+                    <h3 className="h4">{res.title}</h3>
+                    <p className="muted-p">{res.description}</p>
+                    <ResourceDownloadLink href={fileHref} downloadName={dlName} className="btn-primary">
+                      Download PDF
+                    </ResourceDownloadLink>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {gameTestimonials.length ? (
+        <section className="tricks-section" style={{ background: 'var(--background-primary)' }}>
+          <div className="container">
+            <span className="tricks-kicker">Educator Feedback</span>
+            <h2 className="tricks-h2" style={{ marginBottom: 20 }}>
+              From Classrooms Using {displayTitle}
+            </h2>
+            <div className="cards-grid">
+              {gameTestimonials.map(t => (
+                <blockquote key={t.id} className="card-box testimonial-card" style={{ margin: 0 }}>
+                  <p className="body-p">“{t.quote}”</p>
+                  <footer className="muted-p" style={{ marginTop: 12 }}>
+                    <strong>{t.name}</strong> · {t.role}, {t.institution}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {siblingGames.length ? (
+        <section className="tricks-section" style={{ background: '#FFFFFF', borderTop: '1px solid rgba(20,35,64,0.08)' }}>
+          <div className="container">
+            <span className="tricks-kicker">Explore More From TRICKS</span>
+            <h2 className="tricks-h2" style={{ marginBottom: 20 }}>
+              Other Learning Games in Our Ecosystem
+            </h2>
+            <div className="tricks-stakeholders-grid">
+              {siblingGames.map(other => (
+                <div key={other.slug} className="tricks-stakeholder-panel">
+                  <div>
+                    <span className="tricks-stakeholder-tag">{other.tagline}</span>
+                    <h3 className="tricks-stakeholder-headline" style={{ marginTop: 12 }}>
+                      {other.title}
+                    </h3>
+                    <p style={{ margin: '8px 0 0', color: 'var(--text-secondary)', fontSize: 15 }}>
+                      {other.shortSummary}
+                    </p>
+                  </div>
+                  <Link href={`/games/${other.slug}`} className="tricks-inline-link">
+                    <span>Explore {other.title}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <DualConversionExperience block={{}} />
 
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />

@@ -49,53 +49,9 @@ async function run() {
     console.log('[seed] Created active offer:', SEED_OFFER.title);
   }
 
-  // 3. FAQs
-  for (const faq of SEED_FAQS) {
-    const found = await payload.find({
-      collection: 'faqs',
-      where: { question: { equals: faq.question } },
-      limit: 1,
-      overrideAccess: true
-    });
-    if (!found.docs.length) {
-      await payload.create({
-        collection: 'faqs',
-        overrideAccess: true,
-        data: faq
-      });
-    }
-  }
-  console.log('[seed] Verified FAQs.');
-
-  // 4. Resources
+  // 3. Games Portfolio First (so FAQs and Resources can auto-link via relatedGames)
   const refreshTricks = process.argv.includes('--refresh-tricks');
-  for (const res of SEED_RESOURCES) {
-    const found = await payload.find({
-      collection: 'resources',
-      where: { title: { equals: res.title } },
-      limit: 1,
-      overrideAccess: true
-    });
-    if (!found.docs.length) {
-      await payload.create({
-        collection: 'resources',
-        overrideAccess: true,
-        data: res
-      });
-      console.log(`[seed] Created resource: ${res.title}`);
-    } else if (refreshTricks) {
-      await payload.update({
-        collection: 'resources',
-        id: found.docs[0].id,
-        overrideAccess: true,
-        data: res
-      });
-      console.log(`[seed] Refreshed resource: ${res.title}`);
-    }
-  }
-  console.log('[seed] Verified Resources.');
-
-  // 4b. Games Portfolio (TRICKS Parent Ecosystem)
+  const gameIdBySlug = new Map<string, string | number>();
   for (const game of SEED_GAMES) {
     const found = await payload.find({
       collection: 'games',
@@ -104,22 +60,90 @@ async function run() {
       overrideAccess: true
     });
     if (!found.docs.length) {
-      await payload.create({
+      const created = await payload.create({
         collection: 'games',
         overrideAccess: true,
         data: game as never
       });
+      gameIdBySlug.set(game.slug, created.id);
       console.log(`[seed] Created game /games/${game.slug}`);
-    } else if (refreshTricks) {
-      await payload.update({
-        collection: 'games',
-        id: found.docs[0].id,
-        overrideAccess: true,
-        data: game as never
-      });
-      console.log(`[seed] Refreshed game /games/${game.slug}`);
+    } else {
+      gameIdBySlug.set(game.slug, found.docs[0].id);
+      if (refreshTricks) {
+        await payload.update({
+          collection: 'games',
+          id: found.docs[0].id,
+          overrideAccess: true,
+          data: game as never
+        });
+        console.log(`[seed] Refreshed game /games/${game.slug}`);
+      }
     }
   }
+
+  const speakUpId = gameIdBySlug.get('speak-up-step-up');
+  const whaaatId = gameIdBySlug.get('whaaat');
+
+  // 4. FAQs (auto-linked to Speak Up Step Up)
+  for (const faq of SEED_FAQS) {
+    const found = await payload.find({
+      collection: 'faqs',
+      where: { question: { equals: faq.question } },
+      limit: 1,
+      overrideAccess: true
+    });
+    const faqData = {
+      ...faq,
+      ...(speakUpId ? { relatedGames: [speakUpId] } : {})
+    };
+    if (!found.docs.length) {
+      await payload.create({
+        collection: 'faqs',
+        overrideAccess: true,
+        data: faqData as never
+      });
+    } else if (refreshTricks) {
+      await payload.update({
+        collection: 'faqs',
+        id: found.docs[0].id,
+        overrideAccess: true,
+        data: faqData as never
+      });
+    }
+  }
+  console.log('[seed] Verified FAQs.');
+
+  // 4b. Resources (auto-linked to Speak Up Step Up & Whaaat!?)
+  for (const res of SEED_RESOURCES) {
+    const found = await payload.find({
+      collection: 'resources',
+      where: { title: { equals: res.title } },
+      limit: 1,
+      overrideAccess: true
+    });
+    const linkedGameId = res.title.toLowerCase().includes('whaaat') ? whaaatId : speakUpId;
+    const resData = {
+      ...res,
+      ...(linkedGameId ? { relatedGames: [linkedGameId] } : {})
+    };
+    if (!found.docs.length) {
+      await payload.create({
+        collection: 'resources',
+        overrideAccess: true,
+        data: resData as never
+      });
+      console.log(`[seed] Created resource: ${res.title}`);
+    } else if (refreshTricks) {
+      await payload.update({
+        collection: 'resources',
+        id: found.docs[0].id,
+        overrideAccess: true,
+        data: resData as never
+      });
+      console.log(`[seed] Refreshed resource: ${res.title}`);
+    }
+  }
+  console.log('[seed] Verified Resources.');
 
   // 5. Pages
   const refreshHomeHero = process.argv.includes('--refresh-home');

@@ -57,9 +57,9 @@ const FALLBACK_GAMES: CmsGameDoc[] = [
     sortOrder: 2,
     published: true,
     status: 'available',
-    tagline: 'Fast, Expressive Play Built for Instant Discovery',
+    tagline: 'Spontaneous Expression & Classroom Icebreaker Card Game',
     shortSummary:
-      'A distinct TRICKS learning game crafted for spontaneous reaction, active thinking, and flexible B2B classroom or B2C home sessions.',
+      'A quick-thinking TRICKS game built for spontaneous expression, classroom icebreakers, and lively group play—free online and in physical cards (B2B & B2C).',
     accentHex: '#E98B4A',
     formats: [
       {

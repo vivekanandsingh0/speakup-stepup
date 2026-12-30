@@ -1,20 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f4c4a">
-<title>Speak Up Step Up</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=Lora:wght@600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142340">
+  <title>Speak Up Step Up — Play Sample Round | TRICKS</title>
 </head>
+
 <body>
-<div class="app">
-  <header class="top"><div class="trow"><h1>Speak Up <span>Step Up</span></h1><button class="iconbtn" data-act="home" aria-label="Home">Home</button><button class="iconbtn" data-act="gear" aria-label="Settings">⚙</button></div>
-  <nav class="tabs" aria-label="Sections"><a href="#play">Play</a><a href="#chart">Chart</a><a href="#scores">Scores</a><a href="#leaders">Leaders</a></nav></header>
-  <main id="view" class="view"></main>
-</div>
-<script type="module" src="/src/game/main.ts"></script>
+  <header class="site-top">
+    <div class="top-inner">
+      <div class="brand-group">
+        <a class="brand-logo" href="/" aria-label="TRICKS Home">
+          <img src="./assets/4b3301ff3fc577b5c966e9ecee22b291.png" alt="TRICKS" onerror="this.style.display='none'" />
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a class="game-logo" href="/games/speak-up-step-up" aria-label="Speak Up Step Up">
+          <img src="./assets/89f478709397fde851da0dedbd5e4d3b.png"
+            alt="Speak Up Step Up — The Game of English Conversations!" />
+        </a>
+      </div>
+
+      <nav class="tabs" aria-label="Game sections">
+        <a href="#play">Play</a>
+        <a href="#chart">Chart</a>
+        <a href="#scores">Scores</a>
+        <a href="#leaders">Leaders</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="iconbtn" data-act="home" aria-label="Game Home">Home</button>
+        <button class="iconbtn icon-sq" data-act="gear" aria-label="Game Settings" title="Settings">⚙</button>
+        <a class="nav-site-link" href="/games/speak-up-step-up">Back to Site</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <main id="view" class="view"></main>
+  </div>
+  <script type="module" src="/src/game/main.ts"></script>
 </body>
+
 </html>

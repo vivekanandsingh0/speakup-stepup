@@ -10,7 +10,12 @@ import { OfferAnnouncementBar } from '@/components/OfferAnnouncementBar';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getActiveOffers, getPublishedGames, getSiteSettings } from '@/lib/cms/queries';
-import { buildOrganizationJsonLd, buildWebSiteJsonLd, getBaseUrl } from '@/lib/cms/seo';
+import {
+  buildOrganizationJsonLd,
+  buildSearchVerificationMetadata,
+  buildWebSiteJsonLd,
+  getBaseUrl
+} from '@/lib/cms/seo';
 import { safeJsonLd } from '@/lib/security/sanitize';
 
 const plusJakartaSans = localFont({
@@ -51,13 +56,18 @@ const poppins = localFont({
 const safeHex = (val: string | null | undefined, fallback: string) =>
   val && /^#[0-9a-fA-F]{6}$/.test(val.trim()) ? val.trim() : fallback;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getBaseUrl()),
-  title: {
-    default: 'TRICKS | Crafting Confident Communicators.',
-    template: '%s'
-  }
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const verification = buildSearchVerificationMetadata(settings);
+  return {
+    metadataBase: new URL(getBaseUrl()),
+    title: {
+      default: settings?.defaultSeoTitle || 'TRICKS | Classroom & Home Learning Games — Speak Up Step Up & Whaaat!?',
+      template: '%s'
+    },
+    ...(verification ? { verification } : {})
+  };
+}
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const [settings, announcementOffers, games] = await Promise.all([

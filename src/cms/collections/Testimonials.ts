@@ -25,6 +25,13 @@ export const Testimonials: CollectionConfig = {
     { name: 'institution', type: 'text', required: true },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     {
+      name: 'relatedGames',
+      type: 'relationship',
+      relationTo: 'games',
+      hasMany: true,
+      admin: { description: 'Optional: display this educator quote on specific /games/[slug] pages automatically.' }
+    },
+    {
       name: 'consentToPublish',
       type: 'checkbox',
       defaultValue: false,

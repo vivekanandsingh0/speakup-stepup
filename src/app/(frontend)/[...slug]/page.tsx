@@ -14,7 +14,13 @@ import {
   getSiteSettings,
   getTestimonials
 } from '@/lib/cms/queries';
-import { buildBreadcrumbJsonLd, buildPageMetadata, buildVideoObjectJsonLd } from '@/lib/cms/seo';
+import {
+  buildAccordionFaqJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildVideoObjectJsonLd
+} from '@/lib/cms/seo';
 import { safeJsonLd, sanitizeHref } from '@/lib/security/sanitize';
 
 export const dynamic = 'force-dynamic';
@@ -64,19 +70,8 @@ export default async function CmsPage({ params, searchParams }: PageProps) {
 
   const faqSchema =
     faqs.length && (page.blocks || []).some(b => b.blockType === 'faqList')
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faqs.map(f => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: typeof f.answer === 'string' ? f.answer : f.question
-            }
-          }))
-        }
-      : null;
+      ? buildFaqJsonLd(faqs)
+      : buildAccordionFaqJsonLd(page.blocks);
 
   const videoSchemas = buildVideoObjectJsonLd(page.blocks, settings);
   const schemas = [

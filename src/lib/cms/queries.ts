@@ -127,6 +127,8 @@ export interface CmsSiteSettings {
   socialLinks?: Array<{ label: string; href: string }> | null;
   defaultSeoTitle?: string | null;
   defaultSeoDescription?: string | null;
+  googleSiteVerification?: string | null;
+  bingSiteVerification?: string | null;
   plausibleDomain?: string | null;
   enquirySuccessSla: string;
   consentNoticeVersion?: string | null;
@@ -271,11 +273,28 @@ export const getActiveOffers = cache(async (placement?: string): Promise<OfferRe
   });
 });
 
-interface FaqDoc {
+export type RelatedGameRef = string | number | { id: string | number; slug?: string | null };
+
+function matchesGameRelation(
+  relatedGames: RelatedGameRef[] | null | undefined,
+  gameId: string | number,
+  gameSlug: string
+): boolean {
+  if (!Array.isArray(relatedGames) || relatedGames.length === 0) return false;
+  return relatedGames.some(ref => {
+    if (ref && typeof ref === 'object') {
+      return String(ref.id) === String(gameId) || ref.slug === gameSlug;
+    }
+    return String(ref) === String(gameId);
+  });
+}
+
+export interface FaqDoc {
   id: string;
   question: string;
   answer: unknown;
   category?: string;
+  relatedGames?: RelatedGameRef[] | null;
   showOnPages?: string[];
 }
 
@@ -286,6 +305,7 @@ const fetchFaqsCached = unstable_cache(
       const res = await payload.find({
         collection: 'faqs',
         sort: 'sortOrder',
+        depth: 1,
         limit: 100,
         overrideAccess: true
       });
@@ -307,13 +327,19 @@ export const getFaqs = cache(async (pageSlug?: string): Promise<FaqDoc[]> => {
   }
 });
 
-interface TestimonialDoc {
+export const getFaqsForGame = cache(async (gameId: string | number, gameSlug: string): Promise<FaqDoc[]> => {
+  const docs = await getFaqs();
+  return docs.filter(d => matchesGameRelation(d.relatedGames, gameId, gameSlug));
+});
+
+export interface TestimonialDoc {
   id: string;
   quote: string;
   name: string;
   role: string;
   institution: string;
   photo?: { url?: string; supabaseUrl?: string; alt?: string } | null;
+  relatedGames?: RelatedGameRef[] | null;
 }
 
 const fetchTestimonialsCached = unstable_cache(
@@ -323,6 +349,7 @@ const fetchTestimonialsCached = unstable_cache(
       const res = await payload.find({
         collection: 'testimonials',
         sort: 'sortOrder',
+        depth: 1,
         limit: 50,
         where: { consentToPublish: { equals: true } },
         overrideAccess: true
@@ -343,7 +370,12 @@ export const getTestimonials = cache(async (): Promise<TestimonialDoc[]> => {
   }
 });
 
-interface ResourceDoc {
+export const getTestimonialsForGame = cache(async (gameId: string | number, gameSlug: string): Promise<TestimonialDoc[]> => {
+  const docs = await getTestimonials();
+  return docs.filter(d => matchesGameRelation(d.relatedGames, gameId, gameSlug));
+});
+
+export interface ResourceDoc {
   id: string;
   title: string;
   description: string;
@@ -356,6 +388,7 @@ interface ResourceDoc {
   fileSizeLabel?: string;
   videoUrl?: string;
   category?: string;
+  relatedGames?: RelatedGameRef[] | null;
 }
 
 const fetchResourcesCached = unstable_cache(
@@ -364,6 +397,7 @@ const fetchResourcesCached = unstable_cache(
       const payload = await getPayload({ config });
       const res = await payload.find({
         collection: 'resources',
+        depth: 1,
         limit: 50,
         where: {
           and: [{ published: { equals: true } }, { deletedAt: { exists: false } }]
@@ -384,6 +418,11 @@ export const getResources = cache(async (): Promise<ResourceDoc[]> => {
     console.error('[cms] getResources failed:', formatErr(err));
     return [];
   }
+});
+
+export const getResourcesForGame = cache(async (gameId: string | number, gameSlug: string): Promise<ResourceDoc[]> => {
+  const docs = await getResources();
+  return docs.filter(d => matchesGameRelation(d.relatedGames, gameId, gameSlug));
 });
 
 export const getAllPublishedPages = async (): Promise<CmsPageDoc[]> => {
@@ -442,6 +481,14 @@ export interface CmsGameDoc {
     alt: string;
     caption?: string | null;
   }> | null;
+  learningDomain?: Array<{ skill: string }> | null;
+  typicalAgeRange?: string | null;
+  playerCountLabel?: string | null;
+  sessionDurationLabel?: string | null;
+  targetAudiences?: string[] | null;
+  answerCapsules?: Array<{ question: string; answer: string }> | null;
+  noindex?: boolean | null;
+  updatedAt?: string | null;
   sections?: Array<Record<string, unknown>> | null;
   meta?: {
     title?: string | null;

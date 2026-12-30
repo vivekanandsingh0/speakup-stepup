@@ -1,3 +1,5 @@
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/space-grotesk';
 import './styles.css';
 import { LV, TALL } from './data/levels';
 import { SITS } from './data/situations';

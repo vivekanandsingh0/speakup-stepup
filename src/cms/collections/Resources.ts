@@ -1,6 +1,6 @@
 import type { CollectionConfig, Where } from 'payload';
 import { canEditContent, isPublisherOrAdmin } from '../access';
-import { recordAuditLog, revalidateCmsCache } from '../audit';
+import { pingIndexNow, recordAuditLog, revalidateCmsCache } from '../audit';
 
 export const Resources: CollectionConfig = {
   slug: 'resources',
@@ -56,6 +56,15 @@ export const Resources: CollectionConfig = {
       ]
     },
     { name: 'published', type: 'checkbox', defaultValue: true },
+    {
+      name: 'relatedGames',
+      type: 'relationship',
+      relationTo: 'games',
+      hasMany: true,
+      admin: {
+        description: 'Link this guide to one or more Games so it auto-appears in downloads and DigitalDocument schema on /games/[slug].'
+      }
+    },
     { name: 'deletedAt', type: 'date', admin: { readOnly: true } }
   ],
   hooks: {
@@ -90,6 +99,7 @@ export const Resources: CollectionConfig = {
           summary: `Resource "${doc.title}" ${operation}d.`
         });
         revalidateCmsCache();
+        void pingIndexNow(['/resources', '/llms.txt']);
       }
     ]
   }

@@ -50,7 +50,7 @@ const DEFAULT_FORMAT_META: Record<FormatKey, FormatTabConfig> = {
   online: {
     formatKey: 'online',
     label: 'Online',
-    headline: 'Browser-based practice ready for remote warmups, homework, or family discovery.',
+    headline: 'Browser-based practice ready for remote warm-ups, homework, or family discovery.',
     description:
       'Whaaat!? offers free online play; Speak Up Step Up Online is coming soon (try our standalone practice round today).',
     primaryImage: BRAND_ASSETS.speakUpAppScreens,

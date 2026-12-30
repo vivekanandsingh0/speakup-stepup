@@ -54,7 +54,7 @@ export function EnquiryForm({
   subheading,
   submitLabel,
   consentNoticeVersion = '2026-12-07',
-  consentNoticeText = 'I agree to be contacted by the Speak Up Step Up team regarding my enquiry and accept the Privacy Policy.',
+  consentNoticeText = 'I agree to be contacted by the TRICKS team regarding my enquiry and accept the Privacy Policy.',
   initialError,
   sourcePage,
   asH1 = false,

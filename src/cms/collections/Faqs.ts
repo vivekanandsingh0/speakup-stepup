@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { canEditContent, isPublisherOrAdmin } from '../access';
-import { recordAuditLog, revalidateCmsCache } from '../audit';
+import { pingIndexNow, recordAuditLog, revalidateCmsCache } from '../audit';
 
 export const Faqs: CollectionConfig = {
   slug: 'faqs',
@@ -31,6 +31,16 @@ export const Faqs: CollectionConfig = {
     },
     { name: 'sortOrder', type: 'number', defaultValue: 10 },
     {
+      name: 'relatedGames',
+      type: 'relationship',
+      relationTo: 'games',
+      hasMany: true,
+      admin: {
+        description:
+          'Link to one or more TRICKS games so this FAQ renders and outputs FAQPage schema on their /games/[slug] pages automatically.'
+      }
+    },
+    {
       name: 'showOnPages',
       type: 'select',
       hasMany: true,
@@ -54,6 +64,7 @@ export const Faqs: CollectionConfig = {
           summary: `FAQ "${doc.question}" ${operation}d.`
         });
         revalidateCmsCache();
+        void pingIndexNow(['/resources', '/llms.txt']);
       }
     ]
   }

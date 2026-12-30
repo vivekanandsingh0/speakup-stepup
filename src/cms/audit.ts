@@ -45,3 +45,12 @@ export function revalidateCmsCache(): void {
     // ignore outside Next.js
   }
 }
+
+export async function pingIndexNow(paths: string[]): Promise<void> {
+  try {
+    const { submitIndexNowUrls } = await import('@/lib/seo/indexNow');
+    await submitIndexNowUrls(paths);
+  } catch {
+    // Non-fatal in CLI/test contexts
+  }
+}

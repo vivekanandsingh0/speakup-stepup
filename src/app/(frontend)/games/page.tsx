@@ -5,7 +5,7 @@ import { BlockRenderer } from '@/components/BlockRenderer';
 import { DualConversionExperience } from '@/components/experiences/DualConversionExperience';
 import { GamesPortfolioExperience } from '@/components/experiences/GamesPortfolioExperience';
 import { getFaqs, getPageBySlug, getPublishedGames, getResources, getSiteSettings, getTestimonials } from '@/lib/cms/queries';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/cms/seo';
+import { buildBreadcrumbJsonLd, buildGamesCatalogJsonLd, buildPageMetadata } from '@/lib/cms/seo';
 import { safeJsonLd } from '@/lib/security/sanitize';
 
 export const dynamic = 'force-dynamic';
@@ -88,7 +88,9 @@ export default async function GamesHubPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd(breadcrumbs)) }}
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd([buildBreadcrumbJsonLd(breadcrumbs), buildGamesCatalogJsonLd(games, settings)])
+        }}
       />
     </>
   );

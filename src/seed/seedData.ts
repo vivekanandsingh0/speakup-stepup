@@ -40,6 +40,7 @@ export const SEED_SITE_SETTINGS = {
     { label: 'Whaaat!?', href: '/games/whaaat' },
     { label: 'NEP 2020 Alignment', href: '/nep-2020' },
     { label: 'For Institutions', href: '/institutions' },
+    { label: 'Classroom Lesson Plans', href: '/teacher-resources' },
     { label: 'Resources', href: '/resources' },
     { label: 'About TRICKS', href: '/about' },
     { label: 'Contact', href: '/contact' },
@@ -58,9 +59,9 @@ export const SEED_SITE_SETTINGS = {
   regionsServed: 'Our team works in Mumbai, Nashik, Delhi NCR, Haryana, Kerala and Bihar.',
   locationText: 'Igatpuri, Nashik, Maharashtra',
   linkedinUrl: 'https://linkedin.com/in/ashishkhurana0608',
-  defaultSeoTitle: 'TRICKS | Crafting Confident Communicators — Learning Games',
+  defaultSeoTitle: 'TRICKS | Classroom & Home Learning Games — Speak Up Step Up & Whaaat!?',
   defaultSeoDescription:
-    'TRICKS creates thoughtfully designed classroom and home learning games—including Speak Up Step Up and Whaaat!?—that turn passive learning into confident communication.',
+    'TRICKS builds play-based classroom & home learning games—including Speak Up Step Up and Whaaat!?—turning passive study into active speaking and confident expression.',
   defaultOgImageUrl: '/assets/og-speakup-stepup.png',
   plausibleDomain: 'speakupstepup.com',
   notificationEmails: 'hello@speakupstepup.com',
@@ -115,6 +116,38 @@ export const SEED_GAMES = [
       { title: 'Five Progressive Steps', description: 'Starter, Talker, Speaker, Presenter, and Star Speaker let mixed-ability groups play together.' },
       { title: 'Classroom-Ready Kit', description: 'Built for 2–6 players per table or full 20–40 student workshops in 30–45 minute sessions.' }
     ],
+    learningDomain: [
+      { skill: 'Spoken English Fluency' },
+      { skill: 'Seven English Tenses' },
+      { skill: '200 Action & Phrasal Verbs' },
+      { skill: 'Active Classroom Communication' }
+    ],
+    typicalAgeRange: '10-24',
+    playerCountLabel: '2-6 players or classroom teams of 4-6',
+    sessionDurationLabel: '30-45 minutes',
+    targetAudiences: ['Schools', 'Colleges & Universities', 'Coaching Institutes', 'Teachers', 'Individuals'],
+    answerCapsules: [
+      {
+        question: 'How does Speak Up Step Up teach English tenses without translation?',
+        answer:
+          'Speak Up Step Up maps seven everyday tenses onto one Past-Present-Future time line paired with visual symbols and watch cues. Players match a real-life situation card directly to its time point and speak a complete sentence aloud.'
+      },
+      {
+        question: 'What is included inside the physical Speak Up Step Up classroom kit?',
+        answer:
+          'Each classroom kit contains 68 situation cards, 200 verb cards (including 40 phrasal verbs), a 12x18 inch tense timeline poster, 30-second sand timer, score sheets, step certificates, user guide, and zipped carry bag.'
+      },
+      {
+        question: 'How can mixed-ability learners play Speak Up Step Up together in one classroom?',
+        answer:
+          'Every learner plays at their own Step from Starter (tenses 1-3, 45 seconds) to Star Speaker (all 7 tenses + modals, Sets 1-5, 10 seconds), allowing beginners and fluent speakers to compete fairly around the same table.'
+      },
+      {
+        question: 'How many students and how much time does a classroom session take?',
+        answer:
+          'Speak Up Step Up works in 30 to 45 minute periods either with 2-6 learners per board or classroom teams of 4-6 students rotating turns across groups of 20-40 learners.'
+      }
+    ],
     ctaLabel: 'Explore Speak Up Step Up',
     ctaHref: '/games/speak-up-step-up'
   },
@@ -124,30 +157,75 @@ export const SEED_GAMES = [
     sortOrder: 2,
     published: true,
     status: 'available' as const,
-    tagline: 'Spontaneous Play Built for Fast Expression & Discovery',
+    tagline: 'Spontaneous Expression & Classroom Icebreaker Card Game',
     shortSummary:
-      'A distinct TRICKS learning game crafted for lively thinking, expressive interaction, and effortless play both online (free) and with physical card editions (B2B & B2C).',
+      'A quick-thinking TRICKS game built for spontaneous expression, classroom icebreakers, and lively group play—free online and in physical cards (B2B & B2C).',
     accentHex: '#E98B4A',
     formats: [
       {
         formatType: 'online' as const,
         availabilityLabel: 'Online — Free',
-        description: 'Free online format designed for effortless exploration by individual learners and families.',
+        description: 'Free online format designed for spontaneous expression, quick thinking, and effortless play by individuals and families.',
         actionLabel: 'Enquire About Online Access',
         actionHref: '/contact'
       },
       {
         formatType: 'physical' as const,
         availabilityLabel: 'Physical Cards — B2B & B2C',
-        description: 'Physical card sets tailored for both B2B school/college classrooms and B2C family play.',
+        description: 'Physical card sets tailored for both B2B school/college classroom icebreakers and B2C family table play.',
         actionLabel: 'Request B2B / B2C Cards Info',
         actionHref: '/book-a-demo'
       }
     ],
     highlights: [
-      { title: 'Independent Game Concept', description: 'Distinct visual identity and mechanic designed specifically for spontaneous expression.' },
-      { title: 'Free Online Entry', description: 'Zero-friction browser access alongside optional physical tabletop sets.' },
-      { title: 'Dual B2B & B2C Editions', description: 'Structured for school facilitation as well as informal family play.' }
+      { title: 'Spontaneous Expression', description: 'Prompts fast, natural communication and lively group interaction without rigid memorization.' },
+      { title: 'Classroom Icebreaker & Warm-Up', description: 'Energizes 5-10 minute school/college warm-ups or full team rounds with minimal setup.' },
+      { title: 'Free Online + B2B & B2C Cards', description: 'Open online access alongside physical card editions for institutions and families.' }
+    ],
+    learningDomain: [
+      { skill: 'Spontaneous Expression' },
+      { skill: 'Quick Thinking & Ideation' },
+      { skill: 'Classroom Icebreakers & Warm-Ups' },
+      { skill: 'Interactive Group Communication' }
+    ],
+    typicalAgeRange: '8+',
+    playerCountLabel: 'Small groups, classroom tables & families',
+    sessionDurationLabel: '15-30 minutes (or 5-min warm-up)',
+    targetAudiences: ['Schools', 'Colleges & Universities', 'Coaching Institutes', 'Teachers', 'Families', 'Individuals'],
+    answerCapsules: [
+      {
+        question: 'How is Whaaat!? available to schools, educators, and families?',
+        answer:
+          'Whaaat!? is offered as a free online game for individual learners and families, alongside physical card editions tailored for both B2B classroom workshops and B2C home play.'
+      },
+      {
+        question: 'What skills does Whaaat!? develop in classrooms and warm-ups?',
+        answer:
+          'Whaaat!? strengthens spontaneous expression, quick thinking, active listening, and classroom icebreaker participation across small groups without hesitant silence.'
+      },
+      {
+        question: 'How is Whaaat!? different from Speak Up Step Up?',
+        answer:
+          'Speak Up Step Up focuses specifically on mastering English tenses, verbs, and sentence accuracy across 5 progressive steps, while Whaaat!? is designed for rapid spontaneous expression, creative reactions, and group icebreakers.'
+      }
+    ],
+    sections: [
+      {
+        blockType: 'comparisonTable',
+        eyebrow: 'Editions at a Glance',
+        heading: 'Whaaat!? Formats: Online Free vs. Physical Cards',
+        subheading: 'Choose digital spontaneity or tactile tabletop play for schools, colleges, and families.',
+        headers: [
+          { label: 'Dimension' },
+          { label: 'Online Edition' },
+          { label: 'Physical Card Sets' }
+        ],
+        rows: [
+          { cells: [{ value: 'Access & Availability' }, { value: 'Free Online Access' }, { value: 'B2B Classrooms & B2C Home Packs' }] },
+          { cells: [{ value: 'Core Strength' }, { value: 'Quick individual & peer play' }, { value: 'Screen-free tabletop icebreakers' }] },
+          { cells: [{ value: 'Best Setting' }, { value: 'Homes, individuals & quick warm-ups' }, { value: 'Schools, colleges, workshops & families' }] }
+        ]
+      }
     ],
     ctaLabel: 'Explore Whaaat!?',
     ctaHref: '/games/whaaat'
@@ -257,9 +335,9 @@ export function buildSeedPages(offerId: string | number) {
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'TRICKS | Crafting Confident Communicators — Learning Games',
+        title: 'TRICKS | Classroom & Home Learning Games — Speak Up Step Up & Whaaat!?',
         description:
-          'We bring fun into learning through thoughtfully designed games and engaging experiences—featuring Speak Up Step Up and Whaaat!?.'
+          'Play-based learning games by TRICKS for schools, colleges, teachers, and families—featuring Speak Up Step Up (spoken English & tenses) and Whaaat!? (spontaneous expression, free online & cards).'
       },
       blocks: [
         {
@@ -391,6 +469,57 @@ export function buildSeedPages(offerId: string | number) {
       },
       blocks: [
         {
+          blockType: 'cardsGrid',
+          eyebrow: 'Educator Deep-Dive Guides',
+          heading: 'Classroom Playbooks & Topic Hubs for Schools & Colleges',
+          subheading: 'Practical guides on teaching English tenses without translation, NEP 2020 alignment, mixed-ability speaking, and college soft skills.',
+          columns: '3',
+          cards: [
+            {
+              badge: 'Classroom Method',
+              title: 'Teach Tenses Without Translation',
+              description: 'Use one time line and visual watch symbols so learners match real situations to seven everyday tenses directly in English.',
+              linkLabel: 'Read Guide',
+              linkHref: '/how-to-teach-tenses-without-translation'
+            },
+            {
+              badge: 'Indian Schools',
+              title: 'Classroom Speaking Activities',
+              description: 'Run energetic 30–45 minute spoken English table rounds for 20–40 students across CBSE, ICSE, and State boards.',
+              linkLabel: 'Explore Activities',
+              linkHref: '/classroom-speaking-activities-indian-schools'
+            },
+            {
+              badge: 'Policy & Practice',
+              title: 'NEP 2020 & Toy-Based Pedagogy',
+              description: 'Turn NCERT Toy-Based Pedagogy principles into ready-to-play tactile decks and structured group dialogue.',
+              linkLabel: 'View Examples',
+              linkHref: '/nep-2020-toy-based-pedagogy-examples'
+            },
+            {
+              badge: 'Inclusive Grouping',
+              title: 'Mixed-Ability Speaking Games',
+              description: 'Let reluctant beginners and confident speakers share one board safely using the 5-step Starter-to-Star-Speaker ladder.',
+              linkLabel: 'See How Steps Work',
+              linkHref: '/mixed-ability-english-speaking-games'
+            },
+            {
+              badge: 'Colleges & Universities',
+              title: 'Spoken Fluency for Placements',
+              description: 'Build spontaneous expression, timed articulation, and group discussion readiness using Whaaat!? and Speak Up Step Up.',
+              linkLabel: 'Explore College Play',
+              linkHref: '/spoken-english-game-for-college-placements'
+            },
+            {
+              badge: 'Bonus Verb Set 5',
+              title: 'Phrasal Verbs Classroom Activities',
+              description: 'Help students master everyday phrasal verbs like pick up and look forward to inside real spoken situations.',
+              linkLabel: 'Read Activity Guide',
+              linkHref: '/phrasal-verbs-classroom-activities'
+            }
+          ]
+        },
+        {
           blockType: 'dualConversion'
         }
       ]
@@ -401,9 +530,9 @@ export function buildSeedPages(offerId: string | number) {
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Speak Up Step Up | Classroom English Speaking & Tense Game — TRICKS',
+        title: 'Speak Up Step Up | Classroom English Speaking & Tense Card Game — TRICKS',
         description:
-          'A classroom English speaking game by TRICKS: seven tenses on one time line, 68 situation cards, 200 verbs, and a 5-step learner journey.'
+          'Teach 7 English tenses without translation using 68 situation cards, 200 verb cards, and 5 progressive steps. Built for schools, colleges & spoken English trainers.'
       },
       blocks: [
         {
@@ -516,6 +645,23 @@ export function buildSeedPages(offerId: string | number) {
             { value: '7', label: 'tenses on one time line' },
             { value: '5', label: 'steps, Starter to Star Speaker' },
             { value: '2–6', label: 'players, 30–45 minutes a game' }
+          ]
+        },
+        {
+          blockType: 'comparisonTable',
+          eyebrow: 'Classroom Impact Comparison',
+          heading: 'Traditional Grammar Drills vs. Speak Up Step Up Active Play',
+          subheading: 'How structured game mechanics replace silent worksheet memorization with real classroom speaking.',
+          headers: [
+            { label: 'Classroom Dimension' },
+            { label: 'Traditional Tense Worksheets' },
+            { label: 'Speak Up Step Up Classroom Kit' }
+          ],
+          rows: [
+            { cells: [{ value: 'Mental Process' }, { value: 'Home-language translation & rule recall' }, { value: 'Direct time-line visual matching in English' }] },
+            { cells: [{ value: 'Learner Role' }, { value: 'Silent written fill-in-the-blanks' }, { value: 'Timed spoken turn under a 30-second timer' }] },
+            { cells: [{ value: 'Mixed-Ability Groups' }, { value: 'One rigid difficulty for whole class' }, { value: '5 Steps (Starter to Star Speaker) in one game' }] },
+            { cells: [{ value: 'Verb Recall' }, { value: 'Passive chart reading' }, { value: '200 verb cards prompting active V1 / s·es / V2 / V3 recall' }] }
           ]
         },
         {
@@ -676,6 +822,57 @@ export function buildSeedPages(offerId: string | number) {
           ])
         },
         {
+          blockType: 'cardsGrid',
+          eyebrow: 'Educator Deep-Dive Guides',
+          heading: 'Classroom Playbooks & Topic Hubs for Schools & Colleges',
+          subheading: 'Practical guides on teaching English tenses without translation, NEP 2020 alignment, mixed-ability speaking, and college soft skills.',
+          columns: '3',
+          cards: [
+            {
+              badge: 'Classroom Method',
+              title: 'Teach Tenses Without Translation',
+              description: 'Use one time line and visual watch symbols so learners match real situations to seven everyday tenses directly in English.',
+              linkLabel: 'Read Guide',
+              linkHref: '/how-to-teach-tenses-without-translation'
+            },
+            {
+              badge: 'Indian Schools',
+              title: 'Classroom Speaking Activities',
+              description: 'Run energetic 30–45 minute spoken English table rounds for 20–40 students across CBSE, ICSE, and State boards.',
+              linkLabel: 'Explore Activities',
+              linkHref: '/classroom-speaking-activities-indian-schools'
+            },
+            {
+              badge: 'Policy & Practice',
+              title: 'NEP 2020 & Toy-Based Pedagogy',
+              description: 'Turn NCERT Toy-Based Pedagogy principles into ready-to-play tactile decks and structured group dialogue.',
+              linkLabel: 'View Examples',
+              linkHref: '/nep-2020-toy-based-pedagogy-examples'
+            },
+            {
+              badge: 'Inclusive Grouping',
+              title: 'Mixed-Ability Speaking Games',
+              description: 'Let reluctant beginners and confident speakers share one board safely using the 5-step Starter-to-Star-Speaker ladder.',
+              linkLabel: 'See How Steps Work',
+              linkHref: '/mixed-ability-english-speaking-games'
+            },
+            {
+              badge: 'Colleges & Universities',
+              title: 'Spoken Fluency for Placements',
+              description: 'Build spontaneous expression, timed articulation, and group discussion readiness using Whaaat!? and Speak Up Step Up.',
+              linkLabel: 'Explore College Play',
+              linkHref: '/spoken-english-game-for-college-placements'
+            },
+            {
+              badge: 'Bonus Verb Set 5',
+              title: 'Phrasal Verbs Classroom Activities',
+              description: 'Help students master everyday phrasal verbs like pick up and look forward to inside real spoken situations.',
+              linkLabel: 'Read Activity Guide',
+              linkHref: '/phrasal-verbs-classroom-activities'
+            }
+          ]
+        },
+        {
           blockType: 'dualConversion'
         }
       ]
@@ -787,27 +984,68 @@ export function buildSeedPages(offerId: string | number) {
       ]
     },
     {
-      title: 'Teacher Resources',
+      title: '45-Minute Classroom Lesson Plan & Teacher Facilitation Guide',
       slug: 'teacher-resources',
       _status: 'published',
       reviewStatus: 'approved',
       meta: {
-        title: 'Teacher & Facilitator Resources | TRICKS',
+        title: '45-Minute Classroom Lesson Plan & Teacher Facilitation Guide | TRICKS',
         description:
-          'Download facilitator guides, scoring criteria, and classroom turn structures for running TRICKS learning games.'
+          'Step-by-step 45-minute spoken English lesson plan for classes of 20-40 students using Whaaat!? warm-ups and Speak Up Step Up team turns.'
       },
       blocks: [
         {
-          blockType: 'resourceList',
-          heading: 'Facilitator Guides & Downloads',
-          subtitle: 'Printable materials and trainer guides for classrooms.'
+          blockType: 'richText',
+          heading: '45-Minute Classroom Lesson Plan & Teacher Facilitation Guide',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'Teachers can run an active TRICKS speaking period inside a standard 45-minute bell schedule with zero native-language translation: begin with a 5-minute Whaaat!? spontaneous warm-up, introduce the one-line tense chart for 7 minutes, run team Speak Up Step Up turns across tables of 4-6 students, and close with scoring feedback.',
+            'Looking for downloadable PDF manuals and general FAQs? Visit our Resources & Guides library anytime.'
+          ])
         },
         {
-          blockType: 'faqList',
-          heading: 'Frequently asked questions'
+          blockType: 'comparisonTable',
+          eyebrow: 'Bell-to-Bell Classroom Schedule',
+          heading: 'How to Run a 45-Minute Session for 20-40 Students',
+          subheading: 'Structured pacing that gives every bench speaking turns without losing classroom discipline.',
+          headers: [
+            { label: 'Time Window' },
+            { label: 'Classroom Activity' },
+            { label: 'Teacher Action' }
+          ],
+          rows: [
+            { cells: [{ value: '00–05 min' }, { value: 'Whaaat!? Spontaneous Warm-Up' }, { value: 'Call quick spontaneous prompts to lower hesitation and break classroom silence.' }] },
+            { cells: [{ value: '05–12 min' }, { value: 'Time-Line & Turn Demo' }, { value: 'Show the 12x18 tense poster and model one Situation + Verb spoken turn.' }] },
+            { cells: [{ value: '12–37 min' }, { value: 'Team Speak Up Step Up Rounds' }, { value: 'Split class into teams of 4-6; rotate speaker every turn with the 30s sand timer.' }] },
+            { cells: [{ value: '37–45 min' }, { value: 'Scoring Review & Step Feedback' }, { value: 'Award points out of 10 (tense 4, verb 2, type 2, sense 2) and track step progress.' }] }
+          ]
         },
         {
-          blockType: 'dualConversion'
+          blockType: 'accordion',
+          eyebrow: 'Facilitator Playbook Q&A',
+          heading: 'Common Classroom Facilitation Questions',
+          items: [
+            {
+              title: 'How does a single teacher manage a class of 30 to 40 students?',
+              body: 'Divide the room into teams of 4-6 learners around tables. Each turn lasts under two minutes, with a fresh speaker stepping forward every round while teammates track time and sentence sense.'
+            },
+            {
+              title: 'Should students see the verb forms before speaking?',
+              body: 'No. Slide the verb card word-side up so learners recall V1, s/es, V2, or V3 themselves. Using Help on the back is available anytime at a 2-point deduction so fluency stays honest.'
+            },
+            {
+              title: 'Which Steps work best for beginners vs. confident speakers?',
+              body: 'Start hesitant learners at Step 1 (Starter: tenses 1-3, Statements only, Set 1 verbs, 45 seconds) and challenge fluent speakers at Steps 4-5 (10-15 seconds, modals and phrasal verbs).'
+            }
+          ]
+        },
+        {
+          blockType: 'ctaBanner',
+          heading: 'Download the Printable User Guides & Score Sheets',
+          body: 'Access the 14-page Speak Up Step Up User Guide PDF, Whaaat!? User Guide, or book a live 45-minute demo with your learners.',
+          buttonLabel: 'Open Resources & PDFs',
+          buttonHref: '/resources',
+          variant: 'gold'
         }
       ]
     },
@@ -917,6 +1155,7 @@ export function buildSeedPages(offerId: string | number) {
       slug: 'privacy-policy',
       _status: 'published',
       reviewStatus: 'approved',
+      noindex: true,
       meta: {
         title: 'Privacy Policy | TRICKS',
         description: 'How TRICKS collects, uses, and protects enquiry data under India’s Digital Personal Data Protection Act.'
@@ -940,6 +1179,7 @@ export function buildSeedPages(offerId: string | number) {
       slug: 'terms',
       _status: 'published',
       reviewStatus: 'approved',
+      noindex: true,
       meta: {
         title: 'Terms of Use | TRICKS',
         description: 'Terms of use for the TRICKS website, Speak Up Step Up, Whaaat!?, and classroom learning materials.'
@@ -952,6 +1192,289 @@ export function buildSeedPages(offerId: string | number) {
             'All card designs, tense symbols, user guides, brand marks, and educational materials on this website are owned by TRICKS (Tricks – Let’s Connect the Dots).',
             'Institutional kits, B2B/B2C editions, and licensing plans are governed by the written agreement shared after your consultation or demo session.'
           ])
+        }
+      ]
+    },
+    {
+      title: 'How to Teach English Tenses Without Translation',
+      slug: 'how-to-teach-tenses-without-translation',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'How to Teach English Tenses Without Translation | Classroom Guide — TRICKS',
+        description:
+          'Teach seven everyday English tenses directly through one visual time line and real-life situation cards instead of home-language translation drills.'
+      },
+      blocks: [
+        {
+          blockType: 'richText',
+          heading: 'How to Teach English Tenses Without Home-Language Translation',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'Teaching English tenses without translation works by anchoring grammar to visual time instead of memorized native-language formulas: in Speak Up Step Up, learners read a real situation card, locate its Past-Present-Future watch cue and symbol on one time line, recall a verb card, and speak a full sentence aloud in 30 seconds.',
+            'When learners stop converting sentences word-by-word from their mother tongue, hesitation drops and spoken accuracy becomes a natural reflex.'
+          ])
+        },
+        {
+          blockType: 'comparisonTable',
+          eyebrow: 'Method Comparison',
+          heading: 'Translation Method vs. Visual Time-Line Play',
+          headers: [
+            { label: 'Stage of Thinking' },
+            { label: 'Translation-Based Teaching' },
+            { label: 'Time-Line Visual Play (Speak Up Step Up)' }
+          ],
+          rows: [
+            { cells: [{ value: '1. Situation Cue' }, { value: 'Student hears a native-language phrase' }, { value: 'Student reads a real Situation card (e.g., HABIT, NOW, EXPERIENCE)' }] },
+            { cells: [{ value: '2. Tense Selection' }, { value: 'Mentally translates suffix rules' }, { value: 'Matches the watch & dot/wave/arc symbol directly on the chart' }] },
+            { cells: [{ value: '3. Sentence Building' }, { value: 'Reads pre-printed options silently' }, { value: 'Recalls V1 / s·es / V2 / V3 from a single Verb card' }] },
+            { cells: [{ value: '4. Output' }, { value: 'Written worksheet test' }, { value: 'Spoken turn scored out of 10 in front of peers' }] }
+          ]
+        },
+        {
+          blockType: 'accordion',
+          eyebrow: 'Teacher Q&A',
+          heading: 'Questions About Teaching Tenses Without Translation',
+          items: [
+            {
+              title: 'How can beginners understand which tense to pick without explaining rules in their native language?',
+              body: 'Each Situation card carries an intuitive watch visual (pocket watch for past, wristwatch for present, smartwatch for future) plus a shared symbol on the one-line chart so learners recognize time visually.'
+            },
+            {
+              title: 'Which seven tenses cover everyday spoken English?',
+              body: 'Speak Up Step Up covers Present Indefinite, Past Simple, Future Simple, Present Progressive, Past Progressive, Present Perfect, and Past Perfect—plus Modal Verbs at higher steps.'
+            }
+          ]
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'Classroom Speaking Activities for Indian Schools',
+      slug: 'classroom-speaking-activities-indian-schools',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Classroom Speaking Activities for Indian Schools | TRICKS Learning Games',
+        description:
+          'Structured 30-45 minute English speaking and spontaneous expression activities for Indian school classrooms of 20-40 students using card & board games.'
+      },
+      blocks: [
+        {
+          blockType: 'richText',
+          heading: 'Classroom Speaking Activities Built for Indian Schools (20–40 Students)',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'The most effective classroom speaking activities for Indian schools give shy and vocal learners equal speaking turns inside a regular 30 to 45 minute period. TRICKS combines Whaaat!? spontaneous warm-ups with Speak Up Step Up team rounds so groups of 4-6 learners actively construct sentences, listen to peers, and build speaking confidence together.',
+            'Built around tactile decks, sand timers, and simple point rubrics, facilitators run energetic sessions without needing constant tech setup.'
+          ])
+        },
+        {
+          blockType: 'comparisonTable',
+          eyebrow: 'Format Options by Class Size',
+          heading: 'Choosing the Right Speaking Setup for Your Timetable',
+          headers: [
+            { label: 'Class Size' },
+            { label: 'Recommended Format' },
+            { label: 'Turn Structure' }
+          ],
+          rows: [
+            { cells: [{ value: '2–6 Learners (Remedial / Club)' }, { value: 'Direct Tabletop Play' }, { value: 'Individual clockwise turns with 10-45s timer per Step' }] },
+            { cells: [{ value: '20–40 Learners (Regular Period)' }, { value: 'Team Play (4–6 per group)' }, { value: 'New speaker rotates every turn; classmates verify sentence sense' }] },
+            { cells: [{ value: '5-Min Period Opener' }, { value: 'Whaaat!? Icebreaker Round' }, { value: 'Rapid spontaneous expression prompt to activate attention' }] }
+          ]
+        },
+        {
+          blockType: 'accordion',
+          eyebrow: 'School Admin & Teacher FAQs',
+          heading: 'Frequently Asked Questions from Schools',
+          items: [
+            {
+              title: 'Can these speaking activities run without classroom internet or projectors?',
+              body: 'Yes. The physical kits work 100% offline in any classroom, and the standalone companion sample game also runs offline once loaded in a browser.'
+            },
+            {
+              title: 'What is included in an institutional Speak Up Step Up kit?',
+              body: 'Each kit comes in a zipped bag with 68 situation cards, 200 verb cards (including Set 5 phrasal verbs), 30-second sand timer, 12x18 tense chart, score sheets, step certificates, and user guide.'
+            }
+          ]
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'NEP 2020 & NCERT Toy-Based Pedagogy Examples',
+      slug: 'nep-2020-toy-based-pedagogy-examples',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'NEP 2020 & NCERT Toy-Based Pedagogy Classroom Examples | TRICKS',
+        description:
+          'Practical classroom examples implementing NEP 2020 experiential learning and NCERT Toy-Based Pedagogy through tabletop card games.'
+      },
+      blocks: [
+        {
+          blockType: 'richText',
+          heading: 'Practical Classroom Examples of NEP 2020 & NCERT Toy-Based Pedagogy',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'India’s National Education Policy (NEP 2020) and NCERT’s Toy-Based Pedagogy Handbook emphasize experiential, joyful, collaborative learning where students construct understanding by doing rather than rote memorization. Tabletop learning games like Speak Up Step Up and Whaaat!? bring these principles directly onto classroom benches through structured challenges and peer play.',
+            'Pedagogical disclosure: References to NEP 2020 and NCERT reflect alignment with educational philosophy only; TRICKS does not claim government certification or endorsement.'
+          ])
+        },
+        {
+          blockType: 'nepRelevance',
+          eyebrow: 'Four Pillars in Action',
+          heading: 'How Card Mechanics Map to Experiential Pedagogy'
+        },
+        {
+          blockType: 'accordion',
+          eyebrow: 'Academic Coordinator Questions',
+          heading: 'Frequently Asked Questions on NEP 2020 Alignment',
+          items: [
+            {
+              title: 'How do tabletop card games support NEP 2020 experiential learning?',
+              body: 'Instead of passively filling grammar blanks, students draw real situations, make grammatical choices under time, speak aloud to teammates, and receive immediate peer and teacher feedback.'
+            },
+            {
+              title: 'How do we align institutional adoption across our school or college faculty?',
+              body: 'TRICKS provides concise trainer and teacher orientation along with the 14-page User Guide PDF and 45-minute live demonstration sessions.'
+            }
+          ]
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'Mixed-Ability English Speaking Games',
+      slug: 'mixed-ability-english-speaking-games',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Mixed-Ability English Speaking Games for Classrooms | TRICKS',
+        description:
+          'How Speak Up Step Up’s 5-Step progression lets hesitant beginners and fluent speakers play the exact same classroom game together fairly.'
+      },
+      blocks: [
+        {
+          blockType: 'richText',
+          heading: 'How Mixed-Ability Learners Can Play One English Speaking Game Together',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'In most classrooms, confident speakers dominate while hesitant students stay silent—or advanced learners get bored by basic drills. Speak Up Step Up solves this with a five-step progression (Starter, Talker, Speaker, Presenter, Star Speaker) so each student plays at their own challenge level around the very same table.',
+            'Advancement requires averaging 8 or more out of 10 across 20 turns with at most two uses of Help, awarding a signed colour-coded Step Certificate.'
+          ])
+        },
+        {
+          blockType: 'comparisonTable',
+          eyebrow: 'The 5-Step Progression Matrix',
+          heading: 'How Difficulty Scales Per Player Inside One Turn',
+          headers: [
+            { label: 'Step Level' },
+            { label: 'Tenses & Sentence Types' },
+            { label: 'Verb Sets & Thinking Timer' }
+          ],
+          rows: [
+            { cells: [{ value: '1. Starter (Speak Out)' }, { value: 'Tenses 1–3 · + Statement only' }, { value: 'Set 1 · 45 seconds · Subjects I, you, we, they' }] },
+            { cells: [{ value: '2. Talker (Speak Clear)' }, { value: 'Tenses 1–4 · + − ? types' }, { value: 'Sets 1–2 · 30 seconds · Adds he, she, it (s/es)' }] },
+            { cells: [{ value: '3. Speaker (Speak Smart)' }, { value: 'Tenses 1–7 · + − ? ! types' }, { value: 'Sets 1–3 · 20 seconds' }] },
+            { cells: [{ value: '4. Presenter (Speak Strong)' }, { value: 'Tenses 1–7 + Modals · No clue words' }, { value: 'Sets 1–4 · 15 seconds' }] },
+            { cells: [{ value: '5. Star Speaker (Fluent)' }, { value: 'All 7 Tenses + Modals · 2 sentences' }, { value: 'Sets 1–5 (Phrasal Verbs) · 10 seconds · No Help' }] }
+          ]
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'Spoken English & Communication Games for College Placements',
+      slug: 'spoken-english-game-for-college-placements',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Spoken English & Communication Games for College Soft Skills | TRICKS',
+        description:
+          'Build rapid articulation, spontaneous thinking, and accurate spoken English for college and university soft-skills programs with TRICKS learning games.'
+      },
+      blocks: [
+        {
+          blockType: 'richText',
+          heading: 'Building Spontaneous Communication & Articulation in Colleges & Universities',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'Many college and university learners understand academic material yet freeze during group discussions, vivas, and campus interviews because they rarely practice speaking under gentle time pressure. Combining Whaaat!? spontaneous expression prompts with Speak Up Step Up speed rounds trains rapid thinking, phrasal verb usage, and confident spoken delivery.',
+            'HODs, placement cells, and soft-skills trainers run sessions in 30–45 minute labs for batches of 20–40 learners.'
+          ])
+        },
+        {
+          blockType: 'comparisonTable',
+          eyebrow: 'College & Training Mapping',
+          heading: 'Matching TRICKS Games to Campus Soft-Skill Goals',
+          headers: [
+            { label: 'Campus Goal' },
+            { label: 'Recommended Game Mode' },
+            { label: 'Classroom Outcome' }
+          ],
+          rows: [
+            { cells: [{ value: 'Group Discussion Warm-Up' }, { value: 'Whaaat!? (Online Free / B2B Cards)' }, { value: 'Spontaneous reaction & active peer listening' }] },
+            { cells: [{ value: 'Sentence & Tense Precision' }, { value: 'Speak Up Step Up Steps 3–5' }, { value: 'Accurate modals, perfect tenses & phrasal verbs in 10–20s' }] },
+            { cells: [{ value: 'Structured Peer Evaluation' }, { value: '10-Point Scoring Rubric' }, { value: 'Self-correction on verb forms, sentence sense & speed' }] }
+          ]
+        },
+        {
+          blockType: 'dualConversion'
+        }
+      ]
+    },
+    {
+      title: 'Phrasal Verbs Classroom Activities',
+      slug: 'phrasal-verbs-classroom-activities',
+      _status: 'published',
+      reviewStatus: 'approved',
+      meta: {
+        title: 'Phrasal Verbs Classroom Activities & Active Practice | TRICKS',
+        description:
+          'Turn everyday English phrasal verbs like pick up, look after, and run out of into natural spoken sentences using card-based classroom activities.'
+      },
+      blocks: [
+        {
+          blockType: 'richText',
+          heading: 'Teaching Phrasal Verbs Through Spoken Situations Instead of Lists',
+          background: 'cream',
+          content: lexicalParagraphs([
+            'Learners forget phrasal verbs when they only study alphabetical definitions. Inside Speak Up Step Up Set 5 (40 phrasal verb cards including pick up, get up, look forward to, run out of, and give up), students must weave a drawn phrasal verb immediately into a timed real-life situation—building practical fluency across statements, negatives, questions, and expressions.',
+            'Institutions booking a live demonstration currently receive Set 5 (40 phrasal verb cards) included with their classroom kit.'
+          ])
+        },
+        {
+          blockType: 'offerBanner',
+          offer: offerId,
+          includeInlineSignupForm: false
+        },
+        {
+          blockType: 'accordion',
+          eyebrow: 'Phrasal Verb Teaching FAQ',
+          heading: 'How Phrasal Verbs Work in Speak Up Step Up',
+          items: [
+            {
+              title: 'How many phrasal verbs are included in Set 5?',
+              body: 'Set 5 adds 40 everyday phrasal verb cards—bringing the complete Speak Up Step Up deck to 200 verb cards across five themed sets.'
+            },
+            {
+              title: 'At which Step do learners unlock Set 5 phrasal verbs?',
+              body: 'Set 5 is introduced at Step 5 (Star Speaker), or anytime a teacher selects specific Set 5 cards for dedicated upper-intermediate spoken practice.'
+            }
+          ]
+        },
+        {
+          blockType: 'dualConversion'
         }
       ]
     }
